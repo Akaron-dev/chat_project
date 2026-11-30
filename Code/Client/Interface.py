@@ -48,18 +48,24 @@ def open_credits():
     Credits_box.grid(column=1, row=1, sticky=(N, W, E, S))
 
 def open_chat(user_tuple):
+    global page_number
+    page_number = 1
     username, uid = user_tuple
     Options_box.grid_forget()
     chat_box.grid(column=1, row=2, sticky=(N, W, E, S))
     chat_entry.delete(0, END)
     chat_username.set(username)
     open_chat_uid.set(uid)
+    message_canvas.configure(state="normal")
     message_canvas.delete("1.0", END)
+    message_canvas.configure(state="disabled")
     ttk.Label(chat_box, textvariable=chat_username, font=user_font).grid(column=1, row=1, sticky=(N, W, E, S))
     if user_tuple in get_chats_if():
-        load_messages_if(uid)
-    chat_entry.grid(column=1, row=3, sticky=(W, E))
-    send_button.grid(column=2, row=3, sticky=(W))
+        load_messages_if(uid, page_number)
+    chat_entry.grid(column=1, row=3, columnspan=2, sticky=(W, E))
+    send_button.grid(column=3, row=3, sticky=(W, E))
+    omb.grid(column=2, row=1, sticky=(E), padx=2, pady=2)
+    nmb.grid(column=3, row=1, sticky=(E), padx=2, pady=2)
     chat_entry.focus()
 
 def build_chats() :
@@ -72,9 +78,22 @@ def build_chats() :
     global chats_number
     chats_number = len(open_chats)
 
-def load_messages_if(chat_uid):
-    messages_render = load_messages(chat_uid)
+def load_messages_if(chat_uid, page):
+    total_msg = total_messages(chat_uid)
+    last_msg = total_msg - (page - 1) * 60
+    first_msg = total_msg - (page * 60) - 1
+    if first_msg < 0:
+        first_msg = 1
+        if last_msg > total_msg:
+            last_msg = total_msg
+        else:
+            last_msg = 60
+    if last_msg > total_msg:
+        last_msg = total_msg
+        first_msg = total_msg - 59
+    messages_render = load_messages(chat_uid, first_msg, last_msg)
     message_canvas.configure(state="normal")
+    message_canvas.delete("1.0", END)
     for i, msg in enumerate(messages_render) :
         text ,uid ,time = msg
         real_time = strftime('%H:%M:%S %d.%m.%Y', localtime(float(time)))
@@ -86,13 +105,13 @@ def load_messages_if(chat_uid):
             message_canvas.insert(END, f"{chat_username.get()}\n", "other_header")
             message_canvas.insert(END, f"{text}\n", "other_msg")
             message_canvas.insert(END, f"{real_time}\n", "other_time")
-
     message_canvas.configure(state="disabled")
     message_canvas.see(END)
 
     
 
 def load_new_message_if(message):
+    message_canvas.configure(state="normal")
     text ,uid ,time = message
     real_time = strftime('%H:%M:%S %d.%m.%Y', localtime(float(time)))
     if uid == own_username.get() : 
@@ -106,6 +125,10 @@ def load_new_message_if(message):
 
     message_canvas.configure(state="disabled")
     message_canvas.see(END)
+
+    message_canvas.configure(state="disabled")
+    message_canvas.see(END)
+
 def check_login_if(own_uid, own_password):
     attempts = 0
     login_status = check_login(own_uid, own_password)
@@ -126,6 +149,10 @@ def check_login_if(own_uid, own_password):
         attempts += 1
 
 def logout_if():
+    global page_number
+    global chats_number
+    page_number = 1
+    chats_number = None
     logout()
     mainframe.grid_forget()
     login_frame.grid(column=0, row=0, sticky=(N, W, E, S))
@@ -144,9 +171,9 @@ def logout_if():
     for child in chat_list.winfo_children():
         if isinstance(child, ttk.Button):
             child.destroy()
-    messsage_canvas.delete("1.0", END)
-    for child in chat_box.winfo_children():
-        child.grid_forget()
+    message_canvas.configure(state="normal")
+    message_canvas.delete("1.0", END)
+    message_canvas.configure(state="disabled")
     open_chats()
     login_entry.focus()
 
@@ -160,6 +187,11 @@ def sign_up_if(new_password, invite_code):
     if signup_status == 1 :
         login_entry.delete(0, END)
         login_entry.insert(0, str(get_last_created_uid()))
+        text_box.grid(row=3,column=0)
+        text_box.state(["!readonly"])
+        text_box.delete(0,END)
+        text_box.insert(0,"UID: " + str(get_last_created_uid()))
+        text_box.state(["readonly"])
         signup_window.grid_forget()
         success_window.grid(column=0, row=0)
         npassword_entry.delete(0,END)
@@ -236,6 +268,17 @@ def add_contact_if(uid, Nickname):
         no_exist.grid_forget()
         no_exist.grid(column=1, row=8, columnspan=2)
 
+def next_page():
+    global page_number
+    if page_number > 1:
+        page_number -= 1
+        load_messages_if(open_chat_uid.get(), page_number)
+
+def previous_page():
+    global page_number
+    page_number += 1
+    load_messages_if(open_chat_uid.get(), page_number)
+
 root = Tk()
 root.title("PY Chat")
 root.geometry("1100x550+20+20")
@@ -247,6 +290,7 @@ chat_username = StringVar()
 own_userstring = StringVar()
 open_chat_uid = StringVar()
 chats_number = 0
+page_number = 1
 
 # Fonts
 fat_font = ("TkDefault", 24, "bold")
@@ -305,11 +349,7 @@ ttk.Label(success_window, text="Sign Up Successfull", font=("TkDefault", 22, "bo
 ttk.Label(success_window, text="This is your UID, it is used to log in.", font=("TkDefault", 13, "bold"),anchor=CENTER).grid(row=1,column=0)
 ttk.Label(success_window, text="Please save it.", font=("TkDefault", 13, "bold"),anchor=CENTER).grid(row=2,column=0)
 text_box = ttk.Entry(success_window, font=("TkDefault", 12, "normal"), justify="center")
-text_box.grid(row=3,column=0)
-text_box.insert(0,"UID: " + str(get_last_created_uid()))
-text_box.state(["readonly"])
 ttk.Button(success_window, text="Continue to Log In", style="Signup_Button.TButton", command=finish_signup).grid(row=4,column=0, pady=7)
-
 
 #Changable Button
 Option_button = ttk.Button(mainframe, text="Options", command=open_menu)
@@ -327,8 +367,11 @@ chat_box.grid(column=1, row=2, sticky=(N, W, E, S))
 chat_box.columnconfigure(1, weight=1)
 chat_box.rowconfigure(2, weight=1)
 
+omb = ttk.Button(chat_box, text="Older Messages", command=previous_page)
+nmb = ttk.Button(chat_box, text="Newer Messages", command=next_page)
+
 message_canvas = Text(chat_box, wrap="word", state="disabled", borderwidth=1, relief="solid")
-message_canvas.grid(column=1, row=2, columnspan=2, sticky=NSEW)
+message_canvas.grid(column=1, row=2, columnspan=3, sticky=NSEW)
 message_canvas.rowconfigure(2,weight=1)
 
 #Tags
