@@ -28,7 +28,8 @@ def get_open_chats():
     chats = []
     for uid, (pwd, name) in MOCK_USERS.items():
         if uid != CURRENT_USER_UID:
-            chats.append((name, uid))
+            for i in range(7):
+                chats.append((name, uid))
     return chats
 
 def get_chats_if():
@@ -97,9 +98,6 @@ def sign_up(new_password, invite_code):
 def get_last_created_uid():
     return "60000006"  # Generates an 8-digit UID on successful signup
 
-def send_message(outgoing_message, recipient):
-    print(f"[MOCK SEND] To UID {recipient}: {outgoing_message}")
-
 def add_contact(uid, Nickname):
     # Ensures entered UID is strictly an 8-digit number
     if not uid.isdigit() or len(uid) != 8:
@@ -117,16 +115,17 @@ def register_ui_callbacks(get_active_uid, on_message, on_new_chat):
 #end of dummy backend functions
 
 def open_menu():
-    chat_list.grid_forget()
+    chats_canvas.grid_forget()
     Option_button.grid_forget()
-    menu_list.grid(column=1, row=2, sticky=(N, W, E, S))
+    menu_list.grid(column=1, row=1, sticky=(N, W, E, S))
     Chats_button.grid(column=2, row=1, sticky=(E))
 
 def open_chats():
     menu_list.grid_forget()
     Chats_button.grid_forget()
-    chat_list.grid(column=1, row=2, sticky=(N, W, E, S))
+    chats_canvas.grid(column=1, row=1, sticky=(N, W, E, S))
     Option_button.grid(column=2, row=1, sticky=(E))
+    chats_canvas.yview_moveto(0)
 
 def open_settings():
     chat_box.grid_forget()
@@ -165,8 +164,7 @@ def open_chat(user_tuple):
     chat_entry.delete(0, END)
     chat_username.set(username)
     open_chat_uid.set(uid)
-    for child in message_box.winfo_children():
-        child.destroy()
+    message_canvas.delete("1.0", END)
     ttk.Label(chat_box, textvariable=chat_username, font=user_font).grid(column=1, row=1, sticky=(N, W, E, S))
     if user_tuple in get_chats_if():
         load_messages_if(uid)
@@ -185,40 +183,39 @@ def build_chats() :
     chats_number = len(open_chats)
 
 def load_messages_if(chat_uid):
-    global message_counter
     messages_render = load_messages(chat_uid)
+    message_canvas.configure(state="normal")
     for i, msg in enumerate(messages_render) :
         text ,uid ,time = msg
         real_time = strftime('%H:%M:%S %d.%m.%Y', localtime(float(time)))
         if uid == own_username.get() : 
-            ttk.Label(message_box, text="You" , font=("TkDefault", 13, "bold"), ).grid(column=1, row=message_counter, sticky=(E))
-            ttk.Label(message_box, text=text , font=message_font2, foreground="blue", wraplength=620, justify="right").grid(column=1, row=message_counter+1, sticky=(E))
-            ttk.Label(message_box, text=real_time , font=("TkDefault", 8, "normal"), ).grid(column=1, row=message_counter+2, sticky=(E))
-            message_counter += 3
+            message_canvas.insert(END, f"You\n", "you_header")
+            message_canvas.insert(END, f"{text}\n", "you_msg")
+            message_canvas.insert(END, f"{real_time}\n", "you_time")
         else :
-            ttk.Label(message_box, text=chat_username.get() , font=("TkDefault", 12, "bold"), ).grid(column=1, row=message_counter, sticky=(W))
-            ttk.Label(message_box, text=text , font=message_font2,justify="left",wraplength=620).grid(column=1, row=message_counter+1, sticky=(W))
-            ttk.Label(message_box, text=real_time , font=("TkDefault", 8, "normal"), ).grid(column=1, row=message_counter+2, sticky=(W))
-            message_counter += 3
+            message_canvas.insert(END, f"{chat_username.get()}\n", "other_header")
+            message_canvas.insert(END, f"{text}\n", "other_msg")
+            message_canvas.insert(END, f"{real_time}\n", "other_time")
 
-    message_canvas.yview_moveto(0)
+    message_canvas.configure(state="disabled")
+    message_canvas.see(END)
+
     
 
 def load_new_message_if(message):
-    global message_counter
     text ,uid ,time = message
     real_time = strftime('%H:%M:%S %d.%m.%Y', localtime(float(time)))
     if uid == own_username.get() : 
-        ttk.Label(message_box, text="You" , font=("TkDefault", 13, "bold"), ).grid(column=1, row=message_counter, sticky=(E))
-        ttk.Label(message_box, text=text , font=message_font2, foreground="blue").grid(column=1, row=message_counter+1, sticky=(E))
-        ttk.Label(message_box, text=real_time , font=("TkDefault", 8, "normal"), ).grid(column=1, row=message_counter+2, sticky=(E))
-        message_counter += 3
+        message_canvas.insert(END, f"You\n", "you_header")
+        message_canvas.insert(END, f"{text}\n", "you_msg")
+        message_canvas.insert(END, f"{real_time}\n", "you_time")
     else :
-        ttk.Label(message_box, text=chat_username.get() , font=("TkDefault", 12, "bold"), ).grid(column=1, row=message_counter, sticky=(W))
-        ttk.Label(message_box, text=text , font=message_font2).grid(column=1, row=message_counter+1, sticky=(W))
-        ttk.Label(message_box, text=real_time , font=("TkDefault", 8, "normal"), ).grid(column=1, row=message_counter+2, sticky=(W))
-        message_counter += 3
+        message_canvas.insert(END, f"{chat_username.get()}\n", "other_header")
+        message_canvas.insert(END, f"{text}\n", "other_msg")
+        message_canvas.insert(END, f"{real_time}\n", "other_time")
 
+    message_canvas.configure(state="disabled")
+    message_canvas.see(END)
 def check_login_if(own_uid, own_password):
     attempts = 0
     login_status = check_login(own_uid, own_password)
@@ -257,8 +254,7 @@ def logout_if():
     for child in chat_list.winfo_children():
         if isinstance(child, ttk.Button):
             child.destroy()
-    for child in message_box.winfo_children():
-        child.destroy()
+    messsage_canvas.delete("1.0", END)
     for child in chat_box.winfo_children():
         child.grid_forget()
     open_chats()
@@ -361,7 +357,6 @@ chat_username = StringVar()
 own_userstring = StringVar()
 open_chat_uid = StringVar()
 chats_number = 0
-message_counter = 0
 
 # Fonts
 fat_font = ("TkDefault", 24, "bold")
@@ -375,7 +370,6 @@ login_button_style = ttk.Style()
 login_button_style.configure("Login_Button.TButton", font=("Helvetica", 11, "normal"), width=12, anchor="center", padding=3)
 signup_button_style = ttk.Style()
 signup_button_style.configure("Signup_Button.TButton", font=("Helvetica", 11, "normal"), anchor="center", padding=3)
-
 
 mainframe = ttk.Frame(root, padding=12)
 mainframe.columnconfigure(1, weight=1)
@@ -443,19 +437,17 @@ chat_box.grid(column=1, row=2, sticky=(N, W, E, S))
 chat_box.columnconfigure(1, weight=1)
 chat_box.rowconfigure(2, weight=1)
 
-message_canvas = Canvas(chat_box)
+message_canvas = Text(chat_box, wrap="word", state="disabled", borderwidth=1, relief="solid")
 message_canvas.grid(column=1, row=2, columnspan=2, sticky=NSEW)
 message_canvas.rowconfigure(2,weight=1)
 
-message_box = ttk.Frame(message_canvas, padding= 7, width=450, borderwidth=1, relief="solid")
-message_box.columnconfigure(1, weight=1)
-
-message_scrollbar = ttk.Scrollbar(chat_box, orient="vertical", command=message_canvas.yview)
-message_scrollbar.grid(column=3,row=2,sticky=NS)
-message_box.bind("<Configure>",lambda e: message_canvas.configure(scrollregion=message_canvas.bbox("all")))
-message_canvas.configure(yscrollcommand=message_scrollbar.set)
-message_window = message_canvas.create_window(0, 0, window=message_box, anchor=NW)
-message_canvas.bind("<Configure>", lambda e: message_canvas.itemconfig(message_window, width=e.width))
+#Tags
+message_canvas.tag_configure("you_header", justify="right", rmargin=6, font=("TkDefaultFont", 12, "bold"), spacing1=10)
+message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=("TkDefaultFont", 12), foreground="#0b57d0", spacing1=2)
+message_canvas.tag_configure("you_time", justify="right", rmargin=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
+message_canvas.tag_configure("other_header", justify="left", lmargin1=6, font=("TkDefaultFont", 12, "bold"), spacing1=10)
+message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=("TkDefaultFont", 12), foreground="#1f1f1f", spacing1=2)
+message_canvas.tag_configure("other_time", justify="left", lmargin1=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
 
 #Settings
 Settings_box = ttk.Frame(Options_box, width=500)
@@ -502,8 +494,9 @@ send_button = ttk.Button(chat_box,text="Send",command= lambda : send_message_if(
 Column_two = ttk.Frame(mainframe, width=200, padding= 0)
 Column_two.grid(column=2, row=2, sticky=(N, W, E, S))
 Column_two.columnconfigure(1, weight=1)
+Column_two.rowconfigure(1, weight=1)
 
-chats_canvas = Canvas(Column_two,width=244, height=500)
+chats_canvas = Canvas(Column_two,width=244)
 chats_canvas.grid(column=1,row=1, sticky=NSEW)
 
 chat_list = ttk.Frame(chats_canvas, width=200, padding= (7,0,7,0))
