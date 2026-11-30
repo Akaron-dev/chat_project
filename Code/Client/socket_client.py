@@ -29,13 +29,11 @@ if os.path.exists(CONFIG_PATH):
     except Exception:
         pass
 
-SERVER_IP = SERVER_IP  # Backward-compatibility alias
-
 def create_connection(): # Creates and returns a connected socket to SERVER_IP:SERVER_PORT. When USE_TLS is True (required for Tailscale Funnel on ports 443/8443/10000), wraps the socket in TLS with Server Name Indication (SNI).
     raw_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     if USE_TLS:
         context = ssl.create_default_context()
-        sock = context.wrap_socket(raw_sock, SERVER_IPname=SERVER_IP)
+        sock = context.wrap_socket(raw_sock, server_hostname=SERVER_IP)
         sock.connect((SERVER_IP, SERVER_PORT))
         return sock
     else:
