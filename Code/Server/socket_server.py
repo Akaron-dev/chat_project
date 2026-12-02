@@ -94,7 +94,19 @@ def handle_client(client_socket, client_address):
             msg_content = data.get('msg_content')
             timestamp = int(data.get('timestamp'))
             sessionkey = int(data.get('sessionkey'))
-            print(data)
+            if msg_type == 0:
+                action = "signup" if uid == 0 else "login"
+                print(f"[Auth] {action} request (timestamp={timestamp})")
+            else:
+                safe_data = {
+                    "msg_type": msg_type,
+                    "receipient_id": receipient_id,
+                    "uid": uid,
+                    "msg_content": msg_content,
+                    "timestamp": timestamp,
+                    "sessionkey": "***",
+                }
+                print(safe_data)
 
             response = "Invalid request type"
 
