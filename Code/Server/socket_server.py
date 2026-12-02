@@ -1,37 +1,93 @@
+import os
 import socket
 import threading
 import json
 import account_handling
 import sqlite3
 
+DB_DIR = os.path.abspath(
+    os.environ.get(
+        "CHAT_DB_DIR",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    )
+)
+DB_PATH = os.path.join(DB_DIR, "data.db")
+
 active_clients = {}
 
+def init_db(db_dir=None): # Ensure the designated DB directory and schema exist, and align CWD for account_handling.
+    global DB_DIR, DB_PATH
+    if db_dir is not None:
+        DB_DIR = os.path.abspath(db_dir)
+        DB_PATH = os.path.join(DB_DIR, "data.db")
+
+    os.makedirs(DB_DIR, exist_ok=True)
+    os.chdir(DB_DIR)
+
+    if not os.path.exists(DB_PATH):
+        print(f"Database not found at {DB_PATH}. Creating a new database...")
+    else:
+        print(f"Using existing database at {DB_PATH}")
+
+    with sqlite3.connect(DB_PATH, timeout=10.0) as connection:
+        cursor = connection.cursor()
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS users (
+                uid INTEGER PRIMARY KEY,
+                password_hash TEXT,
+                sessionkey INTEGER
+            )
+        ''')
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS messages (
+                msg_type INTEGER,
+                receipient_id INTEGER,
+                sender_id INTEGER,
+                msg_content TEXT,
+                timestamp INTEGER
+            )
+        ''')
+        connection.commit()
+
+    return DB_PATH
+
 def run_server():
+    init_db()
     host_ip = '0.0.0.0'
     host_port = 7567
+    server = None
     try:
         server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         server.bind((host_ip, host_port))
         server.listen()
+        print(f"Server listening on {host_ip}:{host_port}")
 
         while True:
             client_socket, client_address = server.accept()
-            thread = threading.Thread(target=handle_client, args=(client_socket, client_address))
+            thread = threading.Thread(target=handle_client, args=(client_socket, client_address), daemon=True)
             thread.start()
     except Exception as e:
         print(f'Error: {e}')
     finally:
-        server.close()
+        if server:
+            server.close()
 
 def handle_client(client_socket, client_address):
     current_uid = None
     try:
         while True:
-            raw_bytes = client_socket.recv(2048)
+            raw_bytes = client_socket.recv(4096)
             if not raw_bytes:
                 break
-            json_string = raw_bytes.decode('utf-8')
-            data = json.loads(json_string)
+            try:
+                json_string = raw_bytes.decode('utf-8')
+                data = json.loads(json_string)
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                break
+            if not isinstance(data, dict):
+                break
+
             msg_type = int(data.get('msg_type'))
             receipient_id = int(data.get('receipient_id'))
             uid = int(data.get('uid'))
@@ -52,16 +108,15 @@ def handle_client(client_socket, client_address):
                     if sessionkey != 0:
                         current_uid = uid
                         active_clients[uid] = client_socket
-                        
-                        connection = sqlite3.connect('data.db')
-                        cursor = connection.cursor()
-                        cursor.execute('SELECT sender_id, msg_content, timestamp FROM messages WHERE receipient_id = ?', (uid,))
-                        unread = cursor.fetchall()
-                        if unread:
-                            response += f" | Unread messages: {unread}"
-                            cursor.execute('DELETE FROM messages WHERE receipient_id = ?', (uid,))
-                            connection.commit()
-                        connection.close()
+
+                        with sqlite3.connect(DB_PATH, timeout=10.0) as connection:
+                            cursor = connection.cursor()
+                            cursor.execute('SELECT sender_id, msg_content, timestamp FROM messages WHERE receipient_id = ?', (uid,))
+                            unread = cursor.fetchall()
+                            if unread:
+                                response += f" | Unread messages: {unread}"
+                                cursor.execute('DELETE FROM messages WHERE receipient_id = ?', (uid,))
+                                connection.commit()
 
             elif msg_type == 100:
                 if msg_content.lower() == 'close':
@@ -73,15 +128,14 @@ def handle_client(client_socket, client_address):
                 if account_handling.sessionkey_verification(uid, sessionkey):
                     current_uid = uid
                     active_clients[uid] = client_socket
-                    
-                    connection = sqlite3.connect('data.db')
-                    cursor = connection.cursor()
-                    cursor.execute('INSERT INTO messages VALUES (?, ?, ?, ?, ?)',
-                                    (msg_type, receipient_id, uid, msg_content, timestamp)
-                                   )
-                    connection.commit()
-                    connection.close()
-                    
+
+                    with sqlite3.connect(DB_PATH, timeout=10.0) as connection:
+                        cursor = connection.cursor()
+                        cursor.execute('INSERT INTO messages VALUES (?, ?, ?, ?, ?)',
+                                        (msg_type, receipient_id, uid, msg_content, timestamp)
+                                       )
+                        connection.commit()
+
                     if receipient_id in active_clients:
                         live_payload = f"\n[Message from {uid}]: {msg_content}\n"
                         try:
@@ -94,6 +148,8 @@ def handle_client(client_socket, client_address):
                     response = 'Not authorized, login required'
 
             client_socket.send(response.encode('utf-8'))
+    except (ConnectionResetError, BrokenPipeError):
+        pass
     except Exception as e:
         print(f'Error when handling {e}')
     finally:
@@ -101,4 +157,5 @@ def handle_client(client_socket, client_address):
             del active_clients[current_uid]
         client_socket.close()
 
-run_server()
+if __name__ == '__main__':
+    run_server()
