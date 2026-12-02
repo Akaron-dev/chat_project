@@ -36,3 +36,7 @@ Thumbs.db
 *.toc
 *.lof
 *.lot
+
+# Security and sensitive files
+*.db
+data.db

@@ -575,17 +575,36 @@ def get_open_chats(): # Called by Interface.build_chats(). Returns list of (nick
 def get_chats_if(): # Called by Interface.get_chats_if(). Returns list of (nickname, uid) tuples.
     return get_open_chats()
 
-def load_messages(chat_uid): # Called by Interface.load_messages_if(chat_uid). Returns list of (text, sender_uid, timestamp) tuples.
-    if not state["uid"]:
+def total_messages(chat_uid): # Called by Interface.load_messages_if(chat_uid, page). Returns total number of stored messages for chat_uid.
+    if not state["uid"] or not chat_uid:
+        return 0
+    with sqlite3.connect(get_db_path(state["uid"]), timeout=10.0) as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            'SELECT COUNT(*) FROM local_messages WHERE chat_uid = ?',
+            (str(chat_uid),)
+        )
+        row = cursor.fetchone()
+    return int(row[0]) if row else 0
+
+def load_messages(chat_uid, first_msg, last_msg): # Called by Interface.load_messages_if(chat_uid, page). Returns list of (text, sender_uid, timestamp) tuples for the 1-based inclusive range [first_msg, last_msg].
+    if not state["uid"] or not chat_uid:
         return []
+    start = max(1, int(first_msg))
+    end = int(last_msg)
+    if end < start:
+        return []
+    offset = start - 1
+    limit = end - start + 1
     with sqlite3.connect(get_db_path(state["uid"]), timeout=10.0) as conn:
         cursor = conn.cursor()
         cursor.execute('''
             SELECT msg_content, sender_uid, timestamp 
             FROM local_messages 
             WHERE chat_uid = ? 
-            ORDER BY timestamp ASC
-        ''', (str(chat_uid),))
+            ORDER BY timestamp ASC, id ASC
+            LIMIT ? OFFSET ?
+        ''', (str(chat_uid), limit, offset))
         rows = cursor.fetchall()
     return [(row[0], str(row[1]), row[2]) for row in rows]
 
