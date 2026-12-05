@@ -4,6 +4,10 @@ from time import *
 from socket_client import *
 #import whatever for functions to work
 
+#Remove
+def Username_Changes(Changes):
+    print(Changes)
+
 def open_menu():
     chats_canvas.grid_forget()
     Option_button.grid_forget()
@@ -47,6 +51,43 @@ def open_credits():
     Options_box.grid(column=1, row=2, sticky=(N, W, E, S))
     Credits_box.grid(column=1, row=1, sticky=(N, W, E, S))
 
+def open_contacts():
+    chat_box.grid_forget()
+    chat_entry.delete(0, END)
+    for child in Options_box.winfo_children():
+        child.grid_forget()
+    Options_box.grid(column=1, row=2, sticky=(N, W, E, S))
+    contact_editor_box.grid(column=1, row=1, sticky=(N, W, E, S))
+
+    Contacts = get_open_chats()
+    for i, user in enumerate(Contacts):
+        username = user[0]
+        uid = user[1]
+        User = ttk.Label(contact_editor_box, text=uid, font=contact_font, padding=(5,10,2,0))
+        ttk.Label(contact_editor_box, text="Username:", font=contact_font, padding=(5,10,2,2)).grid(column=1, row=i+2, sticky=(W))
+        ttk.Label(contact_editor_box, text="UID:", font=contact_font, padding=(5,10,0,2)).grid(column=3, row=i+2, sticky=(W))
+        Username = ttk.Entry(contact_editor_box, font=message_font)
+        Username.insert(0, username)
+        User.grid(column=4, row=i+2, sticky=(W))
+        Username.grid(column=2, row=i+2, sticky=(W), pady=10)
+
+def save_usernames():
+    print("Saving usernames...")
+    Contacts = get_open_chats()
+    changes = []
+    for i, user in enumerate(Contacts):
+        username = user[0]
+        uid = user[1]
+        for child in contact_editor_box.winfo_children():
+            if isinstance(child, ttk.Entry):
+                new_username = child.get()
+                if new_username != username:
+                    changes.append((uid, new_username))
+                    print("change")
+    if changes != []:
+        open_contacts()
+        Username_Changes(changes)
+
 def open_chat(user_tuple):
     global page_number
     page_number = 1
@@ -79,18 +120,21 @@ def build_chats() :
     chats_number = len(open_chats)
 
 def load_messages_if(chat_uid, page):
-    total_msg = total_messages(chat_uid)
+    global max_page
+    max_page = False
+    total_msg = total_messages(chat_uid)+1
     last_msg = total_msg - (page - 1) * 60
-    first_msg = total_msg - (page * 60) - 1
-    if first_msg < 0:
+    first_msg = last_msg - 59
+    if first_msg <= 1:
         first_msg = 1
+        max_page = True
         if last_msg > total_msg:
             last_msg = total_msg
         else:
             last_msg = 60
     if last_msg > total_msg:
         last_msg = total_msg
-        first_msg = total_msg - 59
+        first_msg = total_msg - 61
     messages_render = load_messages(chat_uid, first_msg, last_msg)
     message_canvas.configure(state="normal")
     message_canvas.delete("1.0", END)
@@ -276,8 +320,10 @@ def next_page():
 
 def previous_page():
     global page_number
-    page_number += 1
-    load_messages_if(open_chat_uid.get(), page_number)
+    global max_page
+    if max_page is False:
+        page_number += 1
+        load_messages_if(open_chat_uid.get(), page_number)
 
 root = Tk()
 root.title("PY Chat")
@@ -291,12 +337,14 @@ own_userstring = StringVar()
 open_chat_uid = StringVar()
 chats_number = 0
 page_number = 1
+max_page = False
 
 # Fonts
 fat_font = ("TkDefault", 24, "bold")
 user_font = ("TkDefault", 14, "bold")
 message_font = ("TkDefault", 12, "normal")
 message_font2 = ("TkDefault", 14, "normal")
+contact_font = ("TkDefault", 12, "bold")
 
 style = ttk.Style()
 style.configure("Chat_Button.TButton", font=("Helvetica", 14, "normal"), width=20, anchor="w", padding=3)
@@ -304,6 +352,8 @@ login_button_style = ttk.Style()
 login_button_style.configure("Login_Button.TButton", font=("Helvetica", 11, "normal"), width=12, anchor="center", padding=3)
 signup_button_style = ttk.Style()
 signup_button_style.configure("Signup_Button.TButton", font=("Helvetica", 11, "normal"), anchor="center", padding=3)
+style3 = ttk.Style()
+style3.configure("save_Button.TButton", font=("Helvetica", 12, "normal"), width=15, anchor="center", padding=3)
 
 mainframe = ttk.Frame(root, padding=12)
 mainframe.columnconfigure(1, weight=1)
@@ -419,6 +469,12 @@ ttk.Label(Credits_box, text="Thomas Graf", font=message_font, padding=2, anchor=
 ttk.Label(Credits_box, text="Special Thanks to :", font=user_font, padding=5, anchor="center").grid(column=1, row=6, sticky=(W, E))
 ttk.Label(Credits_box, text="Felix Angerer, Silas Roth, Irina Läubli", font=message_font, padding=2, anchor="center").grid(column=1, row=7, sticky=(W, E))
 
+#contact editor
+contact_editor_box = ttk.Frame(Options_box)
+ttk.Label(contact_editor_box, text="Contacts:", font=("TkDefault", 16, "bold"), padding=(5,5,5,5)).grid(column=1, row=1, columnspan=2, sticky=(N, W))
+ttk.Button(contact_editor_box, text="Save Changes",command=save_usernames, style="save_Button.TButton").grid(column=6, row=1, sticky=(N, E))
+contact_editor_box.columnconfigure(6, weight=1)
+
 # Send message 
 chat_entry = ttk.Entry(chat_box, width=40, font=message_font)
 send_button = ttk.Button(chat_box,text="Send",command= lambda : send_message_if(chat_entry.get(),open_chat_uid.get()))
@@ -456,7 +512,8 @@ ttk.Label(menu_list, text="Options", font=("TkDefault", 16, "bold"), padding=(5,
 ttk.Button(menu_list, text="Settings", style="Chat_Button.TButton", command=open_settings).grid(column=1, row=2, sticky=(W))
 ttk.Button(menu_list, text="Add Contact", style="Chat_Button.TButton", command=open_add_contact).grid(column=1, row=3, sticky=(W))
 ttk.Button(menu_list, text="Credits", style="Chat_Button.TButton", command=open_credits).grid(column=1, row=4, sticky=(W))
-ttk.Button(menu_list, text="Logout", style="Chat_Button.TButton", command=logout_if).grid(column=1, row=5, sticky=(W))
+ttk.Button(menu_list, text="Contacts", style="Chat_Button.TButton", command=open_contacts).grid(column=1, row=5, sticky=(W))
+ttk.Button(menu_list, text="Logout", style="Chat_Button.TButton", command=logout_if).grid(column=1, row=6, sticky=(W))
 
 login_entry.focus()
 root.bind('<Return>', lambda event: login_button.invoke())
