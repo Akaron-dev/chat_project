@@ -461,12 +461,7 @@ ttk.Button(menu_list, text="Logout", style="Chat_Button.TButton", command=logout
 login_entry.focus()
 root.bind('<Return>', lambda event: login_button.invoke())
 
-logindata = is_loggedin()
-if logindata[0] == 1 :
-    number, uid, password = logindata
-    check_login_if(uid, password)
-
-def refresh_chat_list():
+def refresh_chat_list(): # Rebuilds the chat sidebar buttons from the current contacts list.
     for child in chat_list.winfo_children():
         if isinstance(child, ttk.Button):
             child.destroy()
@@ -474,8 +469,13 @@ def refresh_chat_list():
 
 register_ui_callbacks(
     get_active_uid=lambda: open_chat_uid.get(),
-    on_message=lambda msg: root.after(0, lambda: load_new_message_if(msg)),
+    on_message=lambda msg: root.after(0, lambda m=msg: load_new_message_if(m)),
     on_new_chat=lambda: root.after(0, refresh_chat_list)
 )
+
+logindata = is_loggedin()
+if logindata[0] == 1 :
+    number, uid, password = logindata
+    check_login_if(uid, password)
 
 root.mainloop()
