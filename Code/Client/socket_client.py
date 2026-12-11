@@ -6,8 +6,6 @@ import time
 import os
 import sys
 import sqlite3
-import ast
-import re
 
 # Ensure directory is in sys.path to reliably import RSA module
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -17,8 +15,9 @@ SERVER_IP = '127.0.0.1'
 SERVER_PORT = 7567
 USE_TLS = (SERVER_PORT in (443, 8443, 10000))
 
-# Optional override via server_config.json if present
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "server_config.json")
+# Optional override via server_config.json if present (supports PyInstaller bundle via _MEIPASS)
+CONFIG_DIR = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+CONFIG_PATH = os.path.join(CONFIG_DIR, "server_config.json")
 if os.path.exists(CONFIG_PATH):
     try:
         with open(CONFIG_PATH, "r", encoding="utf-8") as f:
@@ -29,15 +28,24 @@ if os.path.exists(CONFIG_PATH):
     except Exception:
         pass
 
-def create_connection(): # Creates and returns a connected socket to SERVER_IP:SERVER_PORT. When USE_TLS is True (required for Tailscale Funnel on ports 443/8443/10000), wraps the socket in TLS with Server Name Indication (SNI).
+DATA_DIR_OVERRIDE = None
+MAX_FRAME_BYTES = 16 * 1024 * 1024
+REKEY_COOLDOWN_SECONDS = 3.0
+
+def create_connection(): # Creates and returns a connected socket to SERVER_IP:SERVER_PORT (with optional env overrides and TLS).
+    host = os.environ.get("PALLIUM_SERVER_HOST", SERVER_IP)
+    port = int(os.environ.get("PALLIUM_SERVER_PORT", SERVER_PORT))
+    env_tls = os.environ.get("PALLIUM_USE_TLS")
+    use_tls = USE_TLS if env_tls is None else (env_tls.strip().lower() in ("1", "true", "yes"))
+
     raw_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    if USE_TLS:
+    if use_tls:
         context = ssl.create_default_context()
-        sock = context.wrap_socket(raw_sock, server_hostname=SERVER_IP)
-        sock.connect((SERVER_IP, SERVER_PORT))
+        sock = context.wrap_socket(raw_sock, server_hostname=host)
+        sock.connect((host, port))
         return sock
     else:
-        raw_sock.connect((SERVER_IP, SERVER_PORT))
+        raw_sock.connect((host, port))
         return raw_sock
 
 VALID_INVITE_CODES = None # When set to None, any invite code is valid. Otherwise, only the codes in this list are valid.
@@ -49,11 +57,13 @@ state = {
     "private_key": None,
     "public_key": None,
     "chat_keys": {},
+    "chat_key_meta": {},
     "public_keys": {},
-    "pending_outgoing": {}
+    "last_rekey_req": {}
 }
 
 client_socket = None
+client_rfile = None
 is_running = False
 recv_thread = None
 send_lock = threading.Lock()
@@ -72,10 +82,44 @@ def register_ui_callbacks(get_active_uid=None, on_message=None, on_new_chat=None
     if on_new_chat:
         ui_callbacks["on_new_chat"] = on_new_chat
 
-def get_db_path(own_uid): # Returns the path to the local SQLite database file for this user. The database file is named 'client_<uid>.db'.
-    return f"client_{own_uid}.db"
+def get_data_dir(): # Returns the per-user Pallium data directory (or test override) and ensures it exists.
+    if DATA_DIR_OVERRIDE:
+        data_dir = os.path.abspath(DATA_DIR_OVERRIDE)
+    elif os.environ.get("PALLIUM_DATA_DIR"):
+        data_dir = os.path.abspath(os.environ["PALLIUM_DATA_DIR"])
+    else:
+        base_dir = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
+        data_dir = os.path.join(base_dir, "Pallium")
+    os.makedirs(data_dir, exist_ok=True)
+    return data_dir
 
-def init_local_db(own_uid): # Initializes the SQLite tables for this user. Creates 'local_messages', 'contacts', and cryptographic key tables if they don't exist.
+def get_db_path(own_uid): # Returns the full path to the local SQLite database file for this user inside the Pallium data directory.
+    return os.path.join(get_data_dir(), f"client_{own_uid}.db")
+
+def get_session_path(): # Returns the full path to the persistent session.json file inside the Pallium data directory.
+    return os.path.join(get_data_dir(), "session.json")
+
+def send_json_frame(sock, payload, lock=None): # Serializes a dict as compact NDJSON and sends all bytes, optionally synchronized by a lock.
+    raw = (json.dumps(payload, separators=(",", ":")) + "\n").encode("utf-8")
+    if lock is not None:
+        with lock:
+            sock.sendall(raw)
+    else:
+        sock.sendall(raw)
+
+def recv_json_frame(rfile): # Reads and parses one NDJSON frame from a buffered binary stream, returning None on EOF.
+    while True:
+        line = rfile.readline(MAX_FRAME_BYTES + 1)
+        if not line:
+            return None
+        if len(line) > MAX_FRAME_BYTES:
+            raise ValueError("Frame exceeds maximum size")
+        stripped = line.rstrip(b"\r\n")
+        if not stripped:
+            continue
+        return json.loads(stripped.decode("utf-8"))
+
+def init_local_db(own_uid): # Initializes the SQLite tables for this user and migrates chat_keys metadata columns if needed.
     with sqlite3.connect(get_db_path(own_uid), timeout=10.0) as conn:
         cursor = conn.cursor()
         cursor.execute('''
@@ -112,9 +156,18 @@ def init_local_db(own_uid): # Initializes the SQLite tables for this user. Creat
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS chat_keys (
                 chat_uid TEXT PRIMARY KEY,
-                fernet_key TEXT NOT NULL
+                fernet_key TEXT NOT NULL,
+                key_epoch INTEGER NOT NULL DEFAULT 0,
+                key_owner_uid INTEGER NOT NULL DEFAULT 0
             )
         ''')
+        # Idempotent schema migration for pre-existing local databases
+        cursor.execute('PRAGMA table_info(chat_keys)')
+        existing_cols = {row[1] for row in cursor.fetchall()}
+        if 'key_epoch' not in existing_cols:
+            cursor.execute('ALTER TABLE chat_keys ADD COLUMN key_epoch INTEGER NOT NULL DEFAULT 0')
+        if 'key_owner_uid' not in existing_cols:
+            cursor.execute('ALTER TABLE chat_keys ADD COLUMN key_owner_uid INTEGER NOT NULL DEFAULT 0')
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS pending_messages (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -124,7 +177,7 @@ def init_local_db(own_uid): # Initializes the SQLite tables for this user. Creat
         ''')
         conn.commit()
 
-def init_keys(own_uid): # Initializes user's RSA keys and loads contacts' public keys and chat fernet keys.
+def init_keys(own_uid): # Initializes user's RSA keys and loads contacts' public keys and chat fernet keys with epoch metadata.
     with sqlite3.connect(get_db_path(own_uid), timeout=10.0) as conn:
         cursor = conn.cursor()
         cursor.execute('SELECT key_name, key_value FROM user_keys')
@@ -143,10 +196,15 @@ def init_keys(own_uid): # Initializes user's RSA keys and loads contacts' public
         cursor.execute('SELECT uid, public_key_pem FROM public_keys')
         state["public_keys"] = {str(row[0]): row[1] for row in cursor.fetchall()}
 
-        cursor.execute('SELECT chat_uid, fernet_key FROM chat_keys')
-        state["chat_keys"] = {str(row[0]): row[1] for row in cursor.fetchall()}
+        cursor.execute('SELECT chat_uid, fernet_key, key_epoch, key_owner_uid FROM chat_keys')
+        state["chat_keys"] = {}
+        state["chat_key_meta"] = {}
+        for chat_uid, fernet_key, key_epoch, key_owner_uid in cursor.fetchall():
+            c_uid = str(chat_uid)
+            state["chat_keys"][c_uid] = fernet_key
+            state["chat_key_meta"][c_uid] = (int(key_epoch or 0), int(key_owner_uid or 0))
 
-    state["pending_outgoing"] = {}
+    state["last_rekey_req"] = {}
 
 def save_contact_public_key(own_uid, contact_uid, pubkey_pem): # Saves a contact's RSA Public Key (PEM) to the local SQLite database and in-memory state.
     contact_uid_str = str(contact_uid)
@@ -157,14 +215,63 @@ def save_contact_public_key(own_uid, contact_uid, pubkey_pem): # Saves a contact
                        (contact_uid_str, pubkey_pem))
         conn.commit()
 
-def save_chat_fernet_key(own_uid, chat_uid, fernet_key): # Saves a chat's Fernet key to the local SQLite database and in-memory state.
+def save_chat_fernet_key(own_uid, chat_uid, fernet_key, key_epoch=0, key_owner_uid=0): # Saves a chat's Fernet key and ordering metadata to SQLite and in-memory state.
     chat_uid_str = str(chat_uid)
+    epoch_int = int(key_epoch or 0)
+    owner_int = int(key_owner_uid or 0)
     state["chat_keys"][chat_uid_str] = fernet_key
+    state["chat_key_meta"][chat_uid_str] = (epoch_int, owner_int)
     with sqlite3.connect(get_db_path(own_uid), timeout=10.0) as conn:
         cursor = conn.cursor()
-        cursor.execute('INSERT OR REPLACE INTO chat_keys (chat_uid, fernet_key) VALUES (?, ?)',
-                       (chat_uid_str, fernet_key))
+        cursor.execute(
+            'INSERT OR REPLACE INTO chat_keys (chat_uid, fernet_key, key_epoch, key_owner_uid) VALUES (?, ?, ?, ?)',
+            (chat_uid_str, fernet_key, epoch_int, owner_int)
+        )
         conn.commit()
+
+def delete_chat_fernet_key(own_uid, chat_uid): # Removes a stale Fernet key for chat_uid from memory and SQLite.
+    chat_uid_str = str(chat_uid)
+    state["chat_keys"].pop(chat_uid_str, None)
+    state["chat_key_meta"].pop(chat_uid_str, None)
+    with sqlite3.connect(get_db_path(own_uid), timeout=10.0) as conn:
+        cursor = conn.cursor()
+        cursor.execute('DELETE FROM chat_keys WHERE chat_uid = ?', (chat_uid_str,))
+        conn.commit()
+
+def next_key_epoch(chat_uid, min_epoch=0): # Computes a strictly advancing millisecond epoch for issuing a new Fernet key.
+    cur_epoch = state["chat_key_meta"].get(str(chat_uid), (0, 0))[0]
+    return max(int(time.time() * 1000), cur_epoch + 1, int(min_epoch or 0))
+
+def issue_new_fernet_key(own_uid, peer_uid, pubkey_pem, min_epoch=0): # Generates, persists, and sends a new RSA-encrypted Fernet key to peer_uid.
+    peer_uid_str = str(peer_uid)
+    f_key = RSA.generate_fernet_key()
+    enc_f_key = RSA.encrypt_fernet_key(pubkey_pem, f_key)
+    epoch = next_key_epoch(peer_uid_str, min_epoch=min_epoch)
+    save_chat_fernet_key(own_uid, peer_uid_str, f_key, key_epoch=epoch, key_owner_uid=int(own_uid))
+    fernet_msg = json.dumps({
+        "type": "fernet_key",
+        "payload": enc_f_key,
+        "from_uid": int(own_uid),
+        "key_epoch": epoch
+    })
+    send_raw_payload(peer_uid_str, fernet_msg)
+    return f_key
+
+def request_rekey(peer_uid, force_rekey=True): # Sends a rate-limited key_req (including own public key) to recover from missing or stale keys.
+    peer_uid_str = str(peer_uid)
+    now_mono = time.monotonic()
+    last_ts = state["last_rekey_req"].get(peer_uid_str, -9999.0)
+    if now_mono - last_ts < REKEY_COOLDOWN_SECONDS:
+        return False
+    state["last_rekey_req"][peer_uid_str] = now_mono
+    cur_epoch = state["chat_key_meta"].get(peer_uid_str, (0, 0))[0]
+    req_payload = {
+        "type": "key_req",
+        "rekey": bool(force_rekey),
+        "pubkey": state.get("public_key"),
+        "min_epoch": cur_epoch + 1
+    }
+    return send_raw_payload(peer_uid_str, json.dumps(req_payload))
 
 def save_pending_message(own_uid, recipient_uid, msg_content): # Saves a pending message to the local SQLite database for later sending when the recipient's key is available.
     with sqlite3.connect(get_db_path(own_uid), timeout=10.0) as conn:
@@ -184,7 +291,7 @@ def get_and_clear_pending_messages(own_uid, recipient_uid): # Retrieves and clea
             conn.commit()
     return [row[1] for row in rows]
 
-def send_raw_payload(recipient_id, content_str): # Sends a raw JSON payload to the server for a specific recipient. The payload is sent over the existing socket connection.
+def send_raw_payload(recipient_id, content_str): # Sends a framed msg_type 200 JSON payload to the server for a specific recipient.
     global client_socket
     if not client_socket or not state["uid"] or not state["sessionkey"]:
         return False
@@ -197,43 +304,62 @@ def send_raw_payload(recipient_id, content_str): # Sends a raw JSON payload to t
             "timestamp": int(time.time()),
             "sessionkey": int(state["sessionkey"])
         }
-        with send_lock:
-            client_socket.sendall(json.dumps(payload).encode('utf-8'))
+        send_json_frame(client_socket, payload, lock=send_lock)
         return True
     except Exception as e:
         print(f"Error sending payload to {recipient_id}: {e}")
         return False
 
-def flush_pending_messages(recipient_uid): # Sends any pending messages for a specific recipient that were stored while waiting for the recipient's Fernet key. This function retrieves pending messages from both in-memory and database storage, encrypts them with the Fernet key, and sends them to the recipient.
+def send_unread_ack(ack_ids): # Sends msg_type 201 to acknowledge processed offline messages so the server can delete them.
+    global client_socket
+    if not ack_ids or not client_socket or not state["uid"] or not state["sessionkey"]:
+        return False
+    try:
+        payload = {
+            "msg_type": 201,
+            "receipient_id": 0,
+            "uid": int(state["uid"]),
+            "msg_content": "",
+            "timestamp": int(time.time()),
+            "sessionkey": int(state["sessionkey"]),
+            "ack_ids": ack_ids
+        }
+        send_json_frame(client_socket, payload, lock=send_lock)
+        return True
+    except Exception as e:
+        print(f"Error sending unread ack: {e}")
+        return False
+
+def flush_pending_messages(recipient_uid): # Encrypts and sends any queued SQLite pending messages for recipient_uid once a Fernet key is available.
     recipient_uid = str(recipient_uid)
     f_key = state["chat_keys"].get(recipient_uid)
-    if not f_key:
+    if not f_key or not state.get("uid"):
         return
-    # In-memory pending messages
-    pending = state["pending_outgoing"].pop(recipient_uid, [])
-    # Plus database pending messages
-    if state.get("uid"):
-        db_pending = get_and_clear_pending_messages(state["uid"], recipient_uid)
-        pending.extend(db_pending)
-
+    pending = get_and_clear_pending_messages(state["uid"], recipient_uid)
     for msg_text in pending:
         try:
             cipher = RSA.fernet_encrypt(f_key, msg_text)
             payload_str = json.dumps({"type": "chat_msg", "payload": cipher})
-            time.sleep(0.05)
             send_raw_payload(recipient_uid, payload_str)
         except Exception as e:
             print(f"Error sending flushed message to {recipient_uid}: {e}")
 
-def handle_incoming_payload(sender_uid, content, timestamp=None): # Handles an incoming message payload from a sender. This function processes the content, determines if it's a protocol message (e.g., key exchange, encrypted chat), and takes appropriate actions such as saving messages, decrypting them, or requesting keys. It also updates the UI via registered callbacks.
+def _ensure_contact_and_notify(own_uid, contact_uid): # Adds a contact if missing and invokes the on_new_chat UI callback when created.
+    if ensure_contact_exists(own_uid, contact_uid):
+        if ui_callbacks["on_new_chat"]:
+            ui_callbacks["on_new_chat"]()
+
+def handle_incoming_payload(sender_uid, content, timestamp=None): # Processes an incoming protocol or chat payload, performing self-healing key exchange and UI updates.
     if timestamp is None:
         timestamp = time.time()
     sender_uid = str(sender_uid).strip()
+    if not state.get("uid"):
+        return
 
     # Try parsing as protocol JSON
     is_protocol_msg = False
     data = None
-    if content.startswith('{') and content.endswith('}'):
+    if isinstance(content, str) and content.startswith('{') and content.endswith('}'):
         try:
             data = json.loads(content)
             if isinstance(data, dict) and "type" in data:
@@ -245,91 +371,117 @@ def handle_incoming_payload(sender_uid, content, timestamp=None): # Handles an i
         msg_type = data.get("type")
 
         if msg_type == "key_req":
-            # Sender requests our RSA Public Key
-            ensure_contact_exists(state["uid"], sender_uid)
+            # Sender requests our RSA Public Key and optionally asks for a fresh Fernet key
+            _ensure_contact_and_notify(state["uid"], sender_uid)
+            peer_pubkey = data.get("pubkey")
+            if peer_pubkey:
+                prev_pubkey = state["public_keys"].get(sender_uid)
+                save_contact_public_key(state["uid"], sender_uid, peer_pubkey)
+                if prev_pubkey is not None and prev_pubkey != peer_pubkey:
+                    delete_chat_fernet_key(state["uid"], sender_uid)
+
             if state.get("public_key"):
                 reply_payload = json.dumps({"type": "pubkey", "payload": state["public_key"]})
                 send_raw_payload(sender_uid, reply_payload)
+
+            if data.get("rekey"):
+                cached_pubkey = state["public_keys"].get(sender_uid)
+                if cached_pubkey:
+                    try:
+                        issue_new_fernet_key(
+                            state["uid"],
+                            sender_uid,
+                            cached_pubkey,
+                            min_epoch=int(data.get("min_epoch") or 0)
+                        )
+                        flush_pending_messages(sender_uid)
+                    except Exception as e:
+                        print(f"Error re-keying for {sender_uid}: {e}")
             return
 
         elif msg_type == "pubkey":
             # Sender sent their RSA Public Key (PEM)
             pubkey_pem = data.get("payload")
             if pubkey_pem:
-                ensure_contact_exists(state["uid"], sender_uid)
+                _ensure_contact_and_notify(state["uid"], sender_uid)
+                prev_pubkey = state["public_keys"].get(sender_uid)
                 save_contact_public_key(state["uid"], sender_uid, pubkey_pem)
 
-                # If we don't have a Fernet key for this contact yet, generate and send one
+                # If peer's identity changed (e.g. reinstall), invalidate stale chat key before issuing a new one
+                if prev_pubkey is not None and prev_pubkey != pubkey_pem:
+                    delete_chat_fernet_key(state["uid"], sender_uid)
+
                 if sender_uid not in state["chat_keys"]:
                     try:
-                        f_key = RSA.generate_fernet_key()
-                        enc_f_key = RSA.encrypt_fernet_key(pubkey_pem, f_key)
-                        save_chat_fernet_key(state["uid"], sender_uid, f_key)
-                        fernet_msg = json.dumps({
-                            "type": "fernet_key",
-                            "payload": enc_f_key,
-                            "from_uid": int(state["uid"])
-                        })
-                        time.sleep(0.05)
-                        send_raw_payload(sender_uid, fernet_msg)
+                        issue_new_fernet_key(state["uid"], sender_uid, pubkey_pem)
                     except Exception as e:
                         print(f"Error encrypting Fernet key for {sender_uid}: {e}")
 
-                # If we had pending messages waiting for this contact's key, send them now
                 flush_pending_messages(sender_uid)
             return
 
         elif msg_type == "fernet_key":
             # Sender sent Encrypted Fernet Key
             enc_f_key = data.get("payload")
-            from_uid = data.get("from_uid", int(sender_uid))
+            from_uid = int(data.get("from_uid", int(sender_uid)))
+            incoming_epoch = int(data.get("key_epoch") or 0)
             if enc_f_key and state.get("private_key"):
+                _ensure_contact_and_notify(state["uid"], sender_uid)
                 try:
                     decrypted_f_key = RSA.decrypt_fernet_key(state["private_key"], enc_f_key)
-                    # Tie-breaker if both generated keys: smaller UID's key wins
-                    should_save = True
-                    if sender_uid in state["chat_keys"]:
-                        if int(state["uid"]) < int(from_uid):
-                            should_save = False
-                    if should_save:
-                        save_chat_fernet_key(state["uid"], sender_uid, decrypted_f_key)
-
-                    flush_pending_messages(sender_uid)
                 except Exception as e:
+                    # Peer likely encrypted with an outdated RSA public key; send ours and request re-key
                     print(f"Error decrypting Fernet key from {sender_uid}: {e}")
+                    request_rekey(sender_uid, force_rekey=True)
+                    return
+
+                if sender_uid not in state["chat_keys"]:
+                    should_save = True
+                else:
+                    cur_epoch, cur_owner = state["chat_key_meta"].get(sender_uid, (0, 0))
+                    should_save = (incoming_epoch, from_uid) >= (cur_epoch, cur_owner)
+
+                if should_save:
+                    save_chat_fernet_key(
+                        state["uid"],
+                        sender_uid,
+                        decrypted_f_key,
+                        key_epoch=incoming_epoch,
+                        key_owner_uid=from_uid
+                    )
+
+                flush_pending_messages(sender_uid)
             return
 
         elif msg_type == "chat_msg":
             # Encrypted chat message (Fernet)
             ciphertext = data.get("payload")
-            plaintext = None
             f_key = state["chat_keys"].get(sender_uid)
-            if f_key and ciphertext:
-                try:
-                    plaintext = RSA.fernet_decrypt(f_key, ciphertext)
-                except Exception as e:
-                    print(f"Error decrypting chat message from {sender_uid}: {e}")
-                    plaintext = "[Decryption error]"
-            else:
-                plaintext = "[Encrypted message - key missing]"
+            if not f_key or not ciphertext:
+                print(f"Missing Fernet key for chat_msg from {sender_uid}; requesting re-key")
+                _ensure_contact_and_notify(state["uid"], sender_uid)
+                request_rekey(sender_uid, force_rekey=True)
+                return
 
-            if plaintext is not None:
-                if ensure_contact_exists(state["uid"], sender_uid):
-                    if ui_callbacks["on_new_chat"]:
-                        ui_callbacks["on_new_chat"]()
+            try:
+                plaintext = RSA.fernet_decrypt(f_key, ciphertext)
+            except Exception as e:
+                print(f"Error decrypting chat message from {sender_uid}: {e}")
+                _ensure_contact_and_notify(state["uid"], sender_uid)
+                request_rekey(sender_uid, force_rekey=True)
+                return
 
-                msg_tuple = save_local_message(state["uid"], sender_uid, sender_uid, plaintext, timestamp)
+            _ensure_contact_and_notify(state["uid"], sender_uid)
+            msg_tuple = save_local_message(state["uid"], sender_uid, sender_uid, plaintext, timestamp)
 
-                active_uid = ui_callbacks["get_active_uid"]()
-                if active_uid and str(active_uid) == str(sender_uid):
-                    if ui_callbacks["on_message"]:
-                        ui_callbacks["on_message"](msg_tuple)
+            active_uid = ui_callbacks["get_active_uid"]()
+            if active_uid and str(active_uid) == str(sender_uid):
+                if ui_callbacks["on_message"]:
+                    ui_callbacks["on_message"](msg_tuple)
             return
 
     # Fallback: Plaintext message (backward compatibility)
-    if ensure_contact_exists(state["uid"], sender_uid):
-        if ui_callbacks["on_new_chat"]:
-            ui_callbacks["on_new_chat"]()
+    _ensure_contact_and_notify(state["uid"], sender_uid)
 
     msg_tuple = save_local_message(state["uid"], sender_uid, sender_uid, content, timestamp)
     active_uid = ui_callbacks["get_active_uid"]()
@@ -362,26 +514,26 @@ def ensure_contact_exists(own_uid, contact_uid, default_nickname=None): # Automa
             return True
     return False
 
-SESSION_FILE = "session.json"
-
-def save_session(uid, password): # Saves the current session to a local file for auto-login on next startup.
+def save_session(uid, password): # Saves the current session to session.json in the Pallium data directory for auto-login.
     try:
-        with open(SESSION_FILE, "w", encoding="utf-8") as f:
+        with open(get_session_path(), "w", encoding="utf-8") as f:
             json.dump({"uid": str(uid), "password": str(password)}, f)
     except Exception:
         pass
 
-def clear_session(): # Deletes the session file to log out the user.
-    if os.path.exists(SESSION_FILE):
+def clear_session(): # Deletes the persistent session file to log out the user.
+    session_path = get_session_path()
+    if os.path.exists(session_path):
         try:
-            os.remove(SESSION_FILE)
+            os.remove(session_path)
         except Exception:
             pass
 
 def is_loggedin(): # Called by Interface.py on startup. Returns (1, uid, pwd) or (0, '', '').
-    if os.path.exists(SESSION_FILE):
+    session_path = get_session_path()
+    if os.path.exists(session_path):
         try:
-            with open(SESSION_FILE, "r", encoding="utf-8") as f:
+            with open(session_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
                 uid = data.get("uid", "")
                 pwd = data.get("password", "")
@@ -391,150 +543,44 @@ def is_loggedin(): # Called by Interface.py on startup. Returns (1, uid, pwd) or
             pass
     return (0, "", "")
 
-def receive_loop(): # Runs in a separate thread to receive messages from the server
+def receive_loop(sock, rfile): # Runs in a background thread to read framed NDJSON server messages for the active socket.
     global is_running, client_socket
-
-    pattern = re.compile(r'\[Message from (\d+)\]:\s*(.*?)(?=(?:\n\[Message from|\Z))', re.DOTALL)
-
-    while is_running and client_socket:
-        try:
-            raw_bytes = client_socket.recv(4096)
-            if not raw_bytes:
+    try:
+        while is_running and client_socket is sock:
+            frame = recv_json_frame(rfile)
+            if frame is None:
                 break
-            raw_text = raw_bytes.decode('utf-8')
+            if not isinstance(frame, dict):
+                continue
 
-            # Parse live chat payloads: [Message from <uid>]: <content>
-            matches = pattern.findall(raw_text)
-            for sender_uid, content in matches:
-                sender_uid = sender_uid.strip()
-                content = content.strip()
-                now = time.time()
-                handle_incoming_payload(sender_uid, content, now)
-
-            if "closed" in raw_text.lower():
+            frame_type = frame.get("type")
+            if frame_type == "closed":
                 break
+            elif frame_type == "message":
+                sender_uid = frame.get("sender_id")
+                content = frame.get("msg_content", "")
+                ts = frame.get("timestamp")
+                handle_incoming_payload(sender_uid, content, ts if ts is not None else time.time())
+            elif frame_type == "error":
+                print(f"Server error: {frame.get('message')}")
+    except (OSError, ConnectionResetError, ValueError, json.JSONDecodeError):
+        pass
+    except Exception as e:
+        print(f"Error in receive_loop: {e}")
+    finally:
+        if client_socket is sock:
+            is_running = False
 
-        except (OSError, ConnectionResetError):
-            break
-        except Exception as e:
-            print(f"Error in receive_loop: {e}")
-            break
-
+def disconnect(): # Closes any active socket/reader and resets in-memory session state without deleting session.json.
+    global client_socket, client_rfile, is_running
     is_running = False
 
-def check_login(own_uid, own_password): # Called by Interface.check_login_if(own_uid, own_password). Returns 1 on success, 0 on failure.
-    global client_socket, is_running, recv_thread
+    sock = client_socket
+    rfile = client_rfile
+    client_socket = None
+    client_rfile = None
 
-    try:
-        uid_int = int(str(own_uid).strip())
-    except ValueError:
-        return 0
-
-    logout()  # Clean up any leftover connection
-
-    try:
-        sock = create_connection()
-
-        auth_payload = {
-            "msg_type": 0,
-            "receipient_id": 0,
-            "uid": uid_int,
-            "msg_content": own_password,
-            "timestamp": int(time.time()),
-            "sessionkey": 0
-        }
-        sock.sendall(json.dumps(auth_payload).encode('utf-8'))
-        response = sock.recv(4096).decode('utf-8').strip()
-
-        # Parse response: "sessionkey" or "sessionkey | Unread messages: [...]"
-        unread_messages = []
-        if " | Unread messages: " in response:
-            session_str, unread_str = response.split(" | Unread messages: ", 1)
-            sessionkey = int(session_str.strip())
-            try:
-                unread_messages = ast.literal_eval(unread_str.strip())
-            except Exception:
-                unread_messages = []
-        elif response.isdigit():
-            sessionkey = int(response)
-        else:
-            sock.close()
-            return 0
-
-        if sessionkey == 0:
-            sock.close()
-            return 0
-
-        # Login Succeeded
-        client_socket = sock
-        state["uid"] = str(uid_int)
-        state["sessionkey"] = sessionkey
-
-        # Prepare local database and crypto keys
-        init_local_db(state["uid"])
-        init_keys(state["uid"])
-
-        # Store any offline messages delivered by server upon login
-        for sender_id, msg_content, timestamp in unread_messages:
-            s_uid = str(sender_id)
-            handle_incoming_payload(s_uid, msg_content, timestamp)
-
-        save_session(state["uid"], own_password)
-
-        # Start independent background receiver thread
-        is_running = True
-        recv_thread = threading.Thread(target=receive_loop, daemon=True)
-        recv_thread.start()
-
-        # Request missing keys for contacts if needed
-        for _, c_uid in get_open_chats():
-            if c_uid not in state["chat_keys"]:
-                req_msg = json.dumps({"type": "key_req"})
-                send_raw_payload(c_uid, req_msg)
-
-        return 1
-
-    except Exception as e:
-        print(f"Login connection error: {e}")
-        return 0
-
-def sign_up(new_password, invite_code): # Called by Interface.sign_up_if(new_password, invite_code). Returns 1 on success, 2 on invalid invite code.
-    if VALID_INVITE_CODES is not None:
-        if invite_code not in VALID_INVITE_CODES:
-            return 2
-
-    try:
-        temp_sock = create_connection()
-
-        signup_payload = {
-            "msg_type": 0,
-            "receipient_id": 0,
-            "uid": 0,
-            "msg_content": new_password,
-            "timestamp": int(time.time()),
-            "sessionkey": 0
-        }
-        temp_sock.sendall(json.dumps(signup_payload).encode('utf-8'))
-        response = temp_sock.recv(2048).decode('utf-8').strip()
-        temp_sock.close()
-
-        if response.isdigit():
-            state["latest_created_uid"] = int(response)
-            return 1
-        return 2
-
-    except Exception as e:
-        print(f"Sign up error: {e}")
-        return 2
-
-def get_last_created_uid(): # Helper for Interface.py to retrieve the newly generated UID.
-    return state.get("latest_created_uid")
-
-def logout(): # Called by Interface.logout_if(). Cleans up state and closes socket.
-    global client_socket, is_running
-    is_running = False
-
-    if client_socket:
+    if sock:
         try:
             if state["uid"] and state["sessionkey"]:
                 close_payload = {
@@ -545,22 +591,176 @@ def logout(): # Called by Interface.logout_if(). Cleans up state and closes sock
                     "timestamp": int(time.time()),
                     "sessionkey": int(state["sessionkey"])
                 }
-                client_socket.sendall(json.dumps(close_payload).encode('utf-8'))
+                send_json_frame(sock, close_payload, lock=send_lock)
         except Exception:
             pass
+    if rfile:
         try:
-            client_socket.close()
+            rfile.close()
+        except Exception:
+            pass
+    if sock:
+        try:
+            sock.close()
         except Exception:
             pass
 
-    client_socket = None
     state["uid"] = None
     state["sessionkey"] = None
     state["private_key"] = None
     state["public_key"] = None
     state["chat_keys"] = {}
+    state["chat_key_meta"] = {}
     state["public_keys"] = {}
-    state["pending_outgoing"] = {}
+    state["last_rekey_req"] = {}
+
+def check_login(own_uid, own_password): # Authenticates over NDJSON, loads local DB/keys, acknowledges unread backlog, and starts receive_loop. Returns 1 on success, 0 on failure.
+    global client_socket, client_rfile, is_running, recv_thread
+
+    try:
+        uid_int = int(str(own_uid).strip())
+    except ValueError:
+        return 0
+
+    disconnect() # Clean up any leftover connection without clearing saved session.json
+
+    sock = None
+    rfile = None
+    try:
+        sock = create_connection()
+        rfile = sock.makefile("rb")
+
+        auth_payload = {
+            "msg_type": 0,
+            "receipient_id": 0,
+            "uid": uid_int,
+            "msg_content": own_password,
+            "timestamp": int(time.time()),
+            "sessionkey": 0
+        }
+        send_json_frame(sock, auth_payload)
+        resp = recv_json_frame(rfile)
+        if not isinstance(resp, dict) or resp.get("type") != "login_result":
+            rfile.close()
+            sock.close()
+            return 0
+
+        sessionkey = int(resp.get("sessionkey") or 0)
+        if sessionkey == 0:
+            rfile.close()
+            sock.close()
+            return 0
+
+        unread_messages = resp.get("unread") or []
+
+        # Login Succeeded
+        client_socket = sock
+        client_rfile = rfile
+        state["uid"] = str(uid_int)
+        state["sessionkey"] = sessionkey
+
+        # Prepare local database and crypto keys
+        init_local_db(state["uid"])
+        init_keys(state["uid"])
+
+        # Process offline backlog and acknowledge only successfully processed message IDs
+        ack_ids = []
+        for item in unread_messages:
+            if not isinstance(item, dict):
+                continue
+            try:
+                msg_id = item.get("id")
+                s_uid = str(item.get("sender_id"))
+                msg_content = item.get("msg_content", "")
+                timestamp = item.get("timestamp")
+                handle_incoming_payload(s_uid, msg_content, timestamp)
+                if isinstance(msg_id, int) and not isinstance(msg_id, bool) and msg_id > 0:
+                    ack_ids.append(msg_id)
+            except Exception as e:
+                print(f"Error processing unread item: {e}")
+
+        if ack_ids:
+            send_unread_ack(ack_ids)
+
+        save_session(state["uid"], own_password)
+
+        # Start independent background receiver thread reusing the same buffered rfile
+        is_running = True
+        recv_thread = threading.Thread(target=receive_loop, args=(sock, rfile), daemon=True)
+        recv_thread.start()
+
+        # Request missing keys for contacts if needed
+        for _, c_uid in get_open_chats():
+            if c_uid not in state["chat_keys"]:
+                req_msg = json.dumps({"type": "key_req", "pubkey": state.get("public_key")})
+                send_raw_payload(c_uid, req_msg)
+
+        return 1
+
+    except Exception as e:
+        print(f"Login connection error: {e}")
+        if rfile:
+            try:
+                rfile.close()
+            except Exception:
+                pass
+        if sock:
+            try:
+                sock.close()
+            except Exception:
+                pass
+        return 0
+
+def sign_up(new_password, invite_code): # Called by Interface.sign_up_if(new_password, invite_code). Returns 1 on success, 2 on invalid invite code.
+    if VALID_INVITE_CODES is not None:
+        if invite_code not in VALID_INVITE_CODES:
+            return 2
+
+    temp_sock = None
+    rfile = None
+    try:
+        temp_sock = create_connection()
+        rfile = temp_sock.makefile("rb")
+
+        signup_payload = {
+            "msg_type": 0,
+            "receipient_id": 0,
+            "uid": 0,
+            "msg_content": new_password,
+            "timestamp": int(time.time()),
+            "sessionkey": 0
+        }
+        send_json_frame(temp_sock, signup_payload)
+        resp = recv_json_frame(rfile)
+        rfile.close()
+        temp_sock.close()
+
+        if isinstance(resp, dict) and resp.get("type") == "signup_result":
+            uid_val = int(resp.get("uid") or 0)
+            if uid_val > 0:
+                state["latest_created_uid"] = uid_val
+                return 1
+        return 2
+
+    except Exception as e:
+        print(f"Sign up error: {e}")
+        if rfile:
+            try:
+                rfile.close()
+            except Exception:
+                pass
+        if temp_sock:
+            try:
+                temp_sock.close()
+            except Exception:
+                pass
+        return 2
+
+def get_last_created_uid(): # Helper for Interface.py to retrieve the newly generated UID.
+    return state.get("latest_created_uid")
+
+def logout(): # Called by Interface.logout_if(). Disconnects and clears persistent session.json.
+    disconnect()
     clear_session()
 
 def get_open_chats(): # Called by Interface.build_chats(). Returns list of (nickname, uid) tuples.
@@ -608,7 +808,7 @@ def load_messages(chat_uid, first_msg, last_msg): # Called by Interface.load_mes
         rows = cursor.fetchall()
     return [(row[0], str(row[1]), row[2]) for row in rows]
 
-def send_message(outgoing_message, recipient): # Called by Interface.send_message_if(outgoing_message, recipient). Sends the message to the socket server, saves it locally, and updates UI.
+def send_message(outgoing_message, recipient): # Called by Interface.send_message_if(outgoing_message, recipient). Encrypts and sends or queues the message, saves locally, and updates UI.
     global client_socket
     if not recipient or not outgoing_message or not state["uid"] or not client_socket:
         return None
@@ -631,18 +831,7 @@ def send_message(outgoing_message, recipient): # Called by Interface.send_messag
         pubkey_pem = state["public_keys"].get(recipient_str)
         if pubkey_pem:
             try:
-                new_f_key = RSA.generate_fernet_key()
-                enc_f_key = RSA.encrypt_fernet_key(pubkey_pem, new_f_key)
-                save_chat_fernet_key(state["uid"], recipient_str, new_f_key)
-
-                fernet_msg = json.dumps({
-                    "type": "fernet_key",
-                    "payload": enc_f_key,
-                    "from_uid": int(state["uid"])
-                })
-                send_raw_payload(recipient_str, fernet_msg)
-
-                time.sleep(0.05)
+                new_f_key = issue_new_fernet_key(state["uid"], recipient_str, pubkey_pem)
                 cipher = RSA.fernet_encrypt(new_f_key, outgoing_message)
                 payload_str = json.dumps({"type": "chat_msg", "payload": cipher})
                 send_raw_payload(recipient_str, payload_str)
@@ -650,17 +839,13 @@ def send_message(outgoing_message, recipient): # Called by Interface.send_messag
                 print(f"Error performing key setup: {e}")
                 return None
         else:
-            # 3. Queue message and request Bob's Public Key
-            if recipient_str not in state["pending_outgoing"]:
-                state["pending_outgoing"][recipient_str] = []
-            state["pending_outgoing"][recipient_str].append(outgoing_message)
+            # 3. Queue message in SQLite only (single source of truth) and request recipient's Public Key
             save_pending_message(state["uid"], recipient_str, outgoing_message)
 
             if state.get("public_key"):
                 pub_msg = json.dumps({"type": "pubkey", "payload": state["public_key"]})
                 send_raw_payload(recipient_str, pub_msg)
-                time.sleep(0.05)
-            req_msg = json.dumps({"type": "key_req"})
+            req_msg = json.dumps({"type": "key_req", "pubkey": state.get("public_key")})
             send_raw_payload(recipient_str, req_msg)
 
     # Save to local SQLite database (plain text for local display)
@@ -698,8 +883,7 @@ def add_contact(uid, nickname): # Called by Interface.add_contact_if(uid, nickna
     if client_socket and state.get("public_key"):
         pub_msg = json.dumps({"type": "pubkey", "payload": state["public_key"]})
         send_raw_payload(uid_str, pub_msg)
-        time.sleep(0.05)
-        req_msg = json.dumps({"type": "key_req"})
+        req_msg = json.dumps({"type": "key_req", "pubkey": state["public_key"]})
         send_raw_payload(uid_str, req_msg)
 
     return 1
