@@ -887,3 +887,29 @@ def add_contact(uid, nickname): # Called by Interface.add_contact_if(uid, nickna
         send_raw_payload(uid_str, req_msg)
 
     return 1
+
+def Username_Changes(Changes): # Updates contact nicknames in local SQLite DB from an iterable of (uid, new_username) pairs.
+    if not state["uid"] or not Changes:
+        return 0
+
+    updated = 0
+    with sqlite3.connect(get_db_path(state["uid"]), timeout=10.0) as conn:
+        cursor = conn.cursor()
+        for entry in Changes:
+            if not isinstance(entry, (tuple, list)) or len(entry) != 2:
+                continue
+            uid_str = str(entry[0]).strip()
+            nickname_str = str(entry[1]).strip()
+            if not uid_str or not nickname_str:
+                continue
+            cursor.execute(
+                'UPDATE contacts SET nickname = ? WHERE uid = ?',
+                (nickname_str, uid_str)
+            )
+            updated += cursor.rowcount
+        conn.commit()
+
+    if updated > 0 and ui_callbacks["on_new_chat"]:
+        ui_callbacks["on_new_chat"]()
+
+    return updated
