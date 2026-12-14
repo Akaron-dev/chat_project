@@ -5,11 +5,19 @@ from socket_client import *
 #import whatever for functions to work
 
 #Remove
-def Username_Changes(Changes):
-    print(Changes)
-
 def get_style(type):
-    return "TkDefaultFont"
+    if type == "font":
+        return "TkDefaultFont"
+    elif type == "own_msg_color":
+        return "Blue"
+    elif type == "other_msg_color":
+        return "Black"
+    elif type == "own_username_color":
+        return "Black"
+    elif type == "other_username_color":
+        return "Black"
+    elif type == "text_size":
+        return 12
 
 def save_style(type, value):
     print(type, value)
@@ -235,6 +243,8 @@ def check_login_if(own_uid, own_password):
     login_status = check_login(own_uid, own_password)
     if login_status == 1 :
         login_frame.grid_forget()
+        load_styles()
+        apply_styles()
         mainframe.grid(column=0, row=0, sticky=(N, W, E, S))      
         chat_box.grid(column=1, row=2, sticky=(N, W, E, S)) 
         own_username.set(own_uid)
@@ -269,6 +279,7 @@ def logout_if():
     uid_entry.delete(0,END)
     chat_entry.delete(0, END)
     Options_box.grid_forget()
+    clear_styles()
     root.bind('<Return>', lambda event: login_button.invoke())
     for child in chat_list.winfo_children():
         if isinstance(child, ttk.Button):
@@ -402,30 +413,35 @@ def on_msg_font_select(event):
     chosen_font = current_font.get()
     message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=(chosen_font, current_text_size.get()), foreground=current_other_msg_color.get(), spacing1=2)
     message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(chosen_font, current_text_size.get()), foreground=current_own_msg_color.get(), spacing1=2)
+    save_style("font", chosen_font)
     dropdown_msg_font.selection_clear()
     event.widget.master.focus()
 
 def on_own_msg_color_select(event):
     chosen_color = current_own_msg_color.get()
     message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(current_font.get(), current_text_size.get()), foreground=chosen_color, spacing1=2)
+    save_style("own_msg_color", chosen_color)
     dropdown_msg_color.selection_clear()
     event.widget.master.focus()
 
 def on_other_msg_color_select(event):
     chosen_color = current_other_msg_color.get()
     message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=(current_font.get(), current_text_size.get()), foreground=chosen_color, spacing1=2)
+    save_style("other_msg_color", chosen_color)
     dropdown_other_color.selection_clear()
     event.widget.master.focus()
 
 def on_own_username_color_select(event):
     chosen_color = current_own_username_color.get()
     message_canvas.tag_configure("you_header", justify="right", rmargin=6, font=("TkDefaultFont", 12, "bold"), foreground=chosen_color, spacing1=10)
+    save_style("own_username_color", chosen_color)
     dropdown_username_color.selection_clear()
     event.widget.master.focus()
 
 def on_other_username_color_select(event):
     chosen_color = current_other_username_color.get()
     message_canvas.tag_configure("other_header", justify="left", lmargin1=6, font=("TkDefaultFont", 12, "bold"), foreground=chosen_color, spacing1=10)
+    save_style("other_username_color", chosen_color)
     dropdown_other_username_color.selection_clear()
     event.widget.master.focus()
 
@@ -433,8 +449,43 @@ def on_text_size_select(event):
     chosen_size = current_text_size.get()
     message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(current_font.get(), int(chosen_size)), foreground=current_own_msg_color.get(), spacing1=2)
     message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=(current_font.get(), int(chosen_size)), foreground=current_other_msg_color.get(), spacing1=2)
+    save_style("text_size", chosen_size)
     dropdown_text_size.selection_clear()
     event.widget.master.focus()
+
+def load_styles():
+    global current_font
+    global current_own_msg_color
+    global current_other_msg_color
+    global current_own_username_color
+    global current_other_username_color
+    global current_text_size
+    current_font.set(get_style("font"))
+    current_own_msg_color.set(get_style("own_msg_color"))
+    current_other_msg_color.set(get_style("other_msg_color"))
+    current_own_username_color.set(get_style("own_username_color"))
+    current_other_username_color.set(get_style("other_username_color"))
+    current_text_size.set(get_style("text_size"))
+
+def apply_styles():
+    message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(current_font.get(), current_text_size.get()), foreground=current_own_msg_color.get(), spacing1=2)
+    message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=(current_font.get(), current_text_size.get()), foreground=current_other_msg_color.get(), spacing1=2)
+    message_canvas.tag_configure("you_header", justify="right", rmargin=6, font=("TkDefaultFont", 12, "bold"), foreground=current_own_username_color.get(), spacing1=10)
+    message_canvas.tag_configure("other_header", justify="left", lmargin1=6, font=("TkDefaultFont", 12, "bold"), foreground=current_other_username_color.get(), spacing1=10)
+
+def clear_styles():
+    global current_font
+    global current_own_msg_color
+    global current_other_msg_color
+    global current_own_username_color
+    global current_other_username_color
+    global current_text_size
+    current_font.set("")
+    current_own_msg_color.set("")
+    current_other_msg_color.set("")
+    current_own_username_color.set("")
+    current_other_username_color.set("")
+    current_text_size.set("")
 
 root = Tk()
 root.title("Chaff")
@@ -451,12 +502,12 @@ page_number = 1
 max_page = False
 last_message = None
 last_message_time = None
-current_font = StringVar(value=get_style("font"))
-current_own_msg_color = StringVar(value=get_style("own_msg_color"))
-current_other_msg_color = StringVar(value=get_style("other_msg_color"))
-current_own_username_color = StringVar(value=get_style("own_username_color"))
-current_other_username_color = StringVar(value=get_style("other_username_color"))
-current_text_size = StringVar(value=get_style("text_size"))
+current_font = StringVar()
+current_own_msg_color = StringVar()
+current_other_msg_color = StringVar()
+current_own_username_color = StringVar()
+current_other_username_color = StringVar()
+current_text_size = StringVar()
 
 color_options = ["Black","Dim Gray","Slate Gray","Navy","Royal Blue",
                     "Blue","Dodger Blue","Steel Blue","Teal","Dark Green",
@@ -553,11 +604,7 @@ chat_scrollbar.grid(column=5, row=2, sticky=(N, S, W))
 message_canvas.configure(yscrollcommand=chat_scrollbar.set)
 
 #Tags
-message_canvas.tag_configure("you_header", justify="right", rmargin=6, font=("TkDefaultFont", 12, "bold"), foreground="black", spacing1=10)
-message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(current_font.get(), 12), foreground="blue", spacing1=2)
 message_canvas.tag_configure("you_time", justify="right", rmargin=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
-message_canvas.tag_configure("other_header", justify="left", lmargin1=6, font=("TkDefaultFont", 12, "bold"),foreground="black", spacing1=10)
-message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=(current_font.get(), 12), foreground="black", spacing1=2)
 message_canvas.tag_configure("other_time", justify="left", lmargin1=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
 
 #Settings
