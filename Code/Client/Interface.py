@@ -57,36 +57,49 @@ def open_contacts():
     for child in Options_box.winfo_children():
         child.grid_forget()
     Options_box.grid(column=1, row=2, sticky=(N, W, E, S))
+    for child in contact_editor_frame.winfo_children():
+        child.destroy()
     contact_editor_box.grid(column=1, row=1, sticky=(N, W, E, S))
-
+    ttk.Label(contact_editor_frame, text="Contacts:", font=("TkDefault", 16, "bold"), padding=(5,5,5,5)).grid(column=1, row=1, columnspan=2, sticky=(N, W))
+    ttk.Button(contact_editor_frame, text="Save Changes",command=save_usernames, style="save_Button.TButton").grid(column=6, row=1, sticky=(N, E), padx=5, pady=5)
     Contacts = get_open_chats()
+    if Contacts == []:
+        ttk.Label(contact_editor_frame, text="No contacts yet", font=("TkDefault", 12, "bold"), padding=(5,10,5,5)).grid(column=1, row=2, columnspan=2, sticky=(N, W))
     for i, user in enumerate(Contacts):
         username = user[0]
         uid = user[1]
-        User = ttk.Label(contact_editor_box, text=uid, font=contact_font, padding=(5,10,2,0))
-        ttk.Label(contact_editor_box, text="Username:", font=contact_font, padding=(5,10,2,2)).grid(column=1, row=i+2, sticky=(W))
-        ttk.Label(contact_editor_box, text="UID:", font=contact_font, padding=(5,10,0,2)).grid(column=3, row=i+2, sticky=(W))
-        Username = ttk.Entry(contact_editor_box, font=message_font)
+        User = ttk.Label(contact_editor_frame, text=uid, font=contact_font, padding=(5,10,2,0))
+        ttk.Label(contact_editor_frame, text="Username:", font=contact_font, padding=(5,10,2,2)).grid(column=1, row=i+2, sticky=(W))
+        ttk.Label(contact_editor_frame, text="UID:", font=contact_font, padding=(5,10,0,2)).grid(column=3, row=i+2, sticky=(W))
+        Username = ttk.Entry(contact_editor_frame, font=message_font)
         Username.insert(0, username)
         User.grid(column=4, row=i+2, sticky=(W))
         Username.grid(column=2, row=i+2, sticky=(W), pady=10)
 
+def open_confirm_logout():
+    chat_box.grid_forget()
+    chat_entry.delete(0, END)
+    for child in Options_box.winfo_children():
+        child.grid_forget()
+    Options_box.grid(column=1, row=2, sticky=(N, W, E, S))
+    confirm_logout_box.grid(column=1, row=1)
+
 def save_usernames():
-    print("Saving usernames...")
-    Contacts = get_open_chats()
-    changes = []
-    for i, user in enumerate(Contacts):
-        username = user[0]
-        uid = user[1]
-        for child in contact_editor_box.winfo_children():
+    contacts = get_open_chats()
+    comp_names = []
+    update_username = []
+    for child in contact_editor_frame.winfo_children():
             if isinstance(child, ttk.Entry):
                 new_username = child.get()
-                if new_username != username:
-                    changes.append((uid, new_username))
-                    print("change")
-    if changes != []:
+                comp_names.append((new_username))
+    for i, user in enumerate(contacts):
+        username = user[0]
+        uid = user[1]
+        if comp_names[i] != username:
+            update_username.append((uid, comp_names[i]))
+    if update_username != []:
+        Username_Changes(update_username)
         open_contacts()
-        Username_Changes(changes)
 
 def open_chat(user_tuple):
     global page_number
@@ -103,10 +116,10 @@ def open_chat(user_tuple):
     ttk.Label(chat_box, textvariable=chat_username, font=user_font).grid(column=1, row=1, sticky=(N, W, E, S))
     if user_tuple in get_chats_if():
         load_messages_if(uid, page_number)
-    chat_entry.grid(column=1, row=3, columnspan=2, sticky=(W, E))
-    send_button.grid(column=3, row=3, sticky=(W, E))
-    omb.grid(column=2, row=1, sticky=(E), padx=2, pady=2)
-    nmb.grid(column=3, row=1, sticky=(E), padx=2, pady=2)
+    chat_entry.grid(column=1, row=3, columnspan=3, sticky=(W, E))
+    send_button.grid(column=4, row=3, columnspan=2, sticky=(W, E))
+    omb.grid(column=3, row=1, sticky=(E), padx=2, pady=2)
+    nmb.grid(column=4, row=1, columnspan=2, sticky=(E), padx=2, pady=2)
     chat_entry.focus()
 
 def build_chats() :
@@ -178,7 +191,8 @@ def check_login_if(own_uid, own_password):
     login_status = check_login(own_uid, own_password)
     if login_status == 1 :
         login_frame.grid_forget()
-        mainframe.grid(column=0, row=0, sticky=(N, W, E, S))
+        mainframe.grid(column=0, row=0, sticky=(N, W, E, S))      
+        chat_box.grid(column=1, row=2, sticky=(N, W, E, S)) 
         own_username.set(own_uid)
         own_userstring.set("Logged in as: " + own_uid)
         login_entry.delete(0, END)
@@ -325,8 +339,23 @@ def previous_page():
         page_number += 1
         load_messages_if(open_chat_uid.get(), page_number)
 
+def close_logout():
+    confirm_logout_box.grid_forget()
+
+def on_mousewheel(event):
+    if event.delta == 0:
+        return
+    step = -1 if event.delta > 0 else 1
+    widget = event.widget
+    while widget is not None:
+        if widget in (chats_canvas, contact_editor_canvas):
+            if widget.yview() != (0.0, 1.0):
+                widget.yview_scroll(step, "units")
+            return
+        widget = getattr(widget, "master", None)
+        
 root = Tk()
-root.title("PY Chat")
+root.title("Pallium")
 root.geometry("1100x550+20+20")
 root.columnconfigure(0, weight=1)
 root.rowconfigure(0, weight=1)
@@ -413,7 +442,6 @@ Options_box.columnconfigure(1, weight=1)
 Options_box.rowconfigure(1, weight=1)
 
 chat_box = ttk.Frame(mainframe, width=500, borderwidth=1, relief="solid")
-chat_box.grid(column=1, row=2, sticky=(N, W, E, S)) 
 chat_box.columnconfigure(1, weight=1)
 chat_box.rowconfigure(2, weight=1)
 
@@ -421,8 +449,12 @@ omb = ttk.Button(chat_box, text="Older Messages", command=previous_page)
 nmb = ttk.Button(chat_box, text="Newer Messages", command=next_page)
 
 message_canvas = Text(chat_box, wrap="word", state="disabled", borderwidth=1, relief="solid")
-message_canvas.grid(column=1, row=2, columnspan=3, sticky=NSEW)
+message_canvas.grid(column=1, row=2, columnspan=4, sticky=NSEW)
 message_canvas.rowconfigure(2,weight=1)
+
+chat_scrollbar = ttk.Scrollbar(chat_box, orient="vertical", command=message_canvas.yview)
+chat_scrollbar.grid(column=5, row=2, sticky=(N, S, W))
+message_canvas.configure(yscrollcommand=chat_scrollbar.set)
 
 #Tags
 message_canvas.tag_configure("you_header", justify="right", rmargin=6, font=("TkDefaultFont", 12, "bold"), spacing1=10)
@@ -471,9 +503,29 @@ ttk.Label(Credits_box, text="Felix Angerer, Silas Roth, Irina Läubli", font=mes
 
 #contact editor
 contact_editor_box = ttk.Frame(Options_box)
-ttk.Label(contact_editor_box, text="Contacts:", font=("TkDefault", 16, "bold"), padding=(5,5,5,5)).grid(column=1, row=1, columnspan=2, sticky=(N, W))
-ttk.Button(contact_editor_box, text="Save Changes",command=save_usernames, style="save_Button.TButton").grid(column=6, row=1, sticky=(N, E))
-contact_editor_box.columnconfigure(6, weight=1)
+contact_editor_box.columnconfigure(1, weight=1)
+contact_editor_box.rowconfigure(1, weight=1)
+
+contact_editor_canvas = Canvas(contact_editor_box, highlightthickness=0)
+contact_editor_canvas.grid(column=1, row=1, sticky=NSEW)
+
+contact_editor_frame = ttk.Frame(contact_editor_canvas)
+contact_editor_frame.columnconfigure(6, weight=1)
+
+contact_window = contact_editor_canvas.create_window((0, 0), window=contact_editor_frame, anchor="nw")
+
+contact_editor_frame.bind( "<Configure>", lambda e: contact_editor_canvas.configure(scrollregion=contact_editor_canvas.bbox("all")))
+contact_editor_canvas.bind( "<Configure>", lambda e: contact_editor_canvas.itemconfig(contact_window, width=e.width))
+
+contact_scrollbar = ttk.Scrollbar(contact_editor_box, orient="vertical", command=contact_editor_canvas.yview)
+contact_scrollbar.grid(column=2, row=1, sticky=NS)
+contact_editor_canvas.configure(yscrollcommand=contact_scrollbar.set)
+
+#confirm logout
+confirm_logout_box = ttk.Frame(Options_box, width=500)
+ttk.Label(confirm_logout_box, text="Are you sure you want to log out?", font=("TkDefault", 16, "bold"), foreground="red", padding=(5,5,5,5)).grid(column=1, row=1, columnspan=2)
+ttk.Button(confirm_logout_box, text="Yes", style="save_Button.TButton", command=logout_if).grid(column=1, row=2)
+ttk.Button(confirm_logout_box, text="No", style="save_Button.TButton", command=close_logout).grid(column=2, row=2)
 
 # Send message 
 chat_entry = ttk.Entry(chat_box, width=40, font=message_font)
@@ -485,7 +537,7 @@ Column_two.grid(column=2, row=2, sticky=(N, W, E, S))
 Column_two.columnconfigure(1, weight=1)
 Column_two.rowconfigure(1, weight=1)
 
-chats_canvas = Canvas(Column_two,width=244)
+chats_canvas = Canvas(Column_two, width=248, highlightthickness=0)
 chats_canvas.grid(column=1,row=1, sticky=NSEW)
 
 chat_list = ttk.Frame(chats_canvas, width=200, padding= (7,0,7,0))
@@ -499,8 +551,6 @@ scrollbar.grid(row=2,column=3, sticky=NS)
 
 chats_canvas.configure(yscrollcommand=scrollbar.set)
 
-
-
 ttk.Label(chat_list, text="Chats", font=("TkDefault", 16, "bold"), padding=(5,0,5,5)).grid(column=1, row=1, sticky=(N, W, E, S))
 
 menu_list = ttk.Frame(Column_two, width=200, padding= (7,0,7,0))
@@ -513,10 +563,11 @@ ttk.Button(menu_list, text="Settings", style="Chat_Button.TButton", command=open
 ttk.Button(menu_list, text="Add Contact", style="Chat_Button.TButton", command=open_add_contact).grid(column=1, row=3, sticky=(W))
 ttk.Button(menu_list, text="Credits", style="Chat_Button.TButton", command=open_credits).grid(column=1, row=4, sticky=(W))
 ttk.Button(menu_list, text="Contacts", style="Chat_Button.TButton", command=open_contacts).grid(column=1, row=5, sticky=(W))
-ttk.Button(menu_list, text="Logout", style="Chat_Button.TButton", command=logout_if).grid(column=1, row=6, sticky=(W))
+ttk.Button(menu_list, text="Logout", style="Chat_Button.TButton", command=open_confirm_logout).grid(column=1, row=6, sticky=(W))
 
 login_entry.focus()
 root.bind('<Return>', lambda event: login_button.invoke())
+root.bind_all("<MouseWheel>", on_mousewheel)
 
 def refresh_chat_list(): # Rebuilds the chat sidebar buttons from the current contacts list.
     for child in chat_list.winfo_children():
