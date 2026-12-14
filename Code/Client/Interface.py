@@ -8,6 +8,12 @@ from socket_client import *
 def Username_Changes(Changes):
     print(Changes)
 
+def get_style(type):
+    return "TkDefaultFont"
+
+def save_style(type, value):
+    print(type, value)
+
 def open_menu():
     chats_canvas.grid_forget()
     Option_button.grid_forget()
@@ -134,6 +140,10 @@ def build_chats() :
 
 def load_messages_if(chat_uid, page):
     global max_page
+    global last_message
+    global last_message_time
+    last_message = None
+    last_message_time = None
     max_page = False
     total_msg = total_messages(chat_uid)+1
     last_msg = total_msg - (page - 1) * 60
@@ -153,36 +163,70 @@ def load_messages_if(chat_uid, page):
     message_canvas.delete("1.0", END)
     for i, msg in enumerate(messages_render) :
         text ,uid ,time = msg
-        real_time = strftime('%H:%M:%S %d.%m.%Y', localtime(float(time)))
+        real_time = strftime('%H:%M %d.%m.%Y', localtime(float(time)))
         if uid == own_username.get() : 
+            if last_message == 0:
+                if last_message_time is not None and float(time) - float(last_message_time) < 180:
+                    message_canvas.delete("end-2c linestart", "end-1c")
+                message_canvas.insert(END, f"{text}\n", "you_msg")
+                message_canvas.insert(END, f"{real_time}\n", "you_time")
+                last_message_time = time
+            else:
+                message_canvas.insert(END, f"You\n", "you_header")
+                message_canvas.insert(END, f"{text}\n", "you_msg")
+                message_canvas.insert(END, f"{real_time}\n", "you_time")
+                last_message_time = time
+                last_message = 0
+
+        else :
+            if last_message == 1:
+                if last_message_time is not None and float(time) - float(last_message_time) < 180:
+                    message_canvas.delete("end-2c linestart", "end-1c")
+                message_canvas.insert(END, f"{text}\n", "other_msg")
+                message_canvas.insert(END, f"{real_time}\n", "other_time")
+                last_message_time = time
+            else:
+                message_canvas.insert(END, f"{chat_username.get()}\n", "other_header")
+                message_canvas.insert(END, f"{text}\n", "other_msg")
+                message_canvas.insert(END, f"{real_time}\n", "other_time")
+                last_message_time = time
+                last_message = 1
+    message_canvas.configure(state="disabled")
+    message_canvas.see(END)
+
+def load_new_message_if(message):
+    global last_message
+    global last_message_time
+    message_canvas.configure(state="normal")
+    text ,uid ,time = message
+    real_time = strftime('%H:%M %d.%m.%Y', localtime(float(time)))
+    if uid == own_username.get() : 
+        if last_message == 0:
+            if last_message_time is not None and float(time) - float(last_message_time) < 180:
+                message_canvas.delete("end-2c linestart", "end-1c")
+            message_canvas.insert(END, f"{text}\n", "you_msg")
+            message_canvas.insert(END, f"{real_time}\n", "you_time")
+            last_message_time = time
+        else:
             message_canvas.insert(END, f"You\n", "you_header")
             message_canvas.insert(END, f"{text}\n", "you_msg")
             message_canvas.insert(END, f"{real_time}\n", "you_time")
-        else :
+            last_message_time = time
+            last_message = 0
+    else :
+        if last_message == 1:
+            if last_message_time is not None and float(time) - float(last_message_time) < 180:
+                message_canvas.delete("end-2c linestart", "end-1c")
+            message_canvas.insert(END, f"{text}\n", "other_msg")
+            message_canvas.insert(END, f"{real_time}\n", "other_time")
+            last_message_time = time
+        else:
             message_canvas.insert(END, f"{chat_username.get()}\n", "other_header")
             message_canvas.insert(END, f"{text}\n", "other_msg")
             message_canvas.insert(END, f"{real_time}\n", "other_time")
-    message_canvas.configure(state="disabled")
-    message_canvas.see(END)
-
+            last_message_time = time
+            last_message = 1
     
-
-def load_new_message_if(message):
-    message_canvas.configure(state="normal")
-    text ,uid ,time = message
-    real_time = strftime('%H:%M:%S %d.%m.%Y', localtime(float(time)))
-    if uid == own_username.get() : 
-        message_canvas.insert(END, f"You\n", "you_header")
-        message_canvas.insert(END, f"{text}\n", "you_msg")
-        message_canvas.insert(END, f"{real_time}\n", "you_time")
-    else :
-        message_canvas.insert(END, f"{chat_username.get()}\n", "other_header")
-        message_canvas.insert(END, f"{text}\n", "other_msg")
-        message_canvas.insert(END, f"{real_time}\n", "other_time")
-
-    message_canvas.configure(state="disabled")
-    message_canvas.see(END)
-
     message_canvas.configure(state="disabled")
     message_canvas.see(END)
 
@@ -353,9 +397,47 @@ def on_mousewheel(event):
                 widget.yview_scroll(step, "units")
             return
         widget = getattr(widget, "master", None)
-        
+
+def on_msg_font_select(event):
+    chosen_font = current_font.get()
+    message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=(chosen_font, current_text_size.get()), foreground=current_other_msg_color.get(), spacing1=2)
+    message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(chosen_font, current_text_size.get()), foreground=current_own_msg_color.get(), spacing1=2)
+    dropdown_msg_font.selection_clear()
+    event.widget.master.focus()
+
+def on_own_msg_color_select(event):
+    chosen_color = current_own_msg_color.get()
+    message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(current_font.get(), current_text_size.get()), foreground=chosen_color, spacing1=2)
+    dropdown_msg_color.selection_clear()
+    event.widget.master.focus()
+
+def on_other_msg_color_select(event):
+    chosen_color = current_other_msg_color.get()
+    message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=(current_font.get(), current_text_size.get()), foreground=chosen_color, spacing1=2)
+    dropdown_other_color.selection_clear()
+    event.widget.master.focus()
+
+def on_own_username_color_select(event):
+    chosen_color = current_own_username_color.get()
+    message_canvas.tag_configure("you_header", justify="right", rmargin=6, font=("TkDefaultFont", 12, "bold"), foreground=chosen_color, spacing1=10)
+    dropdown_username_color.selection_clear()
+    event.widget.master.focus()
+
+def on_other_username_color_select(event):
+    chosen_color = current_other_username_color.get()
+    message_canvas.tag_configure("other_header", justify="left", lmargin1=6, font=("TkDefaultFont", 12, "bold"), foreground=chosen_color, spacing1=10)
+    dropdown_other_username_color.selection_clear()
+    event.widget.master.focus()
+
+def on_text_size_select(event):
+    chosen_size = current_text_size.get()
+    message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(current_font.get(), int(chosen_size)), foreground=current_own_msg_color.get(), spacing1=2)
+    message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=(current_font.get(), int(chosen_size)), foreground=current_other_msg_color.get(), spacing1=2)
+    dropdown_text_size.selection_clear()
+    event.widget.master.focus()
+
 root = Tk()
-root.title("Pallium")
+root.title("Chaff")
 root.geometry("1100x550+20+20")
 root.columnconfigure(0, weight=1)
 root.rowconfigure(0, weight=1)
@@ -367,6 +449,20 @@ open_chat_uid = StringVar()
 chats_number = 0
 page_number = 1
 max_page = False
+last_message = None
+last_message_time = None
+current_font = StringVar(value=get_style("font"))
+current_own_msg_color = StringVar(value=get_style("own_msg_color"))
+current_other_msg_color = StringVar(value=get_style("other_msg_color"))
+current_own_username_color = StringVar(value=get_style("own_username_color"))
+current_other_username_color = StringVar(value=get_style("other_username_color"))
+current_text_size = StringVar(value=get_style("text_size"))
+
+color_options = ["Black","Dim Gray","Slate Gray","Navy","Royal Blue",
+                    "Blue","Dodger Blue","Steel Blue","Teal","Dark Green",
+                    "Forest Green","Sea Green","Purple","Indigo","Dark Violet",
+                    "Medium Violet Red","Crimson","Red","Dark Orange","Saddle Brown"
+                        ]
 
 # Fonts
 fat_font = ("TkDefault", 24, "bold")
@@ -457,21 +553,45 @@ chat_scrollbar.grid(column=5, row=2, sticky=(N, S, W))
 message_canvas.configure(yscrollcommand=chat_scrollbar.set)
 
 #Tags
-message_canvas.tag_configure("you_header", justify="right", rmargin=6, font=("TkDefaultFont", 12, "bold"), spacing1=10)
-message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=("TkDefaultFont", 12), foreground="#0b57d0", spacing1=2)
+message_canvas.tag_configure("you_header", justify="right", rmargin=6, font=("TkDefaultFont", 12, "bold"), foreground="black", spacing1=10)
+message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(current_font.get(), 12), foreground="blue", spacing1=2)
 message_canvas.tag_configure("you_time", justify="right", rmargin=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
-message_canvas.tag_configure("other_header", justify="left", lmargin1=6, font=("TkDefaultFont", 12, "bold"), spacing1=10)
-message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=("TkDefaultFont", 12), foreground="#1f1f1f", spacing1=2)
+message_canvas.tag_configure("other_header", justify="left", lmargin1=6, font=("TkDefaultFont", 12, "bold"),foreground="black", spacing1=10)
+message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=(current_font.get(), 12), foreground="black", spacing1=2)
 message_canvas.tag_configure("other_time", justify="left", lmargin1=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
 
 #Settings
 Settings_box = ttk.Frame(Options_box, width=500)
-Settings_box.columnconfigure(1, weight=1)
-Settings_box.rowconfigure(2, weight=1)
 
 ttk.Label(Settings_box, text="Settings", font=("TkDefault", 16, "bold"), padding=(5,5,5,5)).grid(column=1, row=1, sticky=(N, W))
 
-ttk.Button(Settings_box, text="Setting 1", style="Chat_Button.TButton").grid(column=1, row=2, sticky=(N, W))
+ttk.Label(Settings_box, text="Message Font", font=contact_font, padding=(5,5,5,5)).grid(column=1, row=2, sticky=(N, W))
+dropdown_msg_font = ttk.Combobox(Settings_box, textvariable=current_font, 
+    values=["TkDefaultFont", "Segoe UI", "Calibri", "Times New Roman",
+    "Georgia", "Cascadia Mono", "Consolas", "Comic Sans MS", "Segoe Print"],
+    state="readonly", font=message_font, width=20
+        )
+dropdown_msg_font.grid(column=1, row=3, sticky=NW, padx=5)
+
+ttk.Label(Settings_box, text="Own Message Color", font=contact_font, padding=(5,30,5,5)).grid(column=1, row=4, sticky=(N, W))
+dropdown_msg_color = ttk.Combobox(Settings_box, textvariable=current_own_msg_color, values=color_options, state="readonly", font=message_font, width=20)
+dropdown_msg_color.grid(column=1, row=5, sticky=(N, W), padx=5)
+
+ttk.Label(Settings_box, text="Other Message Color", font=contact_font, padding=(5,30,5,5)).grid(column=2, row=4, sticky=(N, W))
+dropdown_other_color = ttk.Combobox(Settings_box, textvariable=current_other_msg_color, values=color_options, state="readonly", font=message_font, width=20)
+dropdown_other_color.grid(column=2, row=5, sticky=(N, W), padx=5)
+
+ttk.Label(Settings_box, text="Own Username Color", font=contact_font, padding=(5,30,5,5)).grid(column=1, row=8, sticky=(N, W))
+dropdown_username_color = ttk.Combobox(Settings_box, textvariable=current_own_username_color, values=color_options, state="readonly", font=message_font, width=20)
+dropdown_username_color.grid(column=1, row=9, sticky=(N, W), padx=5)
+
+ttk.Label(Settings_box, text="Other Username Color", font=contact_font, padding=(5,30,5,5)).grid(column=2, row=8, sticky=(N, W))
+dropdown_other_username_color = ttk.Combobox(Settings_box, textvariable=current_other_username_color, values=color_options, state="readonly", font=message_font, width=20)
+dropdown_other_username_color.grid(column=2, row=9, sticky=(N, W), padx=5)
+
+ttk.Label(Settings_box, text="Text Size", font=contact_font, padding=(5,30,5,5)).grid(column=1, row=10, sticky=(N, W))
+dropdown_text_size = ttk.Combobox(Settings_box, textvariable=current_text_size, values=[i for i in range(1, 31)], state="readonly", font=message_font, width=20)
+dropdown_text_size.grid(column=1, row=11, sticky=(N, W), padx=5)
 
 #Add Contact
 newcontact_box = ttk.Frame(Options_box, width=500, padding=10, borderwidth=1, relief="solid")
@@ -568,6 +688,12 @@ ttk.Button(menu_list, text="Logout", style="Chat_Button.TButton", command=open_c
 login_entry.focus()
 root.bind('<Return>', lambda event: login_button.invoke())
 root.bind_all("<MouseWheel>", on_mousewheel)
+dropdown_msg_font.bind("<<ComboboxSelected>>", on_msg_font_select)
+dropdown_msg_color.bind("<<ComboboxSelected>>", on_own_msg_color_select)
+dropdown_other_color.bind("<<ComboboxSelected>>", on_other_msg_color_select)
+dropdown_username_color.bind("<<ComboboxSelected>>", on_own_username_color_select)
+dropdown_other_username_color.bind("<<ComboboxSelected>>", on_other_username_color_select)
+dropdown_text_size.bind("<<ComboboxSelected>>", on_text_size_select)
 
 def refresh_chat_list(): # Rebuilds the chat sidebar buttons from the current contacts list.
     for child in chat_list.winfo_children():
