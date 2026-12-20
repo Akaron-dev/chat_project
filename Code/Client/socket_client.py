@@ -33,9 +33,9 @@ MAX_FRAME_BYTES = 16 * 1024 * 1024
 REKEY_COOLDOWN_SECONDS = 3.0
 
 def create_connection(): # Creates and returns a connected socket to SERVER_IP:SERVER_PORT (with optional env overrides and TLS).
-    host = os.environ.get("PALLIUM_SERVER_HOST", SERVER_IP)
-    port = int(os.environ.get("PALLIUM_SERVER_PORT", SERVER_PORT))
-    env_tls = os.environ.get("PALLIUM_USE_TLS")
+    host = os.environ.get("CHAFF_SERVER_HOST", SERVER_IP)
+    port = int(os.environ.get("CHAFF_SERVER_PORT", SERVER_PORT))
+    env_tls = os.environ.get("CHAFF_USE_TLS")
     use_tls = USE_TLS if env_tls is None else (env_tls.strip().lower() in ("1", "true", "yes"))
 
     raw_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -49,6 +49,15 @@ def create_connection(): # Creates and returns a connected socket to SERVER_IP:S
         return raw_sock
 
 VALID_INVITE_CODES = None # When set to None, any invite code is valid. Otherwise, only the codes in this list are valid.
+
+DEFAULT_STYLES ={
+    "font": "TkDefaultFont",
+    "own_msg_color": "Blue",
+    "other_msg_color": "Black",
+    "own_username_color": "Black",
+    "other_username_color": "Black",
+    "text_size": "12",
+}
 
 state = {
     "uid": None,
@@ -82,21 +91,21 @@ def register_ui_callbacks(get_active_uid=None, on_message=None, on_new_chat=None
     if on_new_chat:
         ui_callbacks["on_new_chat"] = on_new_chat
 
-def get_data_dir(): # Returns the per-user Pallium data directory (or test override) and ensures it exists.
+def get_data_dir(): # Returns the per-user Chaff data directory (or test override) and ensures it exists.
     if DATA_DIR_OVERRIDE:
         data_dir = os.path.abspath(DATA_DIR_OVERRIDE)
-    elif os.environ.get("PALLIUM_DATA_DIR"):
-        data_dir = os.path.abspath(os.environ["PALLIUM_DATA_DIR"])
+    elif os.environ.get("CHAFF_DATA_DIR"):
+        data_dir = os.path.abspath(os.environ["CHAFF_DATA_DIR"])
     else:
         base_dir = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
-        data_dir = os.path.join(base_dir, "Pallium")
+        data_dir = os.path.join(base_dir, "Chaff")
     os.makedirs(data_dir, exist_ok=True)
     return data_dir
 
-def get_db_path(own_uid): # Returns the full path to the local SQLite database file for this user inside the Pallium data directory.
+def get_db_path(own_uid): # Returns the full path to the local SQLite database file for this user inside the Chaff data directory.
     return os.path.join(get_data_dir(), f"client_{own_uid}.db")
 
-def get_session_path(): # Returns the full path to the persistent session.json file inside the Pallium data directory.
+def get_session_path(): # Returns the full path to the persistent session.json file inside the Chaff data directory.
     return os.path.join(get_data_dir(), "session.json")
 
 def send_json_frame(sock, payload, lock=None): # Serializes a dict as compact NDJSON and sends all bytes, optionally synchronized by a lock.
@@ -175,6 +184,16 @@ def init_local_db(own_uid): # Initializes the SQLite tables for this user and mi
                 msg_content TEXT NOT NULL
             )
         ''')
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS user_styles (
+                style_type TEXT PRIMARY KEY,
+                style_value TEXT NOT NULL
+            )
+        ''')
+        cursor.executemany(
+            'INSERT OR IGNORE INTO user_styles (style_type, style_value) VALUES (?, ?)',
+            DEFAULT_STYLES.items()
+        )
         conn.commit()
 
 def init_keys(own_uid): # Initializes user's RSA keys and loads contacts' public keys and chat fernet keys with epoch metadata.
@@ -514,7 +533,7 @@ def ensure_contact_exists(own_uid, contact_uid, default_nickname=None): # Automa
             return True
     return False
 
-def save_session(uid, password): # Saves the current session to session.json in the Pallium data directory for auto-login.
+def save_session(uid, password): # Saves the current session to session.json in the Chaff data directory for auto-login.
     try:
         with open(get_session_path(), "w", encoding="utf-8") as f:
             json.dump({"uid": str(uid), "password": str(password)}, f)
@@ -913,3 +932,54 @@ def Username_Changes(Changes): # Updates contact nicknames in local SQLite DB fr
         ui_callbacks["on_new_chat"]()
 
     return updated
+
+def get_style(style_type):
+    key = str(style_type).strip()
+    default_val = DEFAULT_STYLES.get(key, "")
+    if not state["uid"] or not key:
+        return default_val
+
+    with sqlite3.connect(get_db_path(state["uid"]), timeout=10.0) as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            'SELECT style_value FROM user_styles WHERE style_type = ?',
+            (key,)
+        ) 
+        row = cursor.fetchone()
+
+    if row and row[0] is not None:
+        val = str(row[0]).strip()
+        if val:
+            if key == "text_size":
+                try:
+                    if int(val) > 0:
+                        return val
+                except ValueError:
+                    return default_val
+                return default_val
+            return val
+    return default_val
+
+def save_style(style_type, value):
+    key = str(style_type).strip() if style_type is not None else ""
+    if not state["uid"] or not key or value is None:
+        return False
+
+    val = str(value).strip()
+    if not val:
+        return False
+    if key == "text_size":
+        try:
+            if int(val) <= 0:
+                return False
+        except ValueError:
+            return False
+
+    with sqlite3.connect(get_db_path(state["uid"]), timeout=10.0) as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            'INSERT OR REPLACE INTO user_styles (style_type, style_value) VALUES (?, ?)',
+            (key, val)
+        )
+        conn.commit()
+    return True

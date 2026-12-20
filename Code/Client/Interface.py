@@ -4,24 +4,6 @@ from time import *
 from socket_client import *
 #import whatever for functions to work
 
-#Remove
-def get_style(type):
-    if type == "font":
-        return "TkDefaultFont"
-    elif type == "own_msg_color":
-        return "Blue"
-    elif type == "other_msg_color":
-        return "Black"
-    elif type == "own_username_color":
-        return "Black"
-    elif type == "other_username_color":
-        return "Black"
-    elif type == "text_size":
-        return 12
-
-def save_style(type, value):
-    print(type, value)
-
 def open_menu():
     chats_canvas.grid_forget()
     Option_button.grid_forget()
@@ -487,8 +469,21 @@ def clear_styles():
     current_other_username_color.set("")
     current_text_size.set("")
 
+try:
+    import ctypes
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Chaff.ChatClient")
+except Exception:
+    pass
+
 root = Tk()
 root.title("Chaff")
+try:
+    _icon_base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    _icon_path = os.path.join(_icon_base_dir, "chaff_icon.ico")
+    if os.path.exists(_icon_path):
+        root.iconbitmap(default=_icon_path)
+except Exception:
+    pass
 root.geometry("1100x550+20+20")
 root.columnconfigure(0, weight=1)
 root.rowconfigure(0, weight=1)

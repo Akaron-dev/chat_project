@@ -5,7 +5,7 @@ a = Analysis(
     ['Interface.py'],
     pathex=[],
     binaries=[],
-    datas=[('server_config.json', '.')],
+    datas=[('server_config.json', '.'), ('chaff_icon.ico', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -21,7 +21,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='Pallium',
+    name='Chaff',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -33,6 +33,7 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     contents_directory='.',
+    icon='chaff_icon.ico',
 )
 coll = COLLECT(
     exe,
@@ -41,5 +42,5 @@ coll = COLLECT(
     strip=False,
     upx=True,
     upx_exclude=[],
-    name='Pallium',
+    name='Chaff',
 )
