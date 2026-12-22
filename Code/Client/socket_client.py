@@ -935,8 +935,7 @@ def Username_Changes(Changes): # Updates contact nicknames in local SQLite DB fr
     return updated
 
 def save_pw(old_pw, new_pw):
-    global client_socket, client_rfile, is_running, recv_thread
-    if not client_socket or not state["uid"] or not state["sessionkey"]:
+    if not state["uid"] or not state["sessionkey"]:
         return False
     content = [old_pw, new_pw]
     try:
@@ -950,9 +949,12 @@ def save_pw(old_pw, new_pw):
             "timestamp": int(time.time()),
             "sessionkey": int(state["sessionkey"])
         }
-        send_json_frame(client_socket, payload, lock=send_lock)
+        send_json_frame(sock, payload)
         resp = recv_json_frame(rfile)
         result = resp.get('result', 0)
+        if result == 0:
+            save_session(state["uid"], new_pw)
+        print(f"pw_save result: {result}")
         return result
     except Exception as e:
         print(e)
