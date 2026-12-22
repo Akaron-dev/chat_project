@@ -41,7 +41,7 @@ def set_new_pw(uid, old_pw, new_pw):
             user_data = cursor.fetchone()
 
             if user_data and bcrypt.checkpw(old_pw.encode('utf-8'), user_data[0].encode('utf-8')):
-                password_hash = bcrypt.hashpw(new_pw.encode('utf-8'), bcrypt.gensalt().decode('utf-8'))
+                password_hash = bcrypt.hashpw(new_pw.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
                 cursor.execute(
                     "UPDATE users SET password_hash = ? WHERE uid = ?", 
                     (password_hash, uid)
