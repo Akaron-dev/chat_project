@@ -3,30 +3,6 @@ from tkinter import ttk
 from time import *
 from socket_client import *
 
-#Remove
-def get_style(type):
-    if type == "font":
-        return "TkDefaultFont"
-    elif type == "own_msg_color":
-        return "Blue"
-    elif type == "other_msg_color":
-        return "Black"
-    elif type == "own_username_color":
-        return "Black"
-    elif type == "other_username_color":
-        return "Black"
-    elif type == "text_size":
-        return 12
-    elif type == "theme":
-        return ("Purple",0)
-
-def save_style(type, value):
-    print(type, value)
-
-def save_pw(old_pw, new_pw):
-    print(f"From {old_pw} to {new_pw}")
-    return 0
-#Remove to here
 
 def open_menu():
     chats_canvas.grid_forget()
