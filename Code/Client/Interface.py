@@ -2,7 +2,31 @@ from tkinter import *
 from tkinter import ttk
 from time import *
 from socket_client import *
-#import whatever for functions to work
+
+#Remove
+def get_style(type):
+    if type == "font":
+        return "TkDefaultFont"
+    elif type == "own_msg_color":
+        return "Blue"
+    elif type == "other_msg_color":
+        return "Black"
+    elif type == "own_username_color":
+        return "Black"
+    elif type == "other_username_color":
+        return "Black"
+    elif type == "text_size":
+        return 12
+    elif type == "theme":
+        return ("Purple",0)
+
+def save_style(type, value):
+    print(type, value)
+
+def save_pw(old_pw, new_pw):
+    print(f"From {old_pw} to {new_pw}")
+    return 0
+#Remove to here
 
 def open_menu():
     chats_canvas.grid_forget()
@@ -24,6 +48,10 @@ def open_settings():
         child.grid_forget()
     Options_box.grid(column=1, row=2, sticky=(N, W, E, S))
     Settings_box.grid(column=1, row=1, sticky=(N, W, E, S))
+    bad_pw.grid_forget()
+    good_pw.grid_forget()
+    currentpw_entry.delete(0,END)
+    newpw_entry.delete(0,END)
 
 def open_add_contact():
     chat_box.grid_forget()
@@ -56,17 +84,17 @@ def open_contacts():
     for child in contact_editor_frame.winfo_children():
         child.destroy()
     contact_editor_box.grid(column=1, row=1, sticky=(N, W, E, S))
-    ttk.Label(contact_editor_frame, text="Contacts:", font=("TkDefault", 16, "bold"), padding=(5,5,5,5)).grid(column=1, row=1, columnspan=2, sticky=(N, W))
+    ttk.Label(contact_editor_frame, text="Contacts:", font=("TkDefault", 16, "bold"), padding=(5,5,5,5), style="Panel.TLabel").grid(column=1, row=1, columnspan=2, sticky=(N, W))
     ttk.Button(contact_editor_frame, text="Save Changes",command=save_usernames, style="save_Button.TButton").grid(column=6, row=1, sticky=(N, E), padx=5, pady=5)
     Contacts = get_open_chats()
     if Contacts == []:
-        ttk.Label(contact_editor_frame, text="No contacts yet", font=("TkDefault", 12, "bold"), padding=(5,10,5,5)).grid(column=1, row=2, columnspan=2, sticky=(N, W))
+        ttk.Label(contact_editor_frame, text="No contacts yet", font=("TkDefault", 12, "bold"), padding=(5,10,5,5), style="Panel.TLabel").grid(column=1, row=2, columnspan=2, sticky=(N, W))
     for i, user in enumerate(Contacts):
         username = user[0]
         uid = user[1]
-        User = ttk.Label(contact_editor_frame, text=uid, font=contact_font, padding=(5,10,2,0))
-        ttk.Label(contact_editor_frame, text="Username:", font=contact_font, padding=(5,10,2,2)).grid(column=1, row=i+2, sticky=(W))
-        ttk.Label(contact_editor_frame, text="UID:", font=contact_font, padding=(5,10,0,2)).grid(column=3, row=i+2, sticky=(W))
+        User = ttk.Label(contact_editor_frame, text=uid, font=contact_font, padding=(5,10,2,0), style="Panel.TLabel")
+        ttk.Label(contact_editor_frame, text="Username:", font=contact_font, padding=(5,10,2,2), style="Panel.TLabel").grid(column=1, row=i+2, sticky=(W))
+        ttk.Label(contact_editor_frame, text="UID:", font=contact_font, padding=(5,10,0,2), style="Panel.TLabel").grid(column=3, row=i+2, sticky=(W))
         Username = ttk.Entry(contact_editor_frame, font=message_font)
         Username.insert(0, username)
         User.grid(column=4, row=i+2, sticky=(W))
@@ -227,6 +255,7 @@ def check_login_if(own_uid, own_password):
         login_frame.grid_forget()
         load_styles()
         apply_styles()
+        activate_themes()
         mainframe.grid(column=0, row=0, sticky=(N, W, E, S))      
         chat_box.grid(column=1, row=2, sticky=(N, W, E, S)) 
         own_username.set(own_uid)
@@ -235,7 +264,7 @@ def check_login_if(own_uid, own_password):
         password_entry.delete(0, END)
         build_chats()
         root.bind('<Return>', lambda event: send_message_if(chat_entry.get(),open_chat_uid.get()))
-        logged_in_as = ttk.Label(mainframe, textvariable=own_userstring, font=user_font, padding=(0,0,0,5))
+        logged_in_as = ttk.Label(mainframe, textvariable=own_userstring, font=user_font, padding=(0,0,0,5), style="Main.TLabel")
         logged_in_as.grid(column=1, row=1, sticky=(W))
         bad_login.grid_forget()
     elif attempts < 1:
@@ -260,6 +289,8 @@ def logout_if():
     name_entry.delete(0,END)
     uid_entry.delete(0,END)
     chat_entry.delete(0, END)
+    currentpw_entry.delete(0,END)
+    newpw_entry.delete(0,END)
     Options_box.grid_forget()
     clear_styles()
     root.bind('<Return>', lambda event: login_button.invoke())
@@ -435,19 +466,24 @@ def on_text_size_select(event):
     dropdown_text_size.selection_clear()
     event.widget.master.focus()
 
+def on_theme_select(event):
+    chosen_theme = current_theme.get()
+    set_theme(chosen_theme, 0)
+    dropdown_text_size.selection_clear()
+    event.widget.master.focus()
+
 def load_styles():
-    global current_font
-    global current_own_msg_color
-    global current_other_msg_color
-    global current_own_username_color
-    global current_other_username_color
-    global current_text_size
     current_font.set(get_style("font"))
     current_own_msg_color.set(get_style("own_msg_color"))
     current_other_msg_color.set(get_style("other_msg_color"))
     current_own_username_color.set(get_style("own_username_color"))
     current_other_username_color.set(get_style("other_username_color"))
     current_text_size.set(get_style("text_size"))
+    current_theme.set(get_style("theme")[0])
+    if get_style("theme")[1] == 0:
+        use_themes.set(True)
+    else:
+        use_themes.set(False)
 
 def apply_styles():
     message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(current_font.get(), current_text_size.get()), foreground=current_own_msg_color.get(), spacing1=2)
@@ -468,6 +504,130 @@ def clear_styles():
     current_own_username_color.set("")
     current_other_username_color.set("")
     current_text_size.set("")
+
+def activate_themes():
+    if use_themes.get() == True:
+        dropdown_msg_color.grid_forget()
+        dropdown_other_color.grid_forget()
+        dropdown_username_color.grid_forget()
+        dropdown_other_username_color.grid_forget()
+        Own_message_label.grid_forget()
+        Other_message_label.grid_forget()
+        Own_username_label.grid_forget()
+        Other_username_label.grid_forget()
+        themes_label.grid(column=1, row=5, sticky=(N, W), padx=5)
+        dropdown_themes.grid(column=1, row=6, sticky=(N, W), padx=5)
+        set_theme(current_theme.get(),0)
+    if use_themes.get() == False:
+        dropdown_msg_color.grid(column=1, row=6, sticky=(N, W), padx=5)
+        dropdown_other_color.grid(column=2, row=6, sticky=(N, W), padx=5)
+        dropdown_username_color.grid(column=1, row=10, sticky=(N, W), padx=5)
+        dropdown_other_username_color.grid(column=2, row=10, sticky=(N, W), padx=5)
+        Own_message_label.grid(column=1, row=5, sticky=(N, W), padx=5)
+        Other_message_label.grid(column=2, row=5, sticky=(N, W), padx=5)
+        Own_username_label.grid(column=1, row=9, sticky=(N, W), padx=5)
+        Other_username_label.grid(column=2, row=9, sticky=(N, W), padx=5)
+        themes_label.grid_forget()
+        dropdown_themes.grid_forget()
+        set_theme(current_theme.get(),1)
+
+def set_theme(theme_name, mode):
+    if mode == 0:
+        if theme_name == "Red":
+            color1.set("snow")
+            color2.set("LavenderBlush1")
+            color3.set("red3")
+            color4.set("crimson")
+            color5.set("gray15")
+            color6.set("dark red")
+            color7.set("brown4")
+            color8.set("LavenderBlush2")
+            save_style("theme", ("Red",0))
+        elif theme_name == "Blue":
+            color1.set("white")
+            color2.set("LightSteelBlue1")
+            color3.set("RoyalBlue3")
+            color4.set("cornflower blue")
+            color5.set("gray15")
+            color6.set("midnight blue")
+            color7.set("LightSteelBlue4")
+            color8.set("LightBlue2")
+            save_style("theme", ("Blue",0))
+        elif theme_name == "Green":
+            color1.set("mint cream")
+            color2.set("honeydew2")
+            color3.set("SeaGreen4")
+            color4.set("medium sea green")
+            color5.set("gray15")
+            color6.set("dark green")
+            color7.set("DarkSeaGreen4")
+            color8.set("honeydew3")
+            save_style("theme", ("Green",0))
+        elif theme_name == "Purple":
+            color1.set("Ghost White")
+            color2.set("lavender")
+            color3.set("purple3")
+            color4.set("orchid")
+            color5.set("gray15")
+            color6.set("indigo")
+            color7.set("mediumpurple4")
+            color8.set("thistle2")
+            save_style("theme", ("Purple",0))
+        elif theme_name == "Coastal":
+            color1.set("#FCFBF8")
+            color2.set("#D6E2E9")
+            color3.set("#B5452D")
+            color4.set("#2B6777")
+            color5.set("#243036")
+            color6.set("#144552")
+            color7.set("#61737C")
+            color8.set("#EAE2D6")
+            save_style("theme", ("Coastal",0))
+        message_canvas.configure(bg=color1.get())
+        message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(current_font.get(), current_text_size.get()),foreground=color6.get(), spacing1=2)
+        message_canvas.tag_configure("other_msg", justify="left", lmargin1=6, lmargin2=6, rmargin=120, font=(current_font.get(), current_text_size.get()), foreground=color5.get(), spacing1=2)
+        message_canvas.tag_configure("you_header", justify="right", rmargin=6, font=("TkDefaultFont", 12, "bold"), foreground=color3.get(), spacing1=10)
+        message_canvas.tag_configure("other_header", justify="left", lmargin1=6, font=("TkDefaultFont", 12, "bold"), foreground=color6.get(), spacing1=10)
+        message_canvas.tag_configure("you_time", justify="right", rmargin=6, font=("TkDefaultFont", 8), foreground=color7.get(), spacing1=2, spacing3=6)
+        message_canvas.tag_configure("other_time", justify="left", lmargin1=6, font=("TkDefaultFont", 8), foreground=color7.get(), spacing1=2, spacing3=6)
+        style.configure("Main.TFrame", background=color2.get())
+        chats_canvas.configure(bg=color2.get())
+        style.configure("Main.TLabel", background=color2.get(),foreground=color6.get())
+        style.configure("Panel.TFrame", background=color8.get())
+        style.configure("Panel.TLabel", background=color8.get()) 
+        checkbox.configure( bg=color8.get())
+        style.configure("save_Button.TButton", background=color8.get())
+        contact_editor_canvas.configure(bg=color8.get())
+        style.configure("Main.TButton", background=color2.get())
+        style.configure("Chat_Button.TButton", font=("Helvetica", 14, "normal"), width=20, anchor="w", padding=3, foreground=color4.get(),background=color2.get())
+    if mode == 1:
+        default_bg = "SystemButtonFace"
+        default_fg = "SystemButtonText"
+        message_canvas.configure(bg="SystemWindow")
+        apply_styles()
+        message_canvas.tag_configure("you_time", justify="right", rmargin=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
+        message_canvas.tag_configure("other_time", justify="left", lmargin1=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
+        style.configure("Main.TFrame", background=default_bg)
+        chats_canvas.configure(bg=default_bg)
+        style.configure("Main.TLabel", background=default_bg, foreground=default_fg)
+        style.configure("Panel.TFrame", background=default_bg)
+        style.configure("Panel.TLabel", background=default_bg, foreground=default_fg)
+        checkbox.configure(bg=default_bg, activebackground=default_bg)
+        style.configure("save_Button.TButton", background=default_bg)
+        contact_editor_canvas.configure(bg=default_bg)
+        style.configure("Main.TButton", background=default_bg)
+        style.configure("Chat_Button.TButton", font=("Helvetica", 14, "normal"), width=20, anchor="w", padding=3, foreground=default_fg, background=default_bg)
+        save_style("theme", (theme_name,1))
+
+def save_pw_if():
+    if currentpw_entry.get() and newpw_entry.get() != "" :
+        x = save_pw(currentpw_entry.get(), newpw_entry.get())
+        if x == 0 :
+            good_pw.grid(column=4, row=15, sticky=(N, W))
+            currentpw_entry.delete(0,END)
+            newpw_entry.delete(0,END)
+        elif x == 1 :
+            bad_pw.grid(column=4, row=15, sticky=(N, W))
 
 try:
     import ctypes
@@ -503,6 +663,17 @@ current_other_msg_color = StringVar()
 current_own_username_color = StringVar()
 current_other_username_color = StringVar()
 current_text_size = StringVar()
+use_themes = BooleanVar()
+current_theme = StringVar()
+#Theme
+color1 = StringVar()
+color2 = StringVar()
+color3 = StringVar()
+color4 = StringVar()
+color5 = StringVar()
+color6 = StringVar()
+color7 = StringVar()
+color8 = StringVar()
 
 color_options = ["Black","Dim Gray","Slate Gray","Navy","Royal Blue",
                     "Blue","Dodger Blue","Steel Blue","Teal","Dark Green",
@@ -525,10 +696,18 @@ signup_button_style = ttk.Style()
 signup_button_style.configure("Signup_Button.TButton", font=("Helvetica", 11, "normal"), anchor="center", padding=3)
 style3 = ttk.Style()
 style3.configure("save_Button.TButton", font=("Helvetica", 12, "normal"), width=15, anchor="center", padding=3)
+checkbox = ttk.Style()
+checkbox.configure("Settings.TCheckbutton", font=contact_font)
+style.layout("Panel.TFrame", [("Colored.border", {"sticky": "nswe"})])
+
+if "Colored.border" not in style.element_names():
+    style.element_create("Colored.border", "from", "default")
+style.layout("Main.TFrame", [("Colored.border", {"sticky": "nswe"})])
 
 mainframe = ttk.Frame(root, padding=12)
 mainframe.columnconfigure(1, weight=1)
 mainframe.rowconfigure(2, weight=1)
+mainframe.configure(style="Main.TFrame")
 
 login_frame = ttk.Frame(root, padding=12)
 login_frame.grid(column=0, row=0, sticky=(N, W, E, S))
@@ -573,13 +752,13 @@ text_box = ttk.Entry(success_window, font=("TkDefault", 12, "normal"), justify="
 ttk.Button(success_window, text="Continue to Log In", style="Signup_Button.TButton", command=finish_signup).grid(row=4,column=0, pady=7)
 
 #Changable Button
-Option_button = ttk.Button(mainframe, text="Options", command=open_menu)
+Option_button = ttk.Button(mainframe, text="Options", command=open_menu, style="Main.TButton")
 Option_button.grid(column=2, row=1, sticky=(E))
 
-Chats_button = ttk.Button(mainframe, text="Chats", command=open_chats)
+Chats_button = ttk.Button(mainframe, text="Chats", command=open_chats, style="Main.TButton")
 
 #First Column
-Options_box = ttk.Frame(mainframe, width=500, borderwidth=1, relief="solid", padding= 4)
+Options_box = ttk.Frame(mainframe, width=500, borderwidth=1, relief="solid", padding= 4, style="Panel.TFrame")
 Options_box.columnconfigure(1, weight=1)
 Options_box.rowconfigure(1, weight=1)
 
@@ -590,7 +769,7 @@ chat_box.rowconfigure(2, weight=1)
 omb = ttk.Button(chat_box, text="Older Messages", command=previous_page)
 nmb = ttk.Button(chat_box, text="Newer Messages", command=next_page)
 
-message_canvas = Text(chat_box, wrap="word", state="disabled", borderwidth=1, relief="solid")
+message_canvas = Text(chat_box, wrap="word", state="disabled", borderwidth=1, relief="solid", font=message_font, spacing1=2, spacing3=6)
 message_canvas.grid(column=1, row=2, columnspan=4, sticky=NSEW)
 message_canvas.rowconfigure(2,weight=1)
 
@@ -603,37 +782,58 @@ message_canvas.tag_configure("you_time", justify="right", rmargin=6, font=("TkDe
 message_canvas.tag_configure("other_time", justify="left", lmargin1=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
 
 #Settings
-Settings_box = ttk.Frame(Options_box, width=500)
+Settings_box = ttk.Frame(Options_box, width=500, style="Panel.TFrame")
 
-ttk.Label(Settings_box, text="Settings", font=("TkDefault", 16, "bold"), padding=(5,5,5,5)).grid(column=1, row=1, sticky=(N, W))
+ttk.Label(Settings_box, text="Settings", font=("TkDefault", 16, "bold"), padding=(5,5,5,5), style="Panel.TLabel").grid(column=1, row=1, sticky=(N, W))
 
-ttk.Label(Settings_box, text="Message Font", font=contact_font, padding=(5,5,5,5)).grid(column=1, row=2, sticky=(N, W))
+ttk.Label(Settings_box, text="Message Font", font=contact_font, padding=(5,5,5,5), style="Panel.TLabel").grid(column=1, row=2, sticky=(N, W))
 dropdown_msg_font = ttk.Combobox(Settings_box, textvariable=current_font, 
     values=["TkDefaultFont", "Segoe UI", "Calibri", "Times New Roman",
     "Georgia", "Cascadia Mono", "Consolas", "Comic Sans MS", "Segoe Print"],
     state="readonly", font=message_font, width=20
         )
-dropdown_msg_font.grid(column=1, row=3, sticky=NW, padx=5)
+dropdown_msg_font.grid(column=1, row=3, sticky=NW, padx=5, pady=5)
 
-ttk.Label(Settings_box, text="Own Message Color", font=contact_font, padding=(5,30,5,5)).grid(column=1, row=4, sticky=(N, W))
+checkbox = Checkbutton(Settings_box,text="Use Themes",font=contact_font,variable=use_themes,command=activate_themes,selectcolor="white",highlightthickness=0)
+checkbox.grid(column=1, row=4, sticky=(N, W), padx=5, pady=10)
+
+themes_label = ttk.Label(Settings_box, text="Theme", font=contact_font, padding=(5,5,5,5), style="Panel.TLabel")
+dropdown_themes = ttk.Combobox(Settings_box, textvariable=current_theme, values=["Red", "Purple", "Blue", "Green", "Coastal"], state="readonly", font=message_font, width=20)
+
+Own_message_label = ttk.Label(Settings_box, text="Own Message Color", font=contact_font, padding=(5,5,5,5), style="Panel.TLabel")
+Own_message_label.grid(column=1, row=5, sticky=(N, W))
 dropdown_msg_color = ttk.Combobox(Settings_box, textvariable=current_own_msg_color, values=color_options, state="readonly", font=message_font, width=20)
-dropdown_msg_color.grid(column=1, row=5, sticky=(N, W), padx=5)
+dropdown_msg_color.grid(column=1, row=6, sticky=(N, W), padx=5)
 
-ttk.Label(Settings_box, text="Other Message Color", font=contact_font, padding=(5,30,5,5)).grid(column=2, row=4, sticky=(N, W))
+Other_message_label = ttk.Label(Settings_box, text="Other Message Color", font=contact_font, padding=(5,5,5,5), style="Panel.TLabel")
+Other_message_label.grid(column=2, row=5, sticky=(N, W))
 dropdown_other_color = ttk.Combobox(Settings_box, textvariable=current_other_msg_color, values=color_options, state="readonly", font=message_font, width=20)
-dropdown_other_color.grid(column=2, row=5, sticky=(N, W), padx=5)
+dropdown_other_color.grid(column=2, row=6, sticky=(N, W), padx=5)
 
-ttk.Label(Settings_box, text="Own Username Color", font=contact_font, padding=(5,30,5,5)).grid(column=1, row=8, sticky=(N, W))
+Own_username_label = ttk.Label(Settings_box, text="Own Username Color", font=contact_font, padding=(5,25,5,5), style="Panel.TLabel")
+Own_username_label.grid(column=1, row=9, sticky=(N, W))
 dropdown_username_color = ttk.Combobox(Settings_box, textvariable=current_own_username_color, values=color_options, state="readonly", font=message_font, width=20)
-dropdown_username_color.grid(column=1, row=9, sticky=(N, W), padx=5)
+dropdown_username_color.grid(column=1, row=10, sticky=(N, W), padx=5)
 
-ttk.Label(Settings_box, text="Other Username Color", font=contact_font, padding=(5,30,5,5)).grid(column=2, row=8, sticky=(N, W))
+Other_username_label = ttk.Label(Settings_box, text="Other Username Color", font=contact_font, padding=(5,25,5,5), style="Panel.TLabel")
+Other_username_label.grid(column=2, row=9, sticky=(N, W))
 dropdown_other_username_color = ttk.Combobox(Settings_box, textvariable=current_other_username_color, values=color_options, state="readonly", font=message_font, width=20)
-dropdown_other_username_color.grid(column=2, row=9, sticky=(N, W), padx=5)
+dropdown_other_username_color.grid(column=2, row=10, sticky=(N, W), padx=5)
 
-ttk.Label(Settings_box, text="Text Size", font=contact_font, padding=(5,30,5,5)).grid(column=1, row=10, sticky=(N, W))
+ttk.Label(Settings_box, text="Text Size", font=contact_font, padding=(5,25,5,5), style="Panel.TLabel").grid(column=1, row=11, sticky=(N, W))
 dropdown_text_size = ttk.Combobox(Settings_box, textvariable=current_text_size, values=[i for i in range(1, 31)], state="readonly", font=message_font, width=20)
-dropdown_text_size.grid(column=1, row=11, sticky=(N, W), padx=5)
+dropdown_text_size.grid(column=1, row=12, sticky=(N, W), padx=5)
+
+ttk.Label(Settings_box, text="Change Password", font=contact_font, padding=(5,25,5,5), style="Panel.TLabel").grid(column=1, row=13, sticky=(N, W))
+ttk.Label(Settings_box, text="Enter Old Password", font=message_font, padding=(5,2,5,5), style="Panel.TLabel").grid(column=1, row=14, sticky=(N, W))
+ttk.Label(Settings_box, text="Choose New Password", font=message_font, padding=(5,2,5,5), style="Panel.TLabel").grid(column=2, row=14, sticky=(N, W))
+currentpw_entry = ttk.Entry(Settings_box, width=20, font=message_font, show="*")
+newpw_entry = ttk.Entry(Settings_box, width=20, font=message_font)
+currentpw_entry.grid(column=1, row=15, sticky=(N, W), padx=5, pady=4)
+newpw_entry.grid(column=2, row=15, sticky=(N, W), padx=5, pady=4)
+ttk.Button(Settings_box, text="Confirm Change",command=save_pw_if, style="save_Button.TButton").grid(column=3, row=15, sticky=(N, E), padx=5)
+good_pw = ttk.Label(Settings_box, text="Change Successful", font=message_font, padding=(5,5,5,5), style="Panel.TLabel", foreground="green")
+bad_pw = ttk.Label(Settings_box, text="Incorrect Password", font=message_font, padding=(5,5,5,5), style="Panel.TLabel", foreground="red")
 
 #Add Contact
 newcontact_box = ttk.Frame(Options_box, width=500, padding=10, borderwidth=1, relief="solid")
@@ -652,26 +852,26 @@ not_filled = ttk.Label(newcontact_box, text="Please enter UID and Name", font=("
 no_exist = ttk.Label(newcontact_box, text="This UID doesn't exist", font=("TkDefault", 10, "bold"), foreground="red")
 
 #Credits
-Credits_box = ttk.Frame(Options_box, width=500)
+Credits_box = ttk.Frame(Options_box, width=500, style="Panel.TFrame")
 Credits_box.columnconfigure(1, weight=1)
 
-ttk.Label(Credits_box, text="Credits", font=fat_font, padding=5, anchor="center").grid(column=1, row=0, sticky=(W, E))
-ttk.Label(Credits_box, text="Programming :", font=user_font, padding=5, anchor="center").grid(column=1, row=2, sticky=(W, E))
-ttk.Label(Credits_box, text="Tim Frauenfelder, Bernard Rognon", font=message_font, padding=2, anchor="center").grid(column=1, row=3, sticky=(W, E))
-ttk.Label(Credits_box, text="Supervised by :", font=user_font, padding=5, anchor="center").grid(column=1, row=4, sticky=(W, E))
-ttk.Label(Credits_box, text="Thomas Graf", font=message_font, padding=2, anchor="center").grid(column=1, row=5, sticky=(W, E))
-ttk.Label(Credits_box, text="Special Thanks to :", font=user_font, padding=5, anchor="center").grid(column=1, row=6, sticky=(W, E))
-ttk.Label(Credits_box, text="Felix Angerer, Silas Roth, Irina Läubli", font=message_font, padding=2, anchor="center").grid(column=1, row=7, sticky=(W, E))
+ttk.Label(Credits_box, text="Credits", font=fat_font, padding=5, anchor="center", style="Panel.TLabel").grid(column=1, row=0, sticky=(W, E))
+ttk.Label(Credits_box, text="Programming :", font=user_font, padding=5, anchor="center", style="Panel.TLabel").grid(column=1, row=2, sticky=(W, E))
+ttk.Label(Credits_box, text="Tim Frauenfelder, Bernard Rognon", font=message_font, padding=2, anchor="center", style="Panel.TLabel").grid(column=1, row=3, sticky=(W, E))
+ttk.Label(Credits_box, text="Supervised by :", font=user_font, padding=5, anchor="center", style="Panel.TLabel").grid(column=1, row=4, sticky=(W, E))
+ttk.Label(Credits_box, text="Thomas Graf", font=message_font, padding=2, anchor="center", style="Panel.TLabel").grid(column=1, row=5, sticky=(W, E))
+ttk.Label(Credits_box, text="Special Thanks to :", font=user_font, padding=5, anchor="center", style="Panel.TLabel").grid(column=1, row=6, sticky=(W, E))
+ttk.Label(Credits_box, text="Felix Angerer, Silas Roth, Irina Läubli", font=message_font, padding=2, anchor="center", style="Panel.TLabel").grid(column=1, row=7, sticky=(W, E))
 
 #contact editor
-contact_editor_box = ttk.Frame(Options_box)
+contact_editor_box = ttk.Frame(Options_box, style="Panel.TFrame")
 contact_editor_box.columnconfigure(1, weight=1)
 contact_editor_box.rowconfigure(1, weight=1)
 
 contact_editor_canvas = Canvas(contact_editor_box, highlightthickness=0)
 contact_editor_canvas.grid(column=1, row=1, sticky=NSEW)
 
-contact_editor_frame = ttk.Frame(contact_editor_canvas)
+contact_editor_frame = ttk.Frame(contact_editor_canvas, style="Panel.TFrame")
 contact_editor_frame.columnconfigure(6, weight=1)
 
 contact_window = contact_editor_canvas.create_window((0, 0), window=contact_editor_frame, anchor="nw")
@@ -684,8 +884,8 @@ contact_scrollbar.grid(column=2, row=1, sticky=NS)
 contact_editor_canvas.configure(yscrollcommand=contact_scrollbar.set)
 
 #confirm logout
-confirm_logout_box = ttk.Frame(Options_box, width=500)
-ttk.Label(confirm_logout_box, text="Are you sure you want to log out?", font=("TkDefault", 16, "bold"), foreground="red", padding=(5,5,5,5)).grid(column=1, row=1, columnspan=2)
+confirm_logout_box = ttk.Frame(Options_box, width=500, style="Panel.TFrame")
+ttk.Label(confirm_logout_box, text="Are you sure you want to log out?", font=("TkDefault", 16, "bold"), foreground="red", padding=(5,5,5,5), style="Panel.TLabel").grid(column=1, row=1, columnspan=2)
 ttk.Button(confirm_logout_box, text="Yes", style="save_Button.TButton", command=logout_if).grid(column=1, row=2)
 ttk.Button(confirm_logout_box, text="No", style="save_Button.TButton", command=close_logout).grid(column=2, row=2)
 
@@ -694,7 +894,7 @@ chat_entry = ttk.Entry(chat_box, width=40, font=message_font)
 send_button = ttk.Button(chat_box,text="Send",command= lambda : send_message_if(chat_entry.get(),open_chat_uid.get()))
 
 #Second Column
-Column_two = ttk.Frame(mainframe, width=200, padding= 0)
+Column_two = ttk.Frame(mainframe, width=200, padding= 0,style="Main.TFrame")
 Column_two.grid(column=2, row=2, sticky=(N, W, E, S))
 Column_two.columnconfigure(1, weight=1)
 Column_two.rowconfigure(1, weight=1)
@@ -702,7 +902,7 @@ Column_two.rowconfigure(1, weight=1)
 chats_canvas = Canvas(Column_two, width=248, highlightthickness=0)
 chats_canvas.grid(column=1,row=1, sticky=NSEW)
 
-chat_list = ttk.Frame(chats_canvas, width=200, padding= (7,0,7,0))
+chat_list = ttk.Frame(chats_canvas, width=200, padding= (7,0,7,0),style="Main.TFrame")
 chats_canvas.create_window((0, 0), window=chat_list, anchor="nw")
 chat_list.columnconfigure(1, weight=1)
 
@@ -713,13 +913,13 @@ scrollbar.grid(row=2,column=3, sticky=NS)
 
 chats_canvas.configure(yscrollcommand=scrollbar.set)
 
-ttk.Label(chat_list, text="Chats", font=("TkDefault", 16, "bold"), padding=(5,0,5,5)).grid(column=1, row=1, sticky=(N, W, E, S))
+ttk.Label(chat_list, text="Chats", font=("TkDefault", 16, "bold"), padding=(5,0,5,5), style="Main.TLabel").grid(column=1, row=1, sticky=(N, W, E, S))
 
-menu_list = ttk.Frame(Column_two, width=200, padding= (7,0,7,0))
+menu_list = ttk.Frame(Column_two, width=200, padding= (7,0,7,0),style="Main.TFrame")
 menu_list.columnconfigure(1, weight=1)
 
 # Options
-ttk.Label(menu_list, text="Options", font=("TkDefault", 16, "bold"), padding=(5,0,5,5)).grid(column=1, row=1, sticky=(N, W, E, S))
+ttk.Label(menu_list, text="Options", font=("TkDefault", 16, "bold"), padding=(5,0,5,5), style="Main.TLabel").grid(column=1, row=1, sticky=(N, W, E, S))
 
 ttk.Button(menu_list, text="Settings", style="Chat_Button.TButton", command=open_settings).grid(column=1, row=2, sticky=(W))
 ttk.Button(menu_list, text="Add Contact", style="Chat_Button.TButton", command=open_add_contact).grid(column=1, row=3, sticky=(W))
@@ -736,6 +936,7 @@ dropdown_other_color.bind("<<ComboboxSelected>>", on_other_msg_color_select)
 dropdown_username_color.bind("<<ComboboxSelected>>", on_own_username_color_select)
 dropdown_other_username_color.bind("<<ComboboxSelected>>", on_other_username_color_select)
 dropdown_text_size.bind("<<ComboboxSelected>>", on_text_size_select)
+dropdown_themes.bind("<<ComboboxSelected>>", on_theme_select)
 
 def refresh_chat_list(): # Rebuilds the chat sidebar buttons from the current contacts list.
     for child in chat_list.winfo_children():
