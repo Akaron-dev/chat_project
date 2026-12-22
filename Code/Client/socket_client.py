@@ -57,6 +57,7 @@ DEFAULT_STYLES ={
     "own_username_color": "Black",
     "other_username_color": "Black",
     "text_size": "12",
+    "theme": '["Purple", 0]',
 }
 
 state = {
@@ -933,9 +934,35 @@ def Username_Changes(Changes): # Updates contact nicknames in local SQLite DB fr
 
     return updated
 
+def save_pw(old_pw, new_pw):
+    global client_socket, client_rfile, is_running, recv_thread
+    if not client_socket or not state["uid"] or not state["sessionkey"]:
+        return False
+    content = [old_pw, new_pw]
+    try:
+        sock = create_connection()
+        rfile = sock.makefile("rb")
+        payload = {
+            "msg_type": 0,
+            "receipient_id": 0,
+            "uid": int(state["uid"]),
+            "msg_content": content,
+            "timestamp": int(time.time()),
+            "sessionkey": int(state["sessionkey"])
+        }
+        send_json_frame(client_socket, payload, lock=send_lock)
+        resp = recv_json_frame(rfile)
+        result = resp.get('result', 0)
+        return result
+    except Exception as e:
+        print(e)
+
 def get_style(style_type):
     key = str(style_type).strip()
     default_val = DEFAULT_STYLES.get(key, "")
+    if key == "theme":
+        default_val = json.loads(default_val)
+        default_val = (default_val[0], default_val[1])
     if not state["uid"] or not key:
         return default_val
 
@@ -949,6 +976,9 @@ def get_style(style_type):
 
     if row and row[0] is not None:
         val = str(row[0]).strip()
+        if key == "theme":
+            val = json.loads(val)
+            val = (val[0], val[1])
         if val:
             if key == "text_size":
                 try:
@@ -968,6 +998,8 @@ def save_style(style_type, value):
     val = str(value).strip()
     if not val:
         return False
+    if key == "theme":
+        val = json.dumps(val)
     if key == "text_size":
         try:
             if int(val) <= 0:

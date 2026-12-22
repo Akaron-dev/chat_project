@@ -189,10 +189,8 @@ def handle_client(client_socket, client_address): # Processes framed NDJSON requ
             timestamp = int(data.get('timestamp', 0))
             sessionkey = int(data.get('sessionkey', 0))
 
-            if msg_type == 0:
-                action = "signup" if uid == 0 else "login"
-                print(f"[Auth] {action} request (timestamp={timestamp})")
-            else:
+
+            if msg_type != 0:
                 safe_data = {
                     "msg_type": msg_type,
                     "receipient_id": receipient_id,
@@ -207,7 +205,7 @@ def handle_client(client_socket, client_address): # Processes framed NDJSON requ
                 if uid == 0:
                     new_uid = account_handling.create_account(msg_content)
                     send_json_frame(conn, {"type": "signup_result", "uid": new_uid})
-                else:
+                elif isinstance(msg_content, str):
                     sessionkey = account_handling.login(uid, msg_content)
                     if sessionkey == 0:
                         send_json_frame(conn, {"type": "login_result", "sessionkey": 0, "unread": []})
@@ -235,6 +233,9 @@ def handle_client(client_socket, client_address): # Processes framed NDJSON requ
                             })
                         if old_conn is not None:
                             close_superseded_conn(old_conn)
+                elif uid != 0 and isinstance(msg_content, list):
+                    result = account_handling.set_new_pw(uid, msg_content[0], msg_content[1])
+                    send_json_frame(conn, {"result": result})
 
             elif msg_type == 100:
                 if str(msg_content).lower() == 'close':

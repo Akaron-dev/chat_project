@@ -33,3 +33,20 @@ def sessionkey_verification(uid, sessionkey): # Checks whether the supplied sess
         cursor.execute('SELECT sessionkey FROM users WHERE uid = ?', (uid,))
         user_data = cursor.fetchone()
         return bool(user_data and user_data[0] == sessionkey)
+
+def set_new_pw(uid, old_pw, new_pw):
+    with sqlite3.connect(DB_PATH, timeout=10.0) as connection:
+            cursor = connection.cursor()
+            cursor.execute("SELECT password_hash FROM users WHERE uid = ?", (uid,))
+            user_data = cursor.fetchone()
+
+            if user_data and bcrypt.checkpw(old_pw.encode('utf-8'), user_data[0].encode('utf-8')):
+                password_hash = bcrypt.hashpw(new_pw.encode('utf-8'), bcrypt.gensalt().decode('utf-8'))
+                cursor.execute(
+                    "UPDATE users SET password_hash = ? WHERE uid = ?", 
+                    (password_hash, uid)
+                )
+                connection.commit()
+                return 0
+            else:
+                return 1
