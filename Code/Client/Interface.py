@@ -3,7 +3,6 @@ from tkinter import ttk
 from time import *
 from socket_client import *
 
-
 def open_menu():
     chats_canvas.grid_forget()
     Option_button.grid_forget()
@@ -445,7 +444,7 @@ def on_text_size_select(event):
 def on_theme_select(event):
     chosen_theme = current_theme.get()
     set_theme(chosen_theme, 0)
-    dropdown_text_size.selection_clear()
+    dropdown_theme.selection_clear()
     event.widget.master.focus()
 
 def load_styles():
@@ -599,10 +598,12 @@ def save_pw_if():
     if currentpw_entry.get() and newpw_entry.get() != "" :
         x = save_pw(currentpw_entry.get(), newpw_entry.get())
         if x == 0 :
+            bad_pw.grid_forget()
             good_pw.grid(column=4, row=15, sticky=(N, W))
             currentpw_entry.delete(0,END)
             newpw_entry.delete(0,END)
         elif x == 1 :
+            good_pw.grid_forget()
             bad_pw.grid(column=4, row=15, sticky=(N, W))
 
 try:

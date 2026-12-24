@@ -32,8 +32,8 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon=['chaff_icon.ico'],
     contents_directory='.',
-    icon='chaff_icon.ico',
 )
 coll = COLLECT(
     exe,

@@ -4,7 +4,7 @@
 
 #define MyAppName "Chaff"
 #define MyAppVersion "1.1"
-#define MyAppPublisher "Bernard Rognon, Tim Frauenfelder"
+#define MyAppPublisher "Tim Frauenfelder, Bernard Rognon"
 #define MyAppURL "https://github.com/Akaron-dev/chat_project"
 #define MyAppExeName "Chaff.exe"
 #define DoubleAmp(Value) StringChange(Value, "&", "&&")
