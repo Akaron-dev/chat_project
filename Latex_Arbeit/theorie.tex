@@ -4,7 +4,15 @@ Das Ziel eines Messaging-Programmes ist es, von Gerät A eine Nachricht an Gerä
 \section{Funktionsprinzip der Client-Server-Struktur}
 Bekannte Beispiele für Programme, die die Client-Server-Struktur verwenden, sind WhatsApp, Signal und Discord. Dabei werden Clients benutzt, die sich alle mit einem Server verbinden \footnote{Dies kann auch einen Server Cluster }. Der Client ist ein Programm, welches auf dem Gerät jedes Nutzers läuft. Er dient dazu, Nachrichten an den Server zu senden und von ihm zu empfangen. Dazu hat er ein Interface, auf dem die Nachrichten angezeigt werden und neue verfasst werden können. Der Server ist eine zentrale Rechenmaschine, welche gleichzeitig mit allen Clients verbunden ist. Er speichert die vom Client verschickten Nachrichten ab, bis er eine Verbindung zum gewählten Empfänger hergestellt hat, und leitet sie dann an ihn weiter. Zusätzlich kann der Empfänger, wenn er die Nachricht empfängt und liest, dies dem Server mitteilen, und der Server leitet diese Information an den Sender zurück. Einige Programme, wie zum Beispiel Discord, löschen die Nachrichten nicht vom Server. Wenn dies gemacht wird kann der Nutzer alle vergangenen Nachrichten auf einem neuen Gerät abrufen.
 \subsection{Der Aufbau}
-\subsection{Verbindung zwischen Client und Server}
+
+\subsection{Kommunikationsprotokoll oder Verbindung zwischen Client und Server}
+Für die Kommunikation zwischen Server und Client sind TCP-Sockets zuständig. Diese TCP-Sockets erstellen eine Verbindung zwischen den beiden 
+Geräten mithilfe von IP-Adressen und Ports. Das zugrundeliegende Kommunikationsprotokoll TCP (Transmission Control Protocol) nutzt einen lokalen 
+TCB (Transmission Control Block). In diesem sind wichtige Informationen gespeichert, unter anderem die IP-Adresse und der Port des Partner 
+Sockets, den Verbindungsstatus (z. B. verbunden, wartend, geschlossen), welche Daten noch gesendet oder gelesen werden müssen und die Sequence 
+Numbers, welche die Reihenfolge der empfangenen und versendeten Bytes festhalten. Dieser Aspekt ist für unsere Anwendung entscheidend: Durch den 
+Abgleich der Sequence Numbers und Bestätigungspakete garantiert TCP, dass die Daten vollständig, fehlerfrei und in der korrekten Abfolge ankommen~\cite{rfc9293}.  
+
 \subsection{Kryptologie}
 Damit von einem Messaging-Programm Privatsphäre gewährleistet wird, darf niemand ausser Absender und Empfänger Zugriff auf die versendete Nachricht haben. Dazu wird ein Verfahren namens Verschlüsselung verwendet. Wenn Nachrichten ohne Verschlüsselung verschickt werden, erlaubt das jedem, der Zugriff auf das Netzwerk der beteiligten Clients oder des Servers hat, die Nachricht auch zu lesen.
 \\\\

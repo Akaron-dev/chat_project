@@ -1,6 +1,7 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  24 OCT 2026 09:22
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  24 DEC 2026 11:57
  restricted system commands enabled.
-**c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main
+ file:line:error style messages enabled.
+**c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main.tex
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -739,7 +740,7 @@ Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 ) (C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/graphics/dvipsnam.def
 File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 20.
+Package hyperref Info: Option `colorlinks' set `true' on input line 21.
 luaotfload | cache : Lookup cache loaded from C:/Users/berna/AppData/Local/MiKTe
 X/luatex-cache/generic/names/luaotfload-lookup-cache.luc.
 
@@ -779,26 +780,26 @@ Package babel Info: 'ngerman' activates 'german' shorthands.
 )
 \openout1 = Main.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 26.
-LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
 
 (C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
 ii
@@ -840,57 +841,57 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup4
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 26.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 26.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 26.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 26.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 26.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 26.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 26.
-LaTeX Font Info:    Redeclaring math accent \check on input line 26.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 26.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 26.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \colon on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 26.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 26.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 26.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 27.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 27.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 27.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 27.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 27.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 27.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 27.
+LaTeX Font Info:    Redeclaring math accent \check on input line 27.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 27.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 27.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \colon on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 27.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 27.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 27.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 26.
+(Font)              `operators' in the math version `normal' on input line 27.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/Arial(0)/m/n on input line 26.
+(Font)                  OT1/cmr/m/n --> TU/Arial(0)/m/n on input line 27.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 26.
+(Font)              `operators' in the math version `bold' on input line 27.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/m/n on input line 26.
+(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/m/n on input line 27.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/m/n on input line 26.
+(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/m/n on input line 27.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> TU/Arial(0)/m/it on input line 26.
+(Font)                  OT1/cmr/m/it --> TU/Arial(0)/m/it on input line 27.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/b/n on input line 26.
+(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/b/n on input line 27.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 26.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 27.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 26.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 27.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/b/n on input line 26.
+(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/b/n on input line 27.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> TU/Arial(0)/b/it on input line 26.
+(Font)                  OT1/cmr/bx/it --> TU/Arial(0)/b/it on input line 27.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 26.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 27.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 26.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 27.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -953,9 +954,9 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'Main.bbl' found.
  (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.bbl)
-Package biblatex Info: Reference section=0 on input line 26.
-Package biblatex Info: Reference segment=0 on input line 26.
-Package hyperref Info: Link coloring ON on input line 26.
+Package biblatex Info: Reference section=0 on input line 27.
+Package biblatex Info: Reference segment=0 on input line 27.
+Package hyperref Info: Link coloring ON on input line 27.
 
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.out)
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.out)
@@ -996,11 +997,17 @@ Package hyperref Info: Link coloring ON on input line 26.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
+<chaff_icon.png, id=187, 513.92pt x 513.92pt>
+File: chaff_icon.png Graphic file (type png)
+<use chaff_icon.png>
+Package luatex.def Info: chaff_icon.png  used on input line 27.
+(luatex.def)             Requested size: 308.35437pt x 308.35437pt.
  [1
 
 
 
-{C:/Users/berna/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}])
+{C:/Users/berna/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./chaff_icon.p
+ng>])
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.toc
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <12> on input line 5.
@@ -1008,6 +1015,12 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <8> on input line 5.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <6> on input line 5.
+
+Overfull \hbox (3.55106pt too wide) in paragraph at lines 7--7
+ [][] [][][]\TU/Arial(0)/m/n/12 Kom-mu-ni-ka-ti-ons-pro-to-koll oder Ver-bin-dun
+g zwi-schen Cli-ent und 
+ []
+
 
 warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
 [1
@@ -1042,14 +1055,14 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 5.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 5.
+[5
 
-Underfull \hbox (badness 10000) in paragraph at lines 9--12
+]
+Underfull \hbox (badness 10000) in paragraph at lines 17--20
 
  []
 
-[5
-
-] [6]) (./metadaten.tex [7]
+[6]) (./metadaten.tex [7]
 Kapitel 4.
 
 Overfull \hbox (11.27995pt too wide) in paragraph at lines 18--18
@@ -1061,14 +1074,14 @@ Overfull \hbox (11.27995pt too wide) in paragraph at lines 18--18
 
 ] [9]
 Kapitel 5.
-[10
 
-]
-Overfull \hbox (11.57216pt too wide) in paragraph at lines 33--42
+Overfull \hbox (11.57216pt too wide) in paragraph at lines 24--33
  [][] 
  []
 
-) (./unsere_methadaten.tex [11]
+[10
+
+]) (./unsere_methadaten.tex [11]
 Kapitel 6.
 ) (./reflexion.tex [12
 
@@ -1093,7 +1106,7 @@ Kapitel 9.
 [16
 
 ]
-Overfull \hbox (40.15115pt too wide) in paragraph at lines 43--43
+Overfull \hbox (40.15115pt too wide) in paragraph at lines 44--44
 []\TU/Arial(0)/m/n/12 fh-drsdg. \TU/Arial(0)/m/it/12 How to ex-pand a frame in-s
 i-de a can-vas in tk-in-ter\TU/Arial(0)/m/n/12 . 2018. \TU/Arial(0)/m/sc/12 
 󰋼󰋹󰋳\TU/Arial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / stackoverflow
@@ -1101,56 +1114,69 @@ i-de a can-vas in tk-in-ter\TU/Arial(0)/m/n/12 . 2018. \TU/Arial(0)/m/sc/12
  []
 
 
-Overfull \hbox (23.93753pt too wide) in paragraph at lines 43--43
+Overfull \hbox (23.93753pt too wide) in paragraph at lines 44--44
 []\TU/Arial(0)/m/n/12 Ge-eks-f-or-Ge-eks. \TU/Arial(0)/m/it/12 Scrollable Frames
  in Tk-in-ter\TU/Arial(0)/m/n/12 . 2026. \TU/Arial(0)/m/sc/12 󰋼󰋹󰋳\TU/A
 rial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / www . geeksforgeeks .
  []
 
 
-Overfull \hbox (3.63367pt too wide) in paragraph at lines 43--43
+Overfull \hbox (3.63367pt too wide) in paragraph at lines 44--44
 \TU/lmtt/m/n/12 how - data - travels - under - the - hood - 7c16f6b2bf95$[][] \
 TU/Arial(0)/m/n/12 (be-sucht am 14. 10. 2026). 
  []
 
+[17
 
-Overfull \hbox (29.07693pt too wide) in paragraph at lines 43--43
+]
+Overfull \hbox (23.75676pt too wide) in paragraph at lines 44--44
+[]\TU/Arial(0)/m/n/12 OWASP Foun-da-ti-on. \TU/Arial(0)/m/it/12 Pass-word Sto-ra
+ge Cheat Sheet\TU/Arial(0)/m/n/12 . \TU/Arial(0)/m/sc/12 󰋼󰋹󰋳\TU/Arial(
+0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / cheatsheetseries .
+ []
+
+
+Overfull \hbox (16.02963pt too wide) in paragraph at lines 44--44
+[][]$\TU/lmtt/m/n/12 https : / / docs . python . org / 3 / library / sqlite3 . 
+html$[][] \TU/Arial(0)/m/n/12 (be-sucht am 20. 12. 2026). 
+ []
+
+
+Overfull \hbox (29.07693pt too wide) in paragraph at lines 44--44
 []\TU/Arial(0)/m/n/12 ron roth-man. \TU/Arial(0)/m/it/12 Con-ver-ting epoch time
  in-to the da-te-time\TU/Arial(0)/m/n/12 . 2023. \TU/Arial(0)/m/sc/12 󰋼󰋹
 󰋳\TU/Arial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / stackoverflow .
  []
 
-[17
-
-] [18]
+[18] [19]
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `Main.out' has not changed.
-(rerunfilecheck)             Checksum: FBD4629515B15232F83EC07A047E86A9;9306.
+(rerunfilecheck)             Checksum: B83F72A2E53DD7087CE345F922BD2232;9280.
 Package logreq Info: Writing requests to 'Main.run.xml'.
 
 \openout1 = Main.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 22496 strings out of 476081
+ 22566 strings out of 476081
  125165,1648299 words of node,token memory allocated
- 724 words of node memory still in use:
-   4 hlist, 1 vlist, 1 rule, 6 glue, 3 kern, 1 glyph, 41 attribute, 63 glue_spec
-, 22 attribute_list, 1 write, 16 pdf_action nodes
-   avail lists: 2:1300,3:595,4:276,5:333,6:124,7:8604,8:110,9:576,10:18,11:929
- 44414 multiletter control sequences out of 65536+600000
- 62 fonts using 17957879 bytes
- 73i,8n,92p,1375b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 892 words of node memory still in use:
+   4 hlist, 1 vlist, 1 rule, 6 glue, 3 kern, 1 glyph, 69 attribute, 63 glue_spec
+, 36 attribute_list, 1 write, 30 pdf_action nodes
+   avail lists: 2:1462,3:602,4:268,5:325,6:129,7:8115,8:110,9:563,10:18,11:917
+ 44466 multiletter control sequences out of 65536+600000
+ 62 fonts using 17961079 bytes
+ 73i,8n,92p,1379b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/berna/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono12-
 regular.otf><C:/WINDOWS/Fonts/arialni.ttf><C:/WINDOWS/Fonts/arialbd.ttf><C:/WIND
 OWS/Fonts/arial.ttf>
-Output written on Main.pdf (19 pages, 192196 bytes).
+Output written on Main.pdf (20 pages, 284577 bytes).
 
-PDF statistics: 424 PDF objects out of 1000 (max. 8388607)
- 90 named destinations out of 1000 (max. 1048576)
- 377 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 473 PDF objects out of 1000 (max. 8388607)
+ 105 named destinations out of 1000 (max. 1048576)
+ 369 words of extra memory for PDF output out of 10000 (max. 100000000)
 

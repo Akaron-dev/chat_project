@@ -7,15 +7,6 @@ Für unseren Ansatz eines Messengers haben wir uns, aus praktischen Gründen, f�
 Messenger ebenfalls so funktionieren hatten wir Zugang zu vielen Informationen von bereits funktionierenden Systemen und konnten schon 
 bestehende Hardware weiter nutzen.
 
-
-\subsection{Kommunikationsprotokoll}
-Für die Kommunikation zwischen Server und Client sind TCP-Sockets zuständig. Diese TCP-Sockets erstellen eine Verbindung zwischen den beiden 
-Geräten mithilfe von IP-Adressen und Ports. Das zugrundeliegende Kommunikationsprotokoll TCP (Transmission Control Protocol) nutzt einen lokalen 
-TCB (Transmission Control Block). In diesem sind wichtige Informationen gespeichert, unter anderem die IP-Adresse und der Port des Partner 
-Sockets, den Verbindungsstatus (z. B. verbunden, wartend, geschlossen), welche Daten noch gesendet oder gelesen werden müssen und die Sequence 
-Numbers, welche die Reihenfolge der empfangenen und versendeten Bytes festhalten. Dieser Aspekt ist für unsere Anwendung entscheidend: Durch den 
-Abgleich der Sequence Numbers und Bestätigungspakete garantiert TCP, dass die Daten vollständig, fehlerfrei und in der korrekten Abfolge ankommen~\cite{rfc9293}.  
-
 \subsection{Datenfluss}
 Sobald jemand eine Nachricht versendet, erstellt der Client eine TCP-Verbindung zum Server und authentifiziert sich. Dann wird die Nachricht
 noch lokal verschlüsselt und in die eigens entwickelte Nachrichtenstruktur eingebunden. In dieser werden Statuscodes genutzt, um Nachrichten 
