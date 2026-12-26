@@ -980,6 +980,8 @@ def get_style(style_type):
         val = str(row[0]).strip()
         if key == "theme":
             val = json.loads(val)
+            if not isinstance(val, list) or len(val) != 2:
+                return default_val
             val = (val[0], val[1])
         if val:
             if key == "text_size":
@@ -997,11 +999,12 @@ def save_style(style_type, value):
     if not state["uid"] or not key or value is None:
         return False
 
-    val = str(value).strip()
-    if not val:
-        return False
     if key == "theme":
-        val = json.dumps(val)
+        val = json.dumps(value)
+    else:
+        val = str(value).strip()
+        if not val:
+            return False
     if key == "text_size":
         try:
             if int(val) <= 0:
