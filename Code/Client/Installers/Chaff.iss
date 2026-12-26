@@ -3,7 +3,7 @@
 ; Non-commercial use only.
 
 #define MyAppName "Chaff"
-#define MyAppVersion "1.1"
+#define MyAppVersion "1.2"
 #define MyAppPublisher "Tim Frauenfelder, Bernard Rognon"
 #define MyAppURL "https://github.com/Akaron-dev/chat_project"
 #define MyAppExeName "Chaff.exe"
