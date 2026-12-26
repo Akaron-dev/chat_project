@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  24 DEC 2026 11:57
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  25 DEC 2026 15:03
  restricted system commands enabled.
  file:line:error style messages enabled.
 **c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main.tex
@@ -997,7 +997,7 @@ Package hyperref Info: Link coloring ON on input line 27.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<chaff_icon.png, id=187, 513.92pt x 513.92pt>
+<chaff_icon.png, id=183, 513.92pt x 513.92pt>
 File: chaff_icon.png Graphic file (type png)
 <use chaff_icon.png>
 Package luatex.def Info: chaff_icon.png  used on input line 27.
@@ -1016,7 +1016,7 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <6> on input line 5.
 
-Overfull \hbox (3.55106pt too wide) in paragraph at lines 7--7
+Overfull \hbox (3.55106pt too wide) in paragraph at lines 6--6
  [][] [][][]\TU/Arial(0)/m/n/12 Kom-mu-ni-ka-ti-ons-pro-to-koll oder Ver-bin-dun
 g zwi-schen Cli-ent und 
  []
@@ -1055,10 +1055,15 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 5.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 5.
+
+Underfull \hbox (badness 10000) in paragraph at lines 5--10
+
+ []
+
 [5
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 17--20
+Underfull \hbox (badness 10000) in paragraph at lines 20--23
 
  []
 
@@ -1155,28 +1160,28 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `Main.out' has not changed.
-(rerunfilecheck)             Checksum: B83F72A2E53DD7087CE345F922BD2232;9280.
+(rerunfilecheck)             Checksum: 8AF25EC082B2DB713FC8307345C27C9F;9165.
 Package logreq Info: Writing requests to 'Main.run.xml'.
 
 \openout1 = Main.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 22566 strings out of 476081
+ 22565 strings out of 476081
  125165,1648299 words of node,token memory allocated
  892 words of node memory still in use:
    4 hlist, 1 vlist, 1 rule, 6 glue, 3 kern, 1 glyph, 69 attribute, 63 glue_spec
 , 36 attribute_list, 1 write, 30 pdf_action nodes
-   avail lists: 2:1462,3:602,4:268,5:325,6:129,7:8115,8:110,9:563,10:18,11:917
+   avail lists: 2:1462,3:602,4:268,5:327,6:129,7:7520,8:110,9:563,10:18,11:840
  44466 multiletter control sequences out of 65536+600000
  62 fonts using 17961079 bytes
  73i,8n,92p,1379b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/berna/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono12-
 regular.otf><C:/WINDOWS/Fonts/arialni.ttf><C:/WINDOWS/Fonts/arialbd.ttf><C:/WIND
 OWS/Fonts/arial.ttf>
-Output written on Main.pdf (20 pages, 284577 bytes).
+Output written on Main.pdf (20 pages, 284921 bytes).
 
-PDF statistics: 473 PDF objects out of 1000 (max. 8388607)
- 105 named destinations out of 1000 (max. 1048576)
- 369 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 469 PDF objects out of 1000 (max. 8388607)
+ 104 named destinations out of 1000 (max. 1048576)
+ 361 words of extra memory for PDF output out of 10000 (max. 100000000)
 

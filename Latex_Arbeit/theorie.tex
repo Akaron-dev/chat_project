@@ -1,9 +1,12 @@
 \chapter{Client-Server-Struktur}
-
 Das Ziel eines Messaging-Programmes ist es, von Gerät A eine Nachricht an Gerät B zu versenden. Dabei sollte möglichst wenig Rechenleistung beansprucht werden. Das Versenden soll schnell erfolgen, und die Nachricht darf für niemanden ausser den Absender und den Empfänger lesbar sein. Zum Versenden von Nachrichten gibt es schon sehr viele Programme. Die meisten können anhand ihres Funktionsprinzips in drei Unterkategorien eingeteilt werden: Diese sind die Client-Server-Struktur, das Peer-to-Peer-Messaging und das föderierte Servermodell. Die Client-Server-Struktur ist die verbreitetste Architektur für Messaging-Programme und auch diejenige, welche wir für unser Projekt benutzen. Deshalb werden wir in diesem Kapitel die Theorie dahinter erklären.
+
 \section{Funktionsprinzip der Client-Server-Struktur}
 Bekannte Beispiele für Programme, die die Client-Server-Struktur verwenden, sind WhatsApp, Signal und Discord. Dabei werden Clients benutzt, die sich alle mit einem Server verbinden \footnote{Dies kann auch einen Server Cluster }. Der Client ist ein Programm, welches auf dem Gerät jedes Nutzers läuft. Er dient dazu, Nachrichten an den Server zu senden und von ihm zu empfangen. Dazu hat er ein Interface, auf dem die Nachrichten angezeigt werden und neue verfasst werden können. Der Server ist eine zentrale Rechenmaschine, welche gleichzeitig mit allen Clients verbunden ist. Er speichert die vom Client verschickten Nachrichten ab, bis er eine Verbindung zum gewählten Empfänger hergestellt hat, und leitet sie dann an ihn weiter. Zusätzlich kann der Empfänger, wenn er die Nachricht empfängt und liest, dies dem Server mitteilen, und der Server leitet diese Information an den Sender zurück. Einige Programme, wie zum Beispiel Discord, löschen die Nachrichten nicht vom Server. Wenn dies gemacht wird kann der Nutzer alle vergangenen Nachrichten auf einem neuen Gerät abrufen.
-\subsection{Der Aufbau}
+\\\\
+Ein Client-Server-Programm hat mehrere zentrale Bestandteile, welche meist auf mehrere Code-Segmente und Dateien aufgeteilt sind.\\Auf der Client-Seite sind diese Bestandteile das Interface, die lokale Client-Logik und der lokale Speicher. Das Interface ermöglicht den Nutzenden mit der Client-Logik zu interagieren. Die Client-Logik läuft im Hintergrund und ist das Gehirn des Clients.
+ Wenn zum Beispiel auf dem Interface „Send“ geklickt wird, sorgt die Client-Logik dafür, dass die verfasste Nachricht verschlüsselt (siehe ~\ref{sec:Kryptologie}), an den Server weitergeleitet und lokal gespeichert wird. Zusätzlich empfängt die Client-Logik auch Nachrichten des Servers, entschlüsselt und speichert diese lokal. Danach macht sie die Nachricht für die Nutzenden auf dem Interface sichtbar. 
+ Der letzte Bestandteil ist der lokale Speicher. Dieser ist auf eine oder mehrere Dateien aufgeteilt, in denen die Client-Logik alle relevanten Daten speichert. Dies sind zum Beispiel Chatverläufe, Kontakte und Keys für die Verschlüsselung.
 
 \subsection{Kommunikationsprotokoll oder Verbindung zwischen Client und Server}
 Für die Kommunikation zwischen Server und Client sind TCP-Sockets zuständig. Diese TCP-Sockets erstellen eine Verbindung zwischen den beiden 
@@ -13,7 +16,7 @@ Sockets, den Verbindungsstatus (z. B. verbunden, wartend, geschlossen), welche D
 Numbers, welche die Reihenfolge der empfangenen und versendeten Bytes festhalten. Dieser Aspekt ist für unsere Anwendung entscheidend: Durch den 
 Abgleich der Sequence Numbers und Bestätigungspakete garantiert TCP, dass die Daten vollständig, fehlerfrei und in der korrekten Abfolge ankommen~\cite{rfc9293}.  
 
-\subsection{Kryptologie}
+\subsection{Kryptologie}\label{sec:Kryptologie}
 Damit von einem Messaging-Programm Privatsphäre gewährleistet wird, darf niemand ausser Absender und Empfänger Zugriff auf die versendete Nachricht haben. Dazu wird ein Verfahren namens Verschlüsselung verwendet. Wenn Nachrichten ohne Verschlüsselung verschickt werden, erlaubt das jedem, der Zugriff auf das Netzwerk der beteiligten Clients oder des Servers hat, die Nachricht auch zu lesen.
 \\\\
 Die Definition von Wikipedia: 
