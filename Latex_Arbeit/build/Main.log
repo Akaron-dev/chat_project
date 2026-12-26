@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.10.18)  26 DEC 2026 17:41
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.10.18)  26 DEC 2026 18:13
  restricted system commands enabled.
 **c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/Main
 (c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/Main.tex
@@ -1015,7 +1015,7 @@ Package hyperref Info: Link coloring ON on input line 28.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<chaff_icon.png, id=191, 513.92pt x 513.92pt>
+<chaff_icon.png, id=187, 513.92pt x 513.92pt>
 File: chaff_icon.png Graphic file (type png)
 <use chaff_icon.png>
 Package luatex.def Info: chaff_icon.png  used on input line 27.
@@ -1034,7 +1034,7 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <6> on input line 5.
 
-Overfull \hbox (3.55106pt too wide) in paragraph at lines 7--7
+Overfull \hbox (3.55106pt too wide) in paragraph at lines 6--6
  [][] [][][]\TU/Arial(0)/m/n/12 Kom-mu-ni-ka-ti-ons-pro-to-koll oder Ver-bin-dun
 g zwi-schen Cli-ent und 
  []
@@ -1073,15 +1073,20 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 5.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 5.
+
+Underfull \hbox (badness 10000) in paragraph at lines 5--10
+
+ []
+
 [5
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 17--20
+Underfull \hbox (badness 10000) in paragraph at lines 20--23
 
  []
 
 
-Overfull \hbox (7.67563pt too wide) in paragraph at lines 25--26
+Overfull \hbox (7.67563pt too wide) in paragraph at lines 28--29
 \TU/Arial(0)/m/it/12 gra-fi-schen Ver-fah-ren un-ter Ver-wen-dung ei-nes ge-heim
 -zu-hal-ten-den Schlüs-
  []
@@ -1179,29 +1184,29 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `Main.out' has not changed.
-(rerunfilecheck)             Checksum: 2B79E9C2B9D6C7E72A496C7BCC9D031D;9457.
+(rerunfilecheck)             Checksum: F47C31E85504E87C4D0D539FC2E2720E;9342.
 Package logreq Info: Writing requests to 'Main.run.xml'.
 
 \openout1 = Main.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 22709 strings out of 476081
+ 22708 strings out of 476081
  125165,1648299 words of node,token memory allocated
  873 words of node memory still in use:
    4 hlist, 1 vlist, 1 rule, 6 glue, 3 kern, 1 glyph, 65 attribute, 64 glue_spec
 , 34 attribute_list, 1 write, 28 pdf_action nodes
-   avail lists: 1:2,2:1391,3:576,4:268,5:320,6:131,7:7891,8:110,9:563,10:20,11:8
-92
+   avail lists: 1:2,2:1391,3:576,4:268,5:320,6:131,7:7390,8:110,9:563,10:20,11:8
+33
  44597 multiletter control sequences out of 65536+600000
  62 fonts using 20176279 bytes
  73i,10n,92p,1369b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/tim/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono12-re
 gular.otf><C:/WINDOWS/Fonts/ariali.ttf><C:/WINDOWS/Fonts/arialbd.ttf><C:/WINDOWS
 /Fonts/arial.ttf>
-Output written on Main.pdf (22 pages, 300248 bytes).
+Output written on Main.pdf (22 pages, 300634 bytes).
 
-PDF statistics: 493 PDF objects out of 1000 (max. 8388607)
- 108 named destinations out of 1000 (max. 1048576)
- 377 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 489 PDF objects out of 1000 (max. 8388607)
+ 107 named destinations out of 1000 (max. 1048576)
+ 369 words of extra memory for PDF output out of 10000 (max. 100000000)
 

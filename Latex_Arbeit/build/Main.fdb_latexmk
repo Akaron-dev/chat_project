@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber build/Main"] 1798109830.8198 "build/Main.bcf" "build/Main.bbl" "build/Main" 1798109844.2358 0
-  "build/Main.bcf" 1798109843 108873 e908cfb043655b2e2181c20918650579 "lualatex"
+["biber build/Main"] 1798109830.8198 "build/Main.bcf" "build/Main.bbl" "build/Main" 1798207437.8094 0
+  "build/Main.bcf" 1798207436 108873 e908cfb043655b2e2181c20918650579 "lualatex"
   "quellen.bib" 1797836649 9202 a456ec43b61a8f989ca146f56bd91d62 ""
   (generated)
   "build/Main.bbl"
   "build/Main.blg"
   (rewritten before read)
-["lualatex"] 1798109836.26828 "c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main.tex" "build/Main.pdf" "Main" 1798109844.23726 0
+["lualatex"] 1798207425.55999 "c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main.tex" "build/Main.pdf" "Main" 1798207437.81624 0
   "C:/Users/berna/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1798107804 140484 e93d51443535ad3b587a16102f47464d ""
   "C:/Users/berna/AppData/Local/MiKTeX/luatex-cache/generic/fonts/otl/arial.luc" 1798107476 699193 3cf219094bdc3297e6b0c40d55aa3a54 ""
   "C:/Users/berna/AppData/Local/MiKTeX/luatex-cache/generic/fonts/otl/arialbd.luc" 1798107478 695585 97210081876ee4793ef4770a6a86e563 ""
@@ -182,12 +182,12 @@
   "C:/WINDOWS/Fonts/arialbd.ttf" 1794647949 990008 43592cf45961824e4d47b44fc85bed97 ""
   "C:/WINDOWS/Fonts/arialni.ttf" 1673510110 181124 99d34de59688293fab6c3d191df41fa6 ""
   "Main.tex" 1798107462 1078 372064eaa6b3957b11d3f6df9a28d36d ""
-  "build/Main.aux" 1798109843 10664 2948736e96b14b531135cf852bac0d3e "lualatex"
-  "build/Main.bbl" 1798109836 47257 663f79c6f4a13ec8f2b4fa8b42bfa4d1 "biber build/Main"
-  "build/Main.lof" 1798109843 210 96d9f2d149ee12fb3377617c773e5ad7 "lualatex"
-  "build/Main.out" 1798109843 9280 b83f72a2e53dd7087ce345f922bd2232 "lualatex"
-  "build/Main.run.xml" 1798109843 2367 9aab32f7717b738b5b64d562c61c8654 "lualatex"
-  "build/Main.toc" 1798109843 4412 ef554abf9da5d1da848b0126f802efbf "lualatex"
+  "build/Main.aux" 1798207436 10615 cdd398c76068571c31133230982d568c "lualatex"
+  "build/Main.bbl" 1798207234 47257 663f79c6f4a13ec8f2b4fa8b42bfa4d1 "biber build/Main"
+  "build/Main.lof" 1798207436 210 96d9f2d149ee12fb3377617c773e5ad7 "lualatex"
+  "build/Main.out" 1798207436 9165 8af25ec082b2db713fc8307345c27c9f "lualatex"
+  "build/Main.run.xml" 1798207436 2367 9aab32f7717b738b5b64d562c61c8654 "lualatex"
+  "build/Main.toc" 1798207436 4332 772b0b27414b0eb0a6ddc7d489ae64a7 "lualatex"
   "c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main.tex" 1798107462 1078 372064eaa6b3957b11d3f6df9a28d36d ""
   "c:/users/berna/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono12-regular.otf" 1256929440 63012 1fdab367e024aff50d5106788d146f84 ""
   "chaff_icon.png" 1798103487 81241 d8b593d1beeea225965e92c0ce50638b ""
@@ -198,7 +198,7 @@
   "motivation.tex" 1792255483 2732 6dba23afeba1f7f10e7ba4d35c15e031 ""
   "programm.tex" 1798109732 3123 26eb0106d730d64433ce0f4a05cf1da4 ""
   "reflexion.tex" 1791817891 19 8554978e9ac875717e780d79dd697684 ""
-  "theorie.tex" 1798109821 7423 79d6cc127ce817ad9177aa8209fb712a ""
+  "theorie.tex" 1798207410 8480 d6c543b68f80d5610da01a1ad32f7a79 ""
   "titelblatt.tex" 1798108681 662 dce241a49770aaacbf370b5f44e4c641 ""
   "unsere_methadaten.tex" 1791817891 39 ce000ff29b158f8b81ba3c7aef048012 ""
   (generated)
