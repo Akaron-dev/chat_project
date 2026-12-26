@@ -6,7 +6,7 @@
 \contentsline {subsection}{\numberline {3.1.1}Der Aufbau}{6}{subsection.3.1.1}%
 \contentsline {subsection}{\numberline {3.1.2}Kommunikationsprotokoll oder Verbindung zwischen Client und Server}{6}{subsection.3.1.2}%
 \contentsline {subsection}{\numberline {3.1.3}Kryptologie}{6}{subsection.3.1.3}%
-\contentsline {subsubsection}{asymmetrische Verschlüsselung}{6}{section*.2}%
+\contentsline {subsubsection}{asymmetrische Verschlüsselung}{7}{section*.2}%
 \contentsline {subsubsection}{Hybrid-Kryptosystem}{7}{section*.3}%
 \contentsline {section}{\numberline {3.2}Vergleich mit anderen Strukturen}{7}{section.3.2}%
 \contentsline {chapter}{\numberline {4}Die Metadaten}{8}{chapter.4}%
@@ -27,23 +27,24 @@
 \contentsline {chapter}{\numberline {5}Unser Programm}{10}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Architektur und Systemübersicht}{10}{section.5.1}%
 \contentsline {subsection}{\numberline {5.1.1}Das Client-Server-Modell}{10}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {5.1.2}Datenfluss}{10}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.2}Kommunikationsprotokoll}{10}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Datenfluss}{11}{subsection.5.1.3}%
 \contentsline {section}{\numberline {5.2}Server-Hardware und Betriebsumgebung}{11}{section.5.2}%
 \contentsline {subsection}{\numberline {5.2.1}Hardware-Basis}{11}{subsection.5.2.1}%
 \contentsline {subsection}{\numberline {5.2.2}Ressourcenbelastung und Netzwerkanbindung}{11}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Betriebssystem und Programmiersprache}{11}{subsection.5.2.3}%
-\contentsline {section}{\numberline {5.3}Server-Side: Das Backend}{11}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Netzwerk und Verbindungsmanagement}{11}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Datenpersistenz und Datenbank}{11}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Sicherheit und Authentifizierung auf Serverseite}{11}{subsection.5.3.3}%
-\contentsline {section}{\numberline {5.4}Clientside: Benutzeroberfläche und Client-Logik}{11}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Verbindungsaufbau}{11}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Asynchrone Nachrichtenverarbeitung}{11}{subsection.5.4.2}%
-\contentsline {subsection}{\numberline {5.4.3}Kryptographie und Datenintegrität}{11}{subsection.5.4.3}%
-\contentsline {section}{\numberline {5.5}Zusammenfassung}{11}{section.5.5}%
-\contentsline {chapter}{\numberline {6}Metadaten in unserem Programm}{12}{chapter.6}%
-\contentsline {chapter}{\numberline {7}Reflexion}{13}{chapter.7}%
-\contentsline {chapter}{\numberline {8}Future Work}{14}{chapter.8}%
-\contentsline {chapter}{\numberline {9}Fazit}{15}{chapter.9}%
-\contentsline {chapter}{Abbildungsverzeichnis}{16}{chapter*.4}%
-\contentsline {chapter}{Quellenverzeichnis}{17}{chapter*.5}%
+\contentsline {subsection}{\numberline {5.2.3}Betriebssystem und Programmiersprache}{12}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Server-Side: Das Backend}{12}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Netzwerk und Verbindungsmanagement}{12}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Datenpersistenz und Datenbank}{13}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Sicherheit und Authentifizierung auf Serverseite}{13}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Clientside: Benutzeroberfläche und Client-Logik}{13}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Verbindungsaufbau}{13}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Asynchrone Nachrichtenverarbeitung}{13}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Kryptographie und Datenintegrität}{13}{subsection.5.4.3}%
+\contentsline {section}{\numberline {5.5}Zusammenfassung}{13}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Metadaten in unserem Programm}{14}{chapter.6}%
+\contentsline {chapter}{\numberline {7}Reflexion}{15}{chapter.7}%
+\contentsline {chapter}{\numberline {8}Future Work}{16}{chapter.8}%
+\contentsline {chapter}{\numberline {9}Fazit}{17}{chapter.9}%
+\contentsline {chapter}{Abbildungsverzeichnis}{18}{chapter*.4}%
+\contentsline {chapter}{Quellenverzeichnis}{19}{chapter*.5}%

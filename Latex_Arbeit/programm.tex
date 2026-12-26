@@ -1,50 +1,81 @@
 \chapter{Unser Programm}
-
+In diesem Kapitel erklären wir, wie unser selbst programmierter Messenger Chaff aufgebaut ist und wie die einzelnen Teile zusammenspielen. Zuerst geben wir einen
+Überblick über die Architektur und unser Nachrichtenprotokoll, danach beschreiben wir unseren Server sowie die Funktionsweise des Clients.
 \section{Architektur und Systemübersicht}
 
 \subsection{Das Client-Server-Modell}
-Für unseren Ansatz eines Messengers haben wir uns, aus praktischen Gründen, für ein Client-Server-Modell entschieden. Da die meisten modernen 
-Messenger ebenfalls so funktionieren hatten wir Zugang zu vielen Informationen von bereits funktionierenden Systemen und konnten schon 
-bestehende Hardware weiter nutzen.
+Für unseren Ansatz eines Messengers haben wir uns aus praktischen Gründen für ein Client-Server-Modell entschieden. Da die meisten modernen 
+Messenger ebenfalls so funktionieren, hatten wir Zugang zu vielen Informationen von bereits funktionierenden Systemen und konnten schon 
+bestehende Hardware weiternutzen. Somit läuft der Client lokal auf dem Gerät und übernimmt die Aufgaben der Benutzeroberfläche, Verschlüsselung sowie Speicherung von Chats und Kontakten. 
+Der Server prüft Anmeldungen, leitet Nachrichten weiter oder speichert sie, bis der Empfänger erreichbar ist.
+
+\subsection{Kommunikationsprotokoll}
+
+Für die Verbindung zwischen Server und Client setzen wir auf TCP-Sockets~\cite{rfc9293}. Diese Entscheidung stützt sich primär auf die Verlässlichkeit von TCP, welche sicherstellt, dass alle 
+gesendeten Daten komplett und in der korrekten Reihenfolge ankommen. Darauf schicken wir NDJSON nach RFC 8259~\cite{rfc8259}, also kompaktes JSON mit einer Zeile pro Paket. Dieses Format lässt 
+sich in Python einfach verarbeiten, und Nachrichten werden durch einen Zeilenumbruch sauber voneinander abgetrennt. Ebenfalls haben wir einzelne Pakete auf 16 MiB begrenzt. Jedes Client-Paket 
+trägt einen Nachrichtentyp (\texttt{msg\_type}), Absender, Empfänger, Inhalt, Zeitstempel und nach dem Login den Sitzungsschlüssel. Beim Empfängerfeld hat sich in den frühen Phasen der Entwicklung ein 
+Tippfehler (\texttt{receipient\_id}) eingeschlichen, den wir beibehalten haben. Um das Ganze möglichst simpel zu halten, antwortet der Server dann ebenfalls im NDJSON-Format.
 
 \subsection{Datenfluss}
-Sobald jemand eine Nachricht versendet, erstellt der Client eine TCP-Verbindung zum Server und authentifiziert sich. Dann wird die Nachricht
+Sobald jemand eine Nachricht versendet, baut der Client eine TCP-Verbindung zum Server auf und authentifiziert sich. Dann wird die Nachricht
 noch lokal verschlüsselt und in die eigens entwickelte Nachrichtenstruktur eingebunden. In dieser werden Statuscodes genutzt, um Nachrichten 
 nach Zweck zu kategorisieren (siehe Tabelle~\ref{tab:protokoll_codes}). Je nach Kategorie enthält das Paket dann noch zusätzliche Metadaten wie 
 zum Beispiel den Zeitstempel oder den Session-Key zur Verifikation der Sitzung. Erst jetzt wird dieses ganze Paket an den Server versendet. Dort 
 wird es entpackt und in die einzelnen Bestandteile aufgeteilt. Da es sich in diesem Beispiel um eine Nachricht an einen anderen Benutzer handelt, 
-überprüft der Server die momentane Erreichbarkeit des Empfängers. Falls dieser erreichbar sein sollte, verpackt er die Nachricht wieder mit den 
+überprüft der Server die momentane Erreichbarkeit des Empfängers. Falls dieser erreichbar ist, verpackt er die Nachricht wieder mit den 
 notwendigen Informationen und leitet sie weiter. Falls der Empfänger nicht erreichbar sein sollte, wird die Nachricht vorerst auf dem Server 
-gespeichert, bis der Empfänger sich das nächste Mal mit dem Server verbindet, woraufhin die Nachricht zugestellt wird.
+gespeichert, bis sich der Empfänger das nächste Mal mit dem Server verbindet, woraufhin die Nachricht zugestellt wird.
 
 \begin{table}[htbp]
     \centering
     \caption{Übersicht der anwendungsspezifischen Protokoll-Codes}
     \label{tab:protokoll_codes}
-    \begin{tabular}{rll}
+    \vspace{0.4em}
+    \begin{tabularx}{\textwidth}{@{}rl>{\raggedright\arraybackslash}X@{}}
         \toprule
         \textbf{Code} & \textbf{Kategorie / Zweck} & \textbf{Erforderliche Metadaten / Payload} \\
         \midrule
-        0   & Authentifizierung & Benutzername, Passwort-Hash, Timestamp \\
-        100 & Server-Status     & Session-Key, Status-Flag (z.\,B. Ping/Keep-Alive) \\
-        200 & Benutzernachricht & Empfänger-ID, Session-Key, verschlüsselte Nachricht \\
+        0   & Authentifizierung   & Benutzer-ID, Passwort, Zeitstempel \\
+        \addlinespace[4pt]
+        100 & Server-Status       & Benutzer-ID, Session-Key, Status-Flag (aktuell nur: close), Zeitstempel \\
+        \addlinespace[4pt]
+        200 & Benutzernachricht   & Benutzer-ID, Empfänger-ID, Session-Key, verschlüsselte Nachricht, Zeitstempel \\
+        \addlinespace[4pt]
+        201 & Empfangsbestätigung & Benutzer-ID, Session-Key, Ack-IDs, Zeitstempel \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 \section{Server-Hardware und Betriebsumgebung}
 
 \subsection{Hardware-Basis}
-Als Grundlage für unseren Server dient ein Lenovo ThinkCentre mit einem Intel i7-7700 und 8 GB Arbeitsspeicher. Dies ist mehr als genug Rechenleistung, 
-um mehrere Benutzer gleichzeitig zu bedienen. Dazu kommt, dass ein solches System für die zu erwartende Last viel effizienter ist.
+Als Grundlage für unseren Server dient ein Lenovo ThinkCentre mit einem Intel Core i7-7700 und 8 GB Arbeitsspeicher. Dies bietet mehr als genug Rechenleistung, 
+um mehrere Benutzer gleichzeitig zu bedienen. Dazu kommt, dass ein solches System für die zu erwartende Last, was Energie- und Anschaffungskosten anbelangt, viel effizienter ist. Zusätzlich wäre ein 
+gemieteter Cloud-Server für ein Schulprojekt unnötig teuer gewesen und hätte unserem Ziel widersprochen, die volle Kontrolle über die Hardware zu behalten.
 
 \subsection{Ressourcenbelastung und Netzwerkanbindung}
+Lokal hört der Server auf Port 7567. Diese Portnummer entstammt unserer gemeinsamen Leidenschaft für Star Wars. Nach aussen hingegen nutzen wir keine Portfreigabe im Router, sondern 
+Tailscale-Funnel~\cite{tailscale_funnel} auf Port 443 mit automatischem TLS~\cite{rfc8446}. Für uns war wichtig, dass wir damit ohne grossen Aufwand eine feste und verschlüsselte Adresse bekommen.
+Im Betrieb ist der Server kaum ausgelastet, da er nichts entschlüsseln muss, sondern einfach Nachrichten weiterleitet. Einzig das Passwort-Hashing beim Login benötigt kurz etwas CPU-Leistung.
 
 \subsection{Betriebssystem und Programmiersprache}
+Auf dem Lenovo läuft Ubuntu, eine Distribution von Linux. Server und Client sind beide in Python geschrieben, was grösstenteils darauf zurückzuführen ist, dass Python die einzige Sprache ist, in welcher
+wir schon einige Erfahrungen haben. Die grundsätzlichen Vorteile von Python können jedoch nicht unerwähnt bleiben. Wir konnten mit Hilfe der eingebauten Module für Sockets, Threads, SQLite und GUI 
+einiges an Arbeit sparen. Extern brauchen wir nur \texttt{bcrypt} und \texttt{cryptography}. Für Windows packen wir den Client mit PyInstaller~\cite{pyinstaller_docs} und Inno Setup in einen Installer 
+ohne Admin-Rechte. Die ausführbare Datei heisst dann \texttt{Chaff.exe}, die Nutzerdaten befinden sich unter \texttt{\%LOCALAPPDATA\%\textbackslash Chaff}.
 
 \section{Server-Side: Das Backend}
 
 \subsection{Netzwerk und Verbindungsmanagement}
+In \texttt{socket\_server.py} startet \texttt{run\_server} für jede neue Verbindung einen eigenen Thread mit \texttt{handle\_client}. So können viele Personen gleichzeitig schreiben, 
+und am Schluss enden die Threads von selbst. Das parallele Schreiben war beim Programmieren der kniffligste Teil. Jede Verbindung liegt deshalb in einem \texttt{ClientConn}-Objekt mit 
+eigenem Schreib-Lock. Falls zwei Benutzer gleichzeitig an denselben Empfänger schreiben, landen ihre JSON-Zeilen so sauber nacheinander auf dem Socket und vermischen 
+sich nicht. Ohne dieses Lock kam es beim Testen vereinzelt zu halb zusammengesetzten JSON-Zeilen, welche der Client nicht mehr lesen konnte. Verbundene Nutzer stehen in \texttt{active\_clients}, 
+das durch ein eigenes Lock geschützt ist. Wenn sich jemand neu einloggt, schliessen wir die jetzt veraltete Verbindung erst ausserhalb jeglicher Locks. Sonst könnten sich zwei Threads 
+gegenseitig blockieren. Beim Login achten wir zudem auf eine feste Reihenfolge: Zuerst sperrt der Thread das Verbindungs-Lock und erst darin kurz das globale Verzeichnis. So können wir 
+garantieren, dass die Login-Antwort samt Offline-Nachrichten vor jeder neuen Live-Nachricht eintrifft. Falls das direkte Weiterleiten trotzdem abbricht, wird die tote Verbindung aus der Liste
+entfernt und die Nachricht wandert in die Datenbank.
 
 \subsection{Datenpersistenz und Datenbank}
 
