@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  26 DEC 2026 19:20
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  27 DEC 2026 14:09
  restricted system commands enabled.
  file:line:error style messages enabled.
 **c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main.tex
@@ -1037,12 +1037,6 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <6> on input line 5.
 
-Overfull \hbox (3.55106pt too wide) in paragraph at lines 6--6
- [][] [][][]\TU/Arial(0)/m/n/12 Kom-mu-ni-ka-ti-ons-pro-to-koll oder Ver-bin-dun
-g zwi-schen Cli-ent und 
- []
-
-
 warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
 [1
 
@@ -1076,7 +1070,7 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 6.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 6.
-<client_server_architektur_black.png, id=265, 408.3255pt x 169.95496pt>
+<client_server_architektur_black.png, id=264, 408.3255pt x 169.95496pt>
 File: client_server_architektur_black.png Graphic file (type png)
 <use client_server_architektur_black.png>
 Package luatex.def Info: client_server_architektur_black.png  used on input lin
@@ -1094,15 +1088,30 @@ Underfull \hbox (badness 10000) in paragraph at lines 6--22
 
 [5
 
-] [6
-warning  (pdf backend): ignoring duplicate destination with the name 'figure.3.1
-'
-<./client_server_architektur_black.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 33--36
+]
+Underfull \hbox (badness 10000) in paragraph at lines 25--28
 
  []
 
-[7]) (./metadaten.tex [8]
+[6
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.3.1
+'
+<./client_server_architektur_black.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 30--33
+
+ []
+
+[7]
+<asymmetrische_verschluesselung.png, id=287, 529.98pt x 231.264pt>
+File: asymmetrische_verschluesselung.png Graphic file (type png)
+<use asymmetrische_verschluesselung.png>
+Package luatex.def Info: asymmetrische_verschluesselung.png  used on input line
+ 46.
+(luatex.def)             Requested size: 396.91325pt x 173.20055pt.
+ [8
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.3.2
+'
+<./asymmetrische_verschluesselung.png>]) (./metadaten.tex [9]
 Kapitel 4.
 
 Overfull \hbox (11.27995pt too wide) in paragraph at lines 18--18
@@ -1110,38 +1119,43 @@ Overfull \hbox (11.27995pt too wide) in paragraph at lines 18--18
 
  []
 
-) (./programm.tex [9
+) (./programm.tex [10
 
-] [10]
+] [11]
 Kapitel 5.
-[11
+[12
 
-] [12
+] [13
 warning  (pdf backend): ignoring duplicate destination with the name 'table.5.1'
 
-]) (./unsere_methadaten.tex [13] [14]
+]) (./unsere_methadaten.tex [14] [15]
 Kapitel 6.
-) (./reflexion.tex [15
+) (./reflexion.tex [16
 
 ]
 Kapitel 7.
-) (./future_work.tex [16
+) (./future_work.tex [17
 
 ]
 Kapitel 8.
-) (./fazit.tex [17
+) (./fazit.tex [18
 
 ]
 Kapitel 9.
-) [18
+) [19
 
 ]
-(c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.lof)
+(c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.lof
+Overfull \hbox (14.22726pt too wide) in paragraph at lines 6--6
+ [][] [][][]\TU/Arial(0)/m/n/12 Prin-zip der asym-me-tri-schen Ver-schlüs-se-lu
+ng mit Public-Key und Private- 
+ []
+
+)
 \tf@lof=\write6
 
 \openout6 = Main.lof
-
-[19
+ [20
 
 ]
 Overfull \hbox (40.15115pt too wide) in paragraph at lines 46--46
@@ -1164,7 +1178,7 @@ Overfull \hbox (3.63367pt too wide) in paragraph at lines 46--46
 TU/Arial(0)/m/n/12 (be-sucht am 14. 10. 2026). 
  []
 
-[20
+[21
 
 ]
 Overfull \hbox (23.75676pt too wide) in paragraph at lines 46--46
@@ -1186,36 +1200,36 @@ Overfull \hbox (29.07693pt too wide) in paragraph at lines 46--46
 󰋳\TU/Arial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / stackoverflow .
  []
 
-[21] [22]
+[22] [23]
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `Main.out' has not changed.
-(rerunfilecheck)             Checksum: F47C31E85504E87C4D0D539FC2E2720E;9342.
+(rerunfilecheck)             Checksum: 915BC9AC7829810A14D6987C6E4BECC2;9191.
 Package logreq Info: Writing requests to 'Main.run.xml'.
 
 \openout1 = Main.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 22749 strings out of 476081
+ 22762 strings out of 476081
  125165,1648299 words of node,token memory allocated
- 915 words of node memory still in use:
-   4 hlist, 1 vlist, 1 rule, 7 glue, 3 kern, 1 glyph, 71 attribute, 65 glue_spec
-, 37 attribute_list, 1 write, 30 pdf_action nodes
-   avail lists: 1:2,2:1462,3:602,4:268,5:319,6:129,7:11001,8:110,9:563,10:18,11:
-1234
- 44633 multiletter control sequences out of 65536+600000
+ 928 words of node memory still in use:
+   4 hlist, 1 vlist, 1 rule, 8 glue, 3 kern, 1 glyph, 73 attribute, 65 glue_spec
+, 38 attribute_list, 1 write, 30 pdf_action nodes
+   avail lists: 1:2,2:1462,3:602,4:276,5:344,6:132,7:12542,8:110,9:576,10:18,11:
+1393
+ 44641 multiletter control sequences out of 65536+600000
  62 fonts using 17961079 bytes
- 73i,10n,92p,1379b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,10n,92p,1463b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/berna/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono12-
 regular.otf><C:/WINDOWS/Fonts/arialni.ttf><C:/WINDOWS/Fonts/arialbd.ttf><C:/WIND
 OWS/Fonts/arial.ttf>
-Output written on Main.pdf (23 pages, 469390 bytes).
+Output written on Main.pdf (24 pages, 680588 bytes).
 
-PDF statistics: 501 PDF objects out of 1000 (max. 8388607)
- 109 named destinations out of 1000 (max. 1048576)
+PDF statistics: 510 PDF objects out of 1000 (max. 8388607)
+ 112 named destinations out of 1000 (max. 1048576)
  369 words of extra memory for PDF output out of 10000 (max. 100000000)
 
