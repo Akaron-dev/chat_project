@@ -1,15 +1,15 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'build/Main.blg'
-[239] biber-MSWIN64:342> INFO - === 
-[341] Biber.pm:421> INFO - Reading 'build/Main.bcf'
-[580] Biber.pm:999> INFO - Using all citekeys in bib section 0
-[604] Biber.pm:4487> INFO - Processing section 0
-[624] Biber.pm:4678> INFO - Looking for bibtex file 'quellen.bib' for section 0
-[823] bibtex.pm:1713> INFO - LaTeX decoding ...
-[935] bibtex.pm:1519> INFO - Found BibTeX data source 'quellen.bib'
-[1377] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'variable = shifted' with 'variable = non-ignorable'
-[1378] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[1378] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'de-DE'
-[1378] Biber.pm:4313> INFO - No sort tailoring available for locale 'de-DE'
-[1441] bbl.pm:676> INFO - Writing 'build/Main.bbl' with encoding 'UTF-8'
-[1483] bbl.pm:779> INFO - Output to build/Main.bbl
+[84] biber-MSWIN64:342> INFO - === 
+[110] Biber.pm:421> INFO - Reading 'build/Main.bcf'
+[188] Biber.pm:999> INFO - Using all citekeys in bib section 0
+[198] Biber.pm:4487> INFO - Processing section 0
+[206] Biber.pm:4678> INFO - Looking for bibtex file 'quellen.bib' for section 0
+[246] bibtex.pm:1713> INFO - LaTeX decoding ...
+[268] bibtex.pm:1519> INFO - Found BibTeX data source 'quellen.bib'
+[377] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[377] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'variable = shifted' with 'variable = non-ignorable'
+[377] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'de-DE'
+[377] Biber.pm:4313> INFO - No sort tailoring available for locale 'de-DE'
+[398] bbl.pm:676> INFO - Writing 'build/Main.bbl' with encoding 'UTF-8'
+[408] bbl.pm:779> INFO - Output to build/Main.bbl

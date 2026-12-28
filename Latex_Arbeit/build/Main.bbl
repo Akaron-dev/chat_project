@@ -357,7 +357,6 @@
       \field{title}{PKCS \#1: RSA Cryptography Specifications Version 2.2}
       \field{type}{RFC}
       \field{year}{2016}
-      \true{nocite}
       \verb{urlraw}
       \verb https://www.rfc-editor.org/rfc/rfc8017
       \endverb
@@ -553,7 +552,6 @@
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
-      \true{nocite}
       \verb{urlraw}
       \verb https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
       \endverb
@@ -592,7 +590,6 @@
       \field{booktitle}{Proceedings of the FREENIX Track: 1999 USENIX Annual Technical Conference}
       \field{title}{A Future-Adaptable Password Scheme}
       \field{year}{1999}
-      \true{nocite}
       \verb{urlraw}
       \verb https://www.usenix.org/conference/1999-usenix-annual-technical-conference/future-adaptable-password-scheme
       \endverb
@@ -653,7 +650,6 @@
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
-      \true{nocite}
       \verb{urlraw}
       \verb https://cryptography.io/en/latest/fernet/
       \endverb
@@ -1005,7 +1001,6 @@
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
-      \true{nocite}
       \verb{urlraw}
       \verb https://www.sqlite.org/docs.html
       \endverb
@@ -1066,7 +1061,6 @@
       \field{urlmonth}{9}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
-      \true{nocite}
       \verb{urlraw}
       \verb https://tkdocs.com/tutorial/
       \endverb

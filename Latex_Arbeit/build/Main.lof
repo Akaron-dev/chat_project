@@ -2,13 +2,13 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Aufbau der Client-Server-Struktur}}{6}{figure.3.1}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Prinzip der asymmetrischen Verschlüsselung mit Public-Key und Private-Key}}{8}{figure.3.2}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Aufbau der Client-Server-Struktur}}{7}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Prinzip der asymmetrischen Verschlüsselung}}{9}{figure.3.2}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Verbindungsweg vom Client über Tailscale-Funnel zum Heimserver}}{14}{figure.5.1}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Parallele Nachrichtenverarbeitung, Lock-Absicherung und Offline-Fallback im Server}}{16}{figure.5.2}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Hybrider Ende-zu-Ende-Schlüsselaustausch und Nachrichtenversand über Code 200}}{18}{figure.5.3}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Verbindungsweg vom Client über Tailscale-Funnel zum Heimserver}}{15}{figure.5.1}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Parallele Nachrichtenverarbeitung, Lock-Absicherung und Offline-Fallback im Server}}{17}{figure.5.2}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Hybrider Ende-zu-Ende-Schlüsselaustausch und Nachrichtenversand über Code 200}}{19}{figure.5.3}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
