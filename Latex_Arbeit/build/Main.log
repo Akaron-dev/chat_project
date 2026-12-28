@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  27 DEC 2026 21:49
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  28 DEC 2026 17:26
  restricted system commands enabled.
  file:line:error style messages enabled.
 **c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main.tex
@@ -1038,7 +1038,7 @@ Package hyperref Info: Link coloring ON on input line 30.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<chaff_icon.png, id=187, 513.92pt x 513.92pt>
+<chaff_icon.png, id=191, 513.92pt x 513.92pt>
 File: chaff_icon.png Graphic file (type png)
 <use chaff_icon.png>
 Package luatex.def Info: chaff_icon.png  used on input line 27.
@@ -1051,11 +1051,11 @@ Package luatex.def Info: chaff_icon.png  used on input line 27.
 ng>])
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.toc
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <12> on input line 5.
+(Font)              <12> on input line 6.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line 5.
+(Font)              <8> on input line 6.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 5.
+(Font)              <6> on input line 6.
 
 warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
 [1
@@ -1065,7 +1065,7 @@ warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
 \tf@toc=\write5
 
 \openout5 = Main.toc
- (./einleitung.tex
+ (./abstract.tex
 LaTeX Font Info:    Font shape `TU/Arial(0)/m/sl' in size <12> not available
 (Font)              Font shape `TU/Arial(0)/m/it' tried instead on input line 1
 .
@@ -1073,24 +1073,38 @@ Package babel Info: 'ngerman' activates 'german' shorthands.
 (babel)             Reported on input line 1.
  [2]
 Kapitel 1.
-) (./motivation.tex [3
+) (./einleitung.tex [3
 
 ]
 Kapitel 2.
+
+Underfull \hbox (badness 10000) in paragraph at lines 3--8
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3--8
+
+ []
+
+) (./motivation.tex [4
+
+]
+Kapitel 3.
 ) (./theorie.tex
 Underfull \hbox (badness 10000) in paragraph at lines 2--1
 
  []
 
-[4
+[5
 
 ]
-Kapitel 3.
+Kapitel 4.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 7.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 7.
-<client_server_architektur_black.png, id=265, 408.3255pt x 169.95496pt>
+<client_server_architektur_black.png, id=284, 408.3255pt x 169.95496pt>
 File: client_server_architektur_black.png Graphic file (type png)
 <use client_server_architektur_black.png>
 Package luatex.def Info: client_server_architektur_black.png  used on input lin
@@ -1106,66 +1120,91 @@ Underfull \hbox (badness 10000) in paragraph at lines 5--15
 
  []
 
-[5
+[6
 
-] [6]
+] [7]
 Underfull \hbox (badness 10000) in paragraph at lines 18--21
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 23--26
+Underfull \hbox (badness 10000) in paragraph at lines 22--25
 
  []
 
-[7
-warning  (pdf backend): ignoring duplicate destination with the name 'figure.3.1
+[8
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.4.1
 '
 <./client_server_architektur_black.png>]
-<asymmetrische_verschluesselung.png, id=288, 529.98pt x 231.264pt>
+<asymmetrische_verschluesselung.png, id=307, 529.98pt x 231.264pt>
 File: asymmetrische_verschluesselung.png Graphic file (type png)
 <use asymmetrische_verschluesselung.png>
 Package luatex.def Info: asymmetrische_verschluesselung.png  used on input line
- 38.
+ 37.
 (luatex.def)             Requested size: 396.91325pt x 173.20055pt.
- [8]) (./metadaten.tex [9
-warning  (pdf backend): ignoring duplicate destination with the name 'figure.3.2
+ [9]) (./metadaten.tex [10
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.4.2
 '
-<./asymmetrische_verschluesselung.png>] [10
-warning  (pdf backend): ignoring duplicate destination with the name 'table.3.1'
+<./asymmetrische_verschluesselung.png>] [11
+warning  (pdf backend): ignoring duplicate destination with the name 'table.4.1'
 
 ]
-Kapitel 4.
+Kapitel 5.
 
 Overfull \hbox (11.27995pt too wide) in paragraph at lines 18--18
 []\TU/Arial(0)/b/n/17.28 Das Si-cher-heits-pro-blem: Die Aus-sa-ge-kraft von Me-
 
  []
 
-) (./programm.tex [11
+) (./programm.tex [12
 
-] [12]
-Kapitel 5.
-[13
-
-] [14
-warning  (pdf backend): ignoring duplicate destination with the name 'table.5.1'
-
-]) (./unsere_methadaten.tex [15] [16]
+] [13]
 Kapitel 6.
-) (./reflexion.tex [17
+[14
 
-]
+] [15
+warning  (pdf backend): ignoring duplicate destination with the name 'table.6.1'
+
+] [16] [17]
+Overfull \hbox (28.93039pt too wide) in paragraph at lines 108--113
+\TU/Arial(0)/m/n/12 In \TU/lmtt/m/n/12 tkinter \TU/Arial(0)/m/n/12 läuft die ga
+n-ze Ober-flä-che in ei-ner ein-zi-gen Schlei-fe na-mens \TU/lmtt/m/n/12 root.m
+ainloop()\TU/Arial(0)/m/n/12 .
+ []
+
+
+Overfull \hbox (3.44125pt too wide) in paragraph at lines 108--113
+\TU/Arial(0)/m/n/12 so-bald man et-was an-kli-cken woll-te. Des-halb liest jetzt
+ ein ei-ge-ner Hintergrund-Thread
+ []
+
+
+Overfull \hbox (4.52524pt too wide) in paragraph at lines 115--121
+\TU/Arial(0)/m/n/12 trotz-dem nicht. Beim al-ler-ers-ten Kon-takt ver-trau-en wi
+r dem ers-ten öf-fent-li-chen Schlüs-
+ []
+
+
+Overfull \hbox (3.6893pt too wide) in paragraph at lines 115--121
+\TU/Arial(0)/m/n/12 sel, oh-ne ei-nen Fin-ger-ab-druck von Hand zu ver-glei-chen
+. Aus-ser-dem bleibt ein Fernet-
+ []
+
+) (./unsere_methadaten.tex [18] [19]
 Kapitel 7.
-) (./future_work.tex [18
+) (./reflexion.tex [20
 
 ]
 Kapitel 8.
-) (./fazit.tex [19
+) (./future_work.tex [21
 
 ]
 Kapitel 9.
-) [20
+) (./fazit.tex [22
+
+]
+Kapitel 10.
+) [23
 
 ]
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.lof)
@@ -1173,10 +1212,10 @@ Kapitel 9.
 
 \openout6 = Main.lof
 
-[21
+[24
 
 ]
-Overfull \hbox (40.15115pt too wide) in paragraph at lines 47--47
+Overfull \hbox (40.15115pt too wide) in paragraph at lines 48--48
 []\TU/Arial(0)/m/n/12 fh-drsdg. \TU/Arial(0)/m/it/12 How to ex-pand a frame in-s
 i-de a can-vas in tk-in-ter\TU/Arial(0)/m/n/12 . 2018. \TU/Arial(0)/m/sc/12 
 󰋼󰋹󰋳\TU/Arial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / stackoverflow
@@ -1184,70 +1223,70 @@ i-de a can-vas in tk-in-ter\TU/Arial(0)/m/n/12 . 2018. \TU/Arial(0)/m/sc/12
  []
 
 
-Overfull \hbox (23.93753pt too wide) in paragraph at lines 47--47
+Overfull \hbox (23.93753pt too wide) in paragraph at lines 48--48
 []\TU/Arial(0)/m/n/12 Ge-eks-f-or-Ge-eks. \TU/Arial(0)/m/it/12 Scrollable Frames
  in Tk-in-ter\TU/Arial(0)/m/n/12 . 2026. \TU/Arial(0)/m/sc/12 󰋼󰋹󰋳\TU/A
 rial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / www . geeksforgeeks .
  []
 
 
-Overfull \hbox (3.63367pt too wide) in paragraph at lines 47--47
+Overfull \hbox (3.63367pt too wide) in paragraph at lines 48--48
 \TU/lmtt/m/n/12 how - data - travels - under - the - hood - 7c16f6b2bf95$[][] \
 TU/Arial(0)/m/n/12 (be-sucht am 14. 10. 2026). 
  []
 
-[22
+[25
 
 ]
-Overfull \hbox (23.75676pt too wide) in paragraph at lines 47--47
+Overfull \hbox (23.75676pt too wide) in paragraph at lines 48--48
 []\TU/Arial(0)/m/n/12 OWASP Foun-da-ti-on. \TU/Arial(0)/m/it/12 Pass-word Sto-ra
 ge Cheat Sheet\TU/Arial(0)/m/n/12 . \TU/Arial(0)/m/sc/12 󰋼󰋹󰋳\TU/Arial(
 0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / cheatsheetseries .
  []
 
 
-Overfull \hbox (16.02963pt too wide) in paragraph at lines 47--47
+Overfull \hbox (16.02963pt too wide) in paragraph at lines 48--48
 [][]$\TU/lmtt/m/n/12 https : / / docs . python . org / 3 / library / sqlite3 . 
 html$[][] \TU/Arial(0)/m/n/12 (be-sucht am 20. 12. 2026). 
  []
 
 
-Overfull \hbox (29.07693pt too wide) in paragraph at lines 47--47
+Overfull \hbox (29.07693pt too wide) in paragraph at lines 48--48
 []\TU/Arial(0)/m/n/12 ron roth-man. \TU/Arial(0)/m/it/12 Con-ver-ting epoch time
  in-to the da-te-time\TU/Arial(0)/m/n/12 . 2023. \TU/Arial(0)/m/sc/12 󰋼󰋹
 󰋳\TU/Arial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / stackoverflow .
  []
 
-[23] [24]
+[26] [27]
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `Main.out' has not changed.
-(rerunfilecheck)             Checksum: 915BC9AC7829810A14D6987C6E4BECC2;9191.
+(rerunfilecheck)             Checksum: 1F3613D00EF36E0458C1907889F320E7;9281.
 Package logreq Info: Writing requests to 'Main.run.xml'.
 
 \openout1 = Main.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 22932 strings out of 476081
+ 22955 strings out of 476081
  125165,1648299 words of node,token memory allocated
- 929 words of node memory still in use:
-   4 hlist, 1 vlist, 1 rule, 9 glue, 3 kern, 1 glyph, 73 attribute, 65 glue_spec
-, 38 attribute_list, 1 write, 29 pdf_action nodes
-   avail lists: 1:2,2:1462,3:602,4:276,5:325,6:133,7:8699,8:110,9:576,10:24,11:9
+ 941 words of node memory still in use:
+   4 hlist, 1 vlist, 1 rule, 9 glue, 3 kern, 1 glyph, 75 attribute, 65 glue_spec
+, 39 attribute_list, 1 write, 30 pdf_action nodes
+   avail lists: 1:1,2:1462,3:602,4:266,5:311,6:129,7:8699,8:110,9:554,10:24,11:9
 10
- 44797 multiletter control sequences out of 65536+600000
+ 44811 multiletter control sequences out of 65536+600000
  67 fonts using 19669447 bytes
  73i,12n,92p,2472b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/berna/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono12-
 regular.otf><C:/WINDOWS/Fonts/arialni.ttf><C:/WINDOWS/Fonts/arialbd.ttf><C:/WIND
 OWS/Fonts/arial.ttf>
-Output written on Main.pdf (25 pages, 723537 bytes).
+Output written on Main.pdf (28 pages, 740063 bytes).
 
-PDF statistics: 519 PDF objects out of 1000 (max. 8388607)
- 116 named destinations out of 1000 (max. 1048576)
- 369 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 556 PDF objects out of 1000 (max. 8388607)
+ 120 named destinations out of 1000 (max. 1048576)
+ 377 words of extra memory for PDF output out of 10000 (max. 100000000)
 
