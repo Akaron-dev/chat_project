@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.10.18)  28 DEC 2026 16:20
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.10.18)  28 DEC 2026 21:18
  restricted system commands enabled.
 **c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/Main
 (c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/Main.tex
@@ -1602,7 +1602,7 @@ Here is how much of LuaTeX's memory you used:
  938 words of node memory still in use:
    4 hlist, 1 vlist, 1 rule, 9 glue, 3 kern, 1 glyph, 75 attribute, 65 glue_spec
 , 39 attribute_list, 2 write, 29 pdf_action nodes
-   avail lists: 2:3080,3:1112,4:278,5:331,6:133,7:9023,8:110,9:613,10:24,11:910
+   avail lists: 2:3080,3:1112,4:278,5:333,6:133,7:9023,8:110,9:613,10:24,11:910
  54836 multiletter control sequences out of 65536+600000
  79 fonts using 23437607 bytes
  83i,12n,100p,2462b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1614,7 +1614,7 @@ entype/public/lm/lmsans8-regular.otf><c:/users/tim/appdata/local/programs/miktex
 /fonts/opentype/public/lm/lmsans10-bold.otf><c:/users/tim/appdata/local/programs
 /miktex/fonts/opentype/public/lm/lmmono12-regular.otf><C:/WINDOWS/Fonts/ariali.t
 tf><C:/WINDOWS/Fonts/arialbd.ttf><C:/WINDOWS/Fonts/arial.ttf>
-Output written on Main.pdf (29 pages, 792359 bytes).
+Output written on Main.pdf (29 pages, 792365 bytes).
 
 PDF statistics: 606 PDF objects out of 1000 (max. 8388607)
  126 named destinations out of 1000 (max. 1048576)
