@@ -8,10 +8,18 @@ Der Sicherheitsexperte Bruce Schneier behandelt den Unterschied zwischen Daten u
 Dieser Vergleich deckt sich auch mit der Schweizer Gesetzgebung. Im \emph{Bundesgesetz betreffend die Überwachung des Post- und Fernmeldeverkehrs (BÜPF)} werden Metadaten als sogenannte \glqq Randdaten\grqq\ bezeichnet. Gemäss Art.~8 BÜPF sind dies: die Daten, aus denen hervorgeht, mit wem, wann, wie lange und von wo aus die überwachte Person Verbindung hat oder gehabt hat, sowie technische Merkmale der entsprechenden Verbindung~\cite{buepf_ch}.
 Die technische Definition stammt von Robert W. Shirey, welcher im Rahmen seiner Tätigkeit für die \emph{Internet Engineering Task Force} folgende Definition gibt: Metadaten sind beschreibende Informationen über ein Datenobjekt, das heisst Daten über Daten oder Daten-Labels, die andere Daten beschreiben~\cite{rfc4949}.
 \subsection{Dimensionen von Metadaten}
+Im Messenger-Alltag teilen wir Metadaten in vier Gruppen ein~\cite{buepf_ch,schneier2015data}. \emph{Kommunikationsdaten} halten fest, wer wem wann, wie oft und wie lange schreibt. \emph{Netzwerkdaten} sind
+technische Informationen wie IP-Adressen, Ports und Paketgrössen für den Versand. \emph{Gerätedaten} sind Informationen zum Smartphone oder Computer, wie das Betriebssystem, die App-Version oder auch der grobe 
+Mobilfunkstandort. \emph{Kontodaten} umfassen schliesslich Telefonnummern, Benutzer-IDs, Kontaktlisten oder Gruppen. Schon eine einzelne Chat-Nachricht erzeugt Spuren in allen vier Bereichen.
 
 \section{Entstehung von Metadaten im Netzwerk}
 
 \subsection{Metadaten auf Protokollebene (Transport \& IP)}
+Auf dem Weg zum Server läuft jedes Paket über fremde Router. Um sicherstellen zu können, dass das Paket auch ankommt, müssen diese Router sehen können, woher das Paket kommt, wohin es soll und wie gross es ist. 
+Deshalb bleiben Quell- und Ziel-IP-Adresse sowie die Paketgrösse offen. Ein Internetanbieter kann den Inhalt des Pakets zwar nicht betrachten, erkennt aber verbundene Geräte und Datenmengen. Auf der 
+Transportschicht ergänzt TCP unter anderem Quell- und Zielport, Sequenznummern und Steuerflags für den Verbindungsaufbau~\cite{rfc9293}. Zusammen mit den Paketzeitpunkten zeigt das, wann ein Chat genutzt wird 
+und ob gerade aktiv geschrieben oder nur gewartet wird. Selbst TLS 1.3 schützt lediglich den Inhalt unterwegs~\cite{rfc8446}. Zeitpunkt, Dauer und die ungefähre Datenmenge bleiben jedoch im Netz weiterhin 
+sichtbar. Wer also zu einer bestimmten Zeit regelmässig Datenpakete an denselben Server versendet, hinterlässt dadurch bereits eine klare Spur.
 
 \subsection{Metadaten auf Anwendungsebene}
 

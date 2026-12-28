@@ -11,7 +11,7 @@
 \contentsline {chapter}{\numberline {4}Die Metadaten}{11}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Begriffsbestimmung und Klassifikation}{11}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Inhaltsdaten versus Metadaten}{11}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Dimensionen von Metadaten}{12}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.2}Dimensionen von Metadaten}{11}{subsection.4.1.2}%
 \contentsline {section}{\numberline {4.2}Entstehung von Metadaten im Netzwerk}{12}{section.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}Metadaten auf Protokollebene (Transport \& IP)}{12}{subsection.4.2.1}%
 \contentsline {subsection}{\numberline {4.2.2}Metadaten auf Anwendungsebene}{12}{subsection.4.2.2}%
