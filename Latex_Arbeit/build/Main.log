@@ -1,7 +1,7 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.10.18)  28 DEC 2026 21:18
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.10.18)  28 DEC 2026 21:21
  restricted system commands enabled.
-**c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/Main
-(c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/Main.tex
+**Main.tex
+(./Main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
@@ -1128,7 +1128,7 @@ Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'ngerman'.
 
-(c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.aux
+(C:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.aux
 Package babel Info: 'ngerman' activates 'german' shorthands.
 (babel)             Reported on input line 9.
 )
@@ -1302,13 +1302,13 @@ Package biblatex Info: Automatic encoding selection.
 \openout3 = Main.bcf
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'Main.bbl' found.
-(c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.bbl)
+(C:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.bbl)
 Package biblatex Info: Reference section=0 on input line 32.
 Package biblatex Info: Reference segment=0 on input line 32.
 Package hyperref Info: Link coloring ON on input line 32.
 
-(c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.out)
-(c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.out)
+(C:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.out)
+(C:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.out)
 \@outlinefile=\write5
 
 \openout5 = Main.out
@@ -1346,7 +1346,7 @@ Package hyperref Info: Link coloring ON on input line 32.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<chaff_icon.png, id=190, 513.92pt x 513.92pt>
+<chaff_icon.png, id=194, 513.92pt x 513.92pt>
 File: chaff_icon.png Graphic file (type png)
 <use chaff_icon.png>
 Package luatex.def Info: chaff_icon.png  used on input line 27.
@@ -1357,13 +1357,13 @@ Package luatex.def Info: chaff_icon.png  used on input line 27.
 
 {C:/Users/TIm/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./chaff_icon.png
 >])
-(c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.toc
+(C:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.toc
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <12> on input line 5.
+(Font)              <12> on input line 6.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line 5.
+(Font)              <8> on input line 6.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 5.
+(Font)              <6> on input line 6.
 
 warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
 [1
@@ -1373,7 +1373,7 @@ warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
 \tf@toc=\write6
 
 \openout6 = Main.toc
- (./einleitung.tex
+ (./abstract.tex
 LaTeX Font Info:    Font shape `TU/Arial(0)/m/sl' in size <12> not available
 (Font)              Font shape `TU/Arial(0)/m/it' tried instead on input line 1
 .
@@ -1381,24 +1381,38 @@ Package babel Info: 'ngerman' activates 'german' shorthands.
 (babel)             Reported on input line 1.
  [2]
 Kapitel 1.
-) (./motivation.tex [3
+) (./einleitung.tex [3
 
 ]
 Kapitel 2.
+
+Underfull \hbox (badness 10000) in paragraph at lines 3--8
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 3--8
+
+ []
+
+) (./motivation.tex [4
+
+]
+Kapitel 3.
 ) (./theorie.tex
 Underfull \hbox (badness 10000) in paragraph at lines 2--1
 
  []
 
-[4
+[5
 
 ]
-Kapitel 3.
+Kapitel 4.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 7.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 7.
-<client_server_architektur_black.png, id=268, 408.3255pt x 169.95496pt>
+<client_server_architektur_black.png, id=287, 408.3255pt x 169.95496pt>
 File: client_server_architektur_black.png Graphic file (type png)
 <use client_server_architektur_black.png>
 Package luatex.def Info: client_server_architektur_black.png  used on input lin
@@ -1414,42 +1428,42 @@ Underfull \hbox (badness 10000) in paragraph at lines 5--15
 
  []
 
-[5
+[6
 
-] [6]
+] [7]
 Underfull \hbox (badness 10000) in paragraph at lines 18--21
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 23--26
+Underfull \hbox (badness 10000) in paragraph at lines 22--25
 
  []
 
-[7
-warning  (pdf backend): ignoring duplicate destination with the name 'figure.3.1
+[8
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.4.1
 '
 <./client_server_architektur_black.png>]
-Overfull \hbox (7.67563pt too wide) in paragraph at lines 31--32
+Overfull \hbox (7.67563pt too wide) in paragraph at lines 30--31
 \TU/Arial(0)/m/it/12 gra-fi-schen Ver-fah-ren un-ter Ver-wen-dung ei-nes ge-heim
 -zu-hal-ten-den Schlüs-
  []
 
-<asymmetrische_verschluesselung.png, id=291, 529.98pt x 231.264pt>
+<asymmetrische_verschluesselung.png, id=310, 529.98pt x 231.264pt>
 File: asymmetrische_verschluesselung.png Graphic file (type png)
 <use asymmetrische_verschluesselung.png>
 Package luatex.def Info: asymmetrische_verschluesselung.png  used on input line
- 38.
+ 37.
 (luatex.def)             Requested size: 396.91325pt x 173.20055pt.
-[8]) (./metadaten.tex [9
-warning  (pdf backend): ignoring duplicate destination with the name 'figure.3.2
+[9]) (./metadaten.tex [10
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.4.2
 '
-<./asymmetrische_verschluesselung.png>] [10
-warning  (pdf backend): ignoring duplicate destination with the name 'table.3.1'
+<./asymmetrische_verschluesselung.png>] [11
+warning  (pdf backend): ignoring duplicate destination with the name 'table.4.1'
 
 ]
-Kapitel 4.
-[11
+Kapitel 5.
+[12
 
 ]
 Overfull \hbox (11.27995pt too wide) in paragraph at lines 26--26
@@ -1457,30 +1471,30 @@ Overfull \hbox (11.27995pt too wide) in paragraph at lines 26--26
 
  []
 
-) (./programm.tex [12]
-Kapitel 5.
-[13
+) (./programm.tex [13]
+Kapitel 6.
+[14
 
-] [14
-warning  (pdf backend): ignoring duplicate destination with the name 'table.5.1'
+] [15
+warning  (pdf backend): ignoring duplicate destination with the name 'table.6.1'
 
 ]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
 (Font)              Font shape `TU/lmtt/b/n' tried instead on input line 100.
- [15
-warning  (pdf backend): ignoring duplicate destination with the name 'figure.5.1
+ [16
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.6.1
 '
 ]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <8> not available
 (Font)              Font shape `TU/lmtt/b/n' tried instead on input line 206.
- [16
-warning  (pdf backend): ignoring duplicate destination with the name 'table.5.2'
+ [17
+warning  (pdf backend): ignoring duplicate destination with the name 'table.6.2'
 
-] [17
-warning  (pdf backend): ignoring duplicate destination with the name 'figure.5.2
+] [18
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.6.2
 '
 
-warning  (pdf backend): ignoring duplicate destination with the name 'table.5.3'
+warning  (pdf backend): ignoring duplicate destination with the name 'table.6.3'
 
 ]
 Overfull \hbox (28.93039pt too wide) in paragraph at lines 303--308
@@ -1495,36 +1509,36 @@ Overfull \hbox (3.44125pt too wide) in paragraph at lines 303--308
  ein ei-ge-ner Hintergrund-Thread
  []
 
-[18] [19
-warning  (pdf backend): ignoring duplicate destination with the name 'figure.5.3
+[19] [20
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.6.3
 '
-]) (./unsere_methadaten.tex [20
-warning  (pdf backend): ignoring duplicate destination with the name 'table.5.4'
-
-]
-Kapitel 6.
-) (./reflexion.tex [21
+]) (./unsere_methadaten.tex [21
+warning  (pdf backend): ignoring duplicate destination with the name 'table.6.4'
 
 ]
 Kapitel 7.
-) (./future_work.tex [22
+) (./reflexion.tex [22
 
 ]
 Kapitel 8.
-) (./fazit.tex [23
+) (./future_work.tex [23
 
 ]
 Kapitel 9.
-) [24
+) (./fazit.tex [24
 
-] (c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.lof
-Overfull \hbox (24.0593pt too wide) in paragraph at lines 10--10
+]
+Kapitel 10.
+) [25
+
+] (C:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.lof
+Overfull \hbox (24.0593pt too wide) in paragraph at lines 11--11
  [][] [][][]\TU/Arial(0)/m/n/12 Par-al-le-le Nach-rich-ten-ver-ar-bei-tung, Lock
 -Absicherung und Offline-Fallback 
  []
 
 
-Overfull \hbox (0.7136pt too wide) in paragraph at lines 11--11
+Overfull \hbox (0.7136pt too wide) in paragraph at lines 12--12
  [][] [][][]\TU/Arial(0)/m/n/12 Hy-bri-der Ende-zu-Ende-Schlüsselaustausch und Nach-rich-ten-ver-sand 
  []
 
@@ -1532,80 +1546,93 @@ Overfull \hbox (0.7136pt too wide) in paragraph at lines 11--11
 \tf@lof=\write7
 
 \openout7 = Main.lof
- [25
+ [26
 
 ]
-Overfull \hbox (50.21683pt too wide) in paragraph at lines 49--49
+Overfull \hbox (50.21683pt too wide) in paragraph at lines 50--50
 []\TU/Arial(0)/m/n/12 Ge-eks-f-or-Ge-eks. \TU/Arial(0)/m/it/12 Scrollable Frames
  in Tk-in-ter\TU/Arial(0)/m/n/12 . 2026. \TU/Arial(0)/m/sc/12 󰋼󰋹󰋳\TU/A
 rial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / www . geeksforgeeks .
  []
 
-[26
+
+Overfull \hbox (3.08585pt too wide) in paragraph at lines 50--50
+[]\TU/Arial(0)/m/n/12 Jo-shua Lund. \TU/Arial(0)/m/it/12 Tech-no-lo-gy pre-view:
+ Sea-led sen-der for Si-gnal\TU/Arial(0)/m/n/12 . Si-gnal Blog. 2018.
+ []
+
+
+Overfull \hbox (11.32538pt too wide) in paragraph at lines 50--50
+\TU/Arial(0)/m/it/12 Sci-en-ces (PNAS) \TU/Arial(0)/m/n/12 113.20 (2016), S. 553
+6–5541. \TU/Arial(0)/m/sc/12 󰋫󰋶󰋰\TU/Arial(0)/m/n/12 : [][]|   [][][]
+. 
+ []
+
+[27
 
 ]
-Overfull \hbox (53.41106pt too wide) in paragraph at lines 49--49
+Overfull \hbox (53.41106pt too wide) in paragraph at lines 50--50
 []\TU/Arial(0)/m/n/12 OWASP Foun-da-ti-on. \TU/Arial(0)/m/it/12 Pass-word Sto-ra
 ge Cheat Sheet\TU/Arial(0)/m/n/12 . \TU/Arial(0)/m/sc/12 󰋼󰋹󰋳\TU/Arial(
 0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / cheatsheetseries .
  []
 
 
-Overfull \hbox (7.86244pt too wide) in paragraph at lines 49--49
+Overfull \hbox (7.86244pt too wide) in paragraph at lines 50--50
 \TU/Arial(0)/m/it/12 rence\TU/Arial(0)/m/n/12 . USE-NIX As-so-cia-ti-on, 1999. 
 \TU/Arial(0)/m/sc/12 󰋼󰋹󰋳\TU/Arial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 http
 s : / / www . usenix . org / conference /
  []
 
 
-Overfull \hbox (9.36656pt too wide) in paragraph at lines 49--49
+Overfull \hbox (9.36656pt too wide) in paragraph at lines 50--50
 []\TU/Arial(0)/m/n/12 Py-In-stal-ler De-ve-lo-p-ment Team. \TU/Arial(0)/m/it/12
  Py-In-stal-ler Ma-nu-al\TU/Arial(0)/m/n/12 . \TU/Arial(0)/m/sc/12 󰋼󰋹
 󰋳\TU/Arial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / pyinstaller .
  []
 
 
-Overfull \hbox (9.84964pt too wide) in paragraph at lines 49--49
+Overfull \hbox (9.84964pt too wide) in paragraph at lines 50--50
 [][]$\TU/lmtt/m/n/12 https : / / docs . python . org / 3 / library / socket . ht
-ml$[][] \TU/Arial(0)/m/n/12 (be-sucht am 20. 12. 2026). 
+ml$[][] \TU/Arial(0)/m/n/12 (be-sucht am 26. 12. 2026). 
  []
 
 
-Overfull \hbox (9.59862pt too wide) in paragraph at lines 49--49
+Overfull \hbox (9.59862pt too wide) in paragraph at lines 50--50
 []\TU/Arial(0)/m/n/12 Py-thon Soft-ware Foun-da-ti-on. \TU/Arial(0)/m/it/12 th-r
 e-a-ding -- Thread-based par-al-le-lism\TU/Arial(0)/m/n/12 . \TU/Arial(0)/m/sc/
 12 󰋼󰋹󰋳\TU/Arial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https :
  []
 
-[27]
-Overfull \hbox (6.24767pt too wide) in paragraph at lines 49--49
+[28]
+Overfull \hbox (6.24767pt too wide) in paragraph at lines 50--50
 []\TU/Arial(0)/m/n/12 Tail-sca-le. \TU/Arial(0)/m/it/12 Tail-sca-le Fun-nel\TU/
 Arial(0)/m/n/12 . \TU/Arial(0)/m/sc/12 󰋼󰋹󰋳\TU/Arial(0)/m/n/12 : [][]$\
 TU/lmtt/m/n/12 https : / / tailscale . com / kb / 1223 / tailscale -
  []
 
-[28] (c:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.aux)
+[29] (C:/Users/TIm/Documents/MA/chat_project/Latex_Arbeit/build/Main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `Main.out' has not changed.
-(rerunfilecheck)             Checksum: 7B4F4AD0644776B5F478660E6A1575EF;9196.
+(rerunfilecheck)             Checksum: 1F3613D00EF36E0458C1907889F320E7;9281.
 Package logreq Info: Writing requests to 'Main.run.xml'.
 
 \openout1 = Main.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 33328 strings out of 476081
+ 33383 strings out of 476081
  125165,1648299 words of node,token memory allocated
- 938 words of node memory still in use:
-   4 hlist, 1 vlist, 1 rule, 9 glue, 3 kern, 1 glyph, 75 attribute, 65 glue_spec
-, 39 attribute_list, 2 write, 29 pdf_action nodes
-   avail lists: 2:3080,3:1112,4:278,5:333,6:133,7:9023,8:110,9:613,10:24,11:910
- 54836 multiletter control sequences out of 65536+600000
+ 1003 words of node memory still in use:
+   4 hlist, 1 vlist, 1 rule, 9 glue, 3 kern, 1 glyph, 85 attribute, 66 glue_spec
+, 44 attribute_list, 2 write, 34 pdf_action nodes
+   avail lists: 2:3078,3:1112,4:266,5:313,6:135,7:9028,8:110,9:613,10:24,11:910
+ 54876 multiletter control sequences out of 65536+600000
  79 fonts using 23437607 bytes
- 83i,12n,100p,2462b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 83i,12n,100p,2414b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/tim/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono10-re
 gular.otf><c:/users/tim/appdata/local/programs/miktex/fonts/opentype/public/lm/l
 mmono8-regular.otf><c:/users/tim/appdata/local/programs/miktex/fonts/opentype/pu
@@ -1614,9 +1641,9 @@ entype/public/lm/lmsans8-regular.otf><c:/users/tim/appdata/local/programs/miktex
 /fonts/opentype/public/lm/lmsans10-bold.otf><c:/users/tim/appdata/local/programs
 /miktex/fonts/opentype/public/lm/lmmono12-regular.otf><C:/WINDOWS/Fonts/ariali.t
 tf><C:/WINDOWS/Fonts/arialbd.ttf><C:/WINDOWS/Fonts/arial.ttf>
-Output written on Main.pdf (29 pages, 792365 bytes).
+Output written on Main.pdf (30 pages, 804690 bytes).
 
-PDF statistics: 606 PDF objects out of 1000 (max. 8388607)
- 126 named destinations out of 1000 (max. 1048576)
- 384 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 646 PDF objects out of 1000 (max. 8388607)
+ 136 named destinations out of 1000 (max. 1048576)
+ 392 words of extra memory for PDF output out of 10000 (max. 100000000)
 

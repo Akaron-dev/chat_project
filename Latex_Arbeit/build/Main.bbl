@@ -53,6 +53,129 @@
       \verb https://www.rfc-editor.org/rfc/rfc8259
       \endverb
     \endentry
+    \entry{coull2014imessage}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=8c7d18fc20c16943dbc9d7058f8928ae}{%
+           family={Coull},
+           familyi={C\bibinitperiod},
+           given={Scott\bibnamedelima E.},
+           giveni={S\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=5709dfa4fd5a091a392d305be9d53845}{%
+           family={Dyer},
+           familyi={D\bibinitperiod},
+           given={Kevin\bibnamedelima P.},
+           giveni={K\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \strng{namehash}{23b34ce3b803c59c595f0c040af9fd84}
+      \strng{fullhash}{23b34ce3b803c59c595f0c040af9fd84}
+      \strng{fullhashraw}{23b34ce3b803c59c595f0c040af9fd84}
+      \strng{bibnamehash}{23b34ce3b803c59c595f0c040af9fd84}
+      \strng{authorbibnamehash}{23b34ce3b803c59c595f0c040af9fd84}
+      \strng{authornamehash}{23b34ce3b803c59c595f0c040af9fd84}
+      \strng{authorfullhash}{23b34ce3b803c59c595f0c040af9fd84}
+      \strng{authorfullhashraw}{23b34ce3b803c59c595f0c040af9fd84}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{ACM SIGCOMM Computer Communication Review}
+      \field{number}{5}
+      \field{title}{Traffic Analysis of Encrypted Messaging Services: Apple iMessage and Beyond}
+      \field{volume}{44}
+      \field{year}{2014}
+      \true{nocite}
+      \field{pages}{5\bibrangedash 11}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1145/2677046.2677048
+      \endverb
+    \endentry
+    \entry{das2018trilemma}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=5a2585ff1914aebb087c50c8a36d9719}{%
+           family={Das},
+           familyi={D\bibinitperiod},
+           given={Debajyoti},
+           giveni={D\bibinitperiod}}}%
+        {{hash=e4f9217b670a14524463ff5b54e33925}{%
+           family={Meiser},
+           familyi={M\bibinitperiod},
+           given={Sebastian},
+           giveni={S\bibinitperiod}}}%
+        {{hash=78c432709d1b74059b0c3cb54dea6e89}{%
+           family={Mohammadi},
+           familyi={M\bibinitperiod},
+           given={Esfandiar},
+           giveni={E\bibinitperiod}}}%
+        {{hash=720d5181b12368e1a1e450c13b0a32c0}{%
+           family={Kate},
+           familyi={K\bibinitperiod},
+           given={Aniket},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{c68d0f7abc54f0afc8446eb852be1414}
+      \strng{fullhash}{93ce8f9e664896b270693e217a6e3bb3}
+      \strng{fullhashraw}{93ce8f9e664896b270693e217a6e3bb3}
+      \strng{bibnamehash}{c68d0f7abc54f0afc8446eb852be1414}
+      \strng{authorbibnamehash}{c68d0f7abc54f0afc8446eb852be1414}
+      \strng{authornamehash}{c68d0f7abc54f0afc8446eb852be1414}
+      \strng{authorfullhash}{93ce8f9e664896b270693e217a6e3bb3}
+      \strng{authorfullhashraw}{93ce8f9e664896b270693e217a6e3bb3}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2018 IEEE Symposium on Security and Privacy (S\&P)}
+      \field{title}{Anonymity Trilemma: Strong Anonymity, Low Bandwidth Overhead, Low Latency -- Choose Two}
+      \field{year}{2018}
+      \true{nocite}
+      \verb{doi}
+      \verb 10.1109/SP.2018.00011
+      \endverb
+    \endentry
+    \entry{dingledine2004tor}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=9c2faaae20084eaed8aa8df64e8339c7}{%
+           family={Dingledine},
+           familyi={D\bibinitperiod},
+           given={Roger},
+           giveni={R\bibinitperiod}}}%
+        {{hash=1ee2592c88d805ce30055d25a49a8327}{%
+           family={Mathewson},
+           familyi={M\bibinitperiod},
+           given={Nick},
+           giveni={N\bibinitperiod}}}%
+        {{hash=ab5ed679e78db4d6fd5091d79c026cd3}{%
+           family={Syverson},
+           familyi={S\bibinitperiod},
+           given={Paul},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{1f04bf1c60d75fb7a0e14cfc7d308350}
+      \strng{fullhash}{1f04bf1c60d75fb7a0e14cfc7d308350}
+      \strng{fullhashraw}{1f04bf1c60d75fb7a0e14cfc7d308350}
+      \strng{bibnamehash}{1f04bf1c60d75fb7a0e14cfc7d308350}
+      \strng{authorbibnamehash}{1f04bf1c60d75fb7a0e14cfc7d308350}
+      \strng{authornamehash}{1f04bf1c60d75fb7a0e14cfc7d308350}
+      \strng{authorfullhash}{1f04bf1c60d75fb7a0e14cfc7d308350}
+      \strng{authorfullhashraw}{1f04bf1c60d75fb7a0e14cfc7d308350}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 13th USENIX Security Symposium}
+      \field{title}{Tor: The Second-Generation Onion Router}
+      \field{year}{2004}
+      \true{nocite}
+      \field{pages}{303\bibrangedash 320}
+      \range{pages}{18}
+      \verb{urlraw}
+      \verb https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router
+      \endverb
+      \verb{url}
+      \verb https://www.usenix.org/conference/13th-usenix-security-symposium/tor-second-generation-onion-router
+      \endverb
+    \endentry
     \entry{rfc9293}{report}{}{}
       \name{author}{1}{}{%
         {{hash=f7a3476812a86a72d61e6e4dc13021ec}{%
@@ -106,7 +229,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Fernet Spec}
-      \field{urlday}{20}
+      \field{urlday}{26}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -278,6 +401,85 @@
       \endverb
       \verb{url}
       \verb https://www.heise.de/tipps-tricks/LaTeX-Abbildungsverzeichnis-automatisch-erstellen-7261837.html
+      \endverb
+    \endentry
+    \entry{lund2018sealed}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=1f04f807ae974bb4f033c199df629176}{%
+           family={Lund},
+           familyi={L\bibinitperiod},
+           given={Joshua},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Signal Blog}%
+      }
+      \strng{namehash}{1f04f807ae974bb4f033c199df629176}
+      \strng{fullhash}{1f04f807ae974bb4f033c199df629176}
+      \strng{fullhashraw}{1f04f807ae974bb4f033c199df629176}
+      \strng{bibnamehash}{1f04f807ae974bb4f033c199df629176}
+      \strng{authorbibnamehash}{1f04f807ae974bb4f033c199df629176}
+      \strng{authornamehash}{1f04f807ae974bb4f033c199df629176}
+      \strng{authorfullhash}{1f04f807ae974bb4f033c199df629176}
+      \strng{authorfullhashraw}{1f04f807ae974bb4f033c199df629176}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Technology preview: Sealed sender for Signal}
+      \field{urlday}{27}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2018}
+      \field{urldateera}{ce}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://signal.org/blog/sealed-sender/
+      \endverb
+      \verb{url}
+      \verb https://signal.org/blog/sealed-sender/
+      \endverb
+    \endentry
+    \entry{mayer2016metaphone}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=baee7c739ac56e69ec39386e06a89be6}{%
+           family={Mayer},
+           familyi={M\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=7a08d11a0caa6b60bb60c6a258d6f37a}{%
+           family={Mutchler},
+           familyi={M\bibinitperiod},
+           given={Patrick},
+           giveni={P\bibinitperiod}}}%
+        {{hash=47dbc192a926109dd86ea18b25249a93}{%
+           family={Mitchell},
+           familyi={M\bibinitperiod},
+           given={John\bibnamedelima C.},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \strng{namehash}{1ac0ab974b2db2f8a51e796ca689b231}
+      \strng{fullhash}{1ac0ab974b2db2f8a51e796ca689b231}
+      \strng{fullhashraw}{1ac0ab974b2db2f8a51e796ca689b231}
+      \strng{bibnamehash}{1ac0ab974b2db2f8a51e796ca689b231}
+      \strng{authorbibnamehash}{1ac0ab974b2db2f8a51e796ca689b231}
+      \strng{authornamehash}{1ac0ab974b2db2f8a51e796ca689b231}
+      \strng{authorfullhash}{1ac0ab974b2db2f8a51e796ca689b231}
+      \strng{authorfullhashraw}{1ac0ab974b2db2f8a51e796ca689b231}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the National Academy of Sciences (PNAS)}
+      \field{number}{20}
+      \field{title}{Evaluating the privacy properties of telephone metadata}
+      \field{volume}{113}
+      \field{year}{2016}
+      \true{nocite}
+      \field{pages}{5536\bibrangedash 5541}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1073/pnas.1508081113
       \endverb
     \endentry
     \entry{tex_biber_vscode}{online}{}{}
@@ -548,7 +750,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Password Storage Cheat Sheet}
-      \field{urlday}{20}
+      \field{urlday}{25}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -616,7 +818,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{PyInstaller Manual}
-      \field{urlday}{20}
+      \field{urlday}{23}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -646,7 +848,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Fernet (symmetric encryption) -- Cryptography Documentation}
-      \field{urlday}{20}
+      \field{urlday}{26}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -677,7 +879,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{socket -- Low-level networking interface}
-      \field{urlday}{20}
+      \field{urlday}{26}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -709,7 +911,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{sqlite3 -- DB-API 2.0 interface for SQLite databases}
-      \field{urlday}{20}
+      \field{urlday}{23}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -741,7 +943,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{ssl -- TLS/SSL wrapper for socket objects}
-      \field{urlday}{20}
+      \field{urlday}{22}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -773,7 +975,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{threading -- Thread-based parallelism}
-      \field{urlday}{20}
+      \field{urlday}{26}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -805,7 +1007,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{tkinter -- Python interface to Tcl/Tk}
-      \field{urlday}{20}
+      \field{urlday}{26}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -930,18 +1132,49 @@
       \strng{authornamehash}{d6b1917073bfd250faee466ecbe46174}
       \strng{authorfullhash}{d6b1917073bfd250faee466ecbe46174}
       \strng{authorfullhashraw}{d6b1917073bfd250faee466ecbe46174}
+      \field{extraname}{1}
       \field{sortinit}{S}
       \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{howpublished}{SR 780.1}
-      \field{title}{Bundesgesetz betreffend die Überwachung des Post- und Fernmeldeverkehrs (BÜPF), Art. 8: Randdaten}
+      \field{title}{Bundesgesetz betreffend die Überwachung des Post- und Fernmeldeverkehrs (BÜPF)}
       \field{year}{2016}
       \verb{urlraw}
       \verb https://www.fedlex.admin.ch/eli/cc/2018/31/de
       \endverb
       \verb{url}
       \verb https://www.fedlex.admin.ch/eli/cc/2018/31/de
+      \endverb
+    \endentry
+    \entry{bv_ch}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=d6b1917073bfd250faee466ecbe46174}{%
+           family={{Schweizerische Bundeskanzlei}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{d6b1917073bfd250faee466ecbe46174}
+      \strng{fullhash}{d6b1917073bfd250faee466ecbe46174}
+      \strng{fullhashraw}{d6b1917073bfd250faee466ecbe46174}
+      \strng{bibnamehash}{d6b1917073bfd250faee466ecbe46174}
+      \strng{authorbibnamehash}{d6b1917073bfd250faee466ecbe46174}
+      \strng{authornamehash}{d6b1917073bfd250faee466ecbe46174}
+      \strng{authorfullhash}{d6b1917073bfd250faee466ecbe46174}
+      \strng{authorfullhashraw}{d6b1917073bfd250faee466ecbe46174}
+      \field{extraname}{2}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{SR 101}
+      \field{title}{Bundesverfassung der Schweizerischen Eidgenossenschaft (BV)}
+      \field{year}{1999}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://www.fedlex.admin.ch/eli/cc/1999/404/de
+      \endverb
+      \verb{url}
+      \verb https://www.fedlex.admin.ch/eli/cc/1999/404/de
       \endverb
     \endentry
     \entry{rfc4949}{report}{}{}
@@ -978,6 +1211,38 @@
       \verb https://www.rfc-editor.org/rfc/rfc4949
       \endverb
     \endentry
+    \entry{signal_subpoena_2021}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=70b47fa3530f9c86e0202ca37a503ac0}{%
+           family={{Signal Messenger}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{70b47fa3530f9c86e0202ca37a503ac0}
+      \strng{fullhash}{70b47fa3530f9c86e0202ca37a503ac0}
+      \strng{fullhashraw}{70b47fa3530f9c86e0202ca37a503ac0}
+      \strng{bibnamehash}{70b47fa3530f9c86e0202ca37a503ac0}
+      \strng{authorbibnamehash}{70b47fa3530f9c86e0202ca37a503ac0}
+      \strng{authornamehash}{70b47fa3530f9c86e0202ca37a503ac0}
+      \strng{authorfullhash}{70b47fa3530f9c86e0202ca37a503ac0}
+      \strng{authorfullhashraw}{70b47fa3530f9c86e0202ca37a503ac0}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Grand jury subpoena for Signal user data, Central District of California}
+      \field{urlday}{26}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2021}
+      \field{urldateera}{ce}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://signal.org/blog/california-grand-jury/
+      \endverb
+      \verb{url}
+      \verb https://signal.org/blog/california-grand-jury/
+      \endverb
+    \endentry
     \entry{sqlite_docs}{online}{}{}
       \name{author}{1}{}{%
         {{hash=dff733f23ac0303d52e5e06590877a49}{%
@@ -997,7 +1262,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{SQLite Documentation}
-      \field{urlday}{20}
+      \field{urlday}{26}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -1027,7 +1292,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Tailscale Funnel}
-      \field{urlday}{20}
+      \field{urlday}{24}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
       \field{urldateera}{ce}
@@ -1130,6 +1395,37 @@
       \endverb
       \verb{url}
       \verb https://www.w3schools.com/python/python_tuples.asp
+      \endverb
+    \endentry
+    \entry{whatsapp_privacy}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=0760633ad16784f490009da9c976cc11}{%
+           family={{WhatsApp LLC}},
+           familyi={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{0760633ad16784f490009da9c976cc11}
+      \strng{fullhash}{0760633ad16784f490009da9c976cc11}
+      \strng{fullhashraw}{0760633ad16784f490009da9c976cc11}
+      \strng{bibnamehash}{0760633ad16784f490009da9c976cc11}
+      \strng{authorbibnamehash}{0760633ad16784f490009da9c976cc11}
+      \strng{authornamehash}{0760633ad16784f490009da9c976cc11}
+      \strng{authorfullhash}{0760633ad16784f490009da9c976cc11}
+      \strng{authorfullhashraw}{0760633ad16784f490009da9c976cc11}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{WhatsApp Privacy Policy}
+      \field{urlday}{26}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://www.whatsapp.com/legal/privacy-policy
+      \endverb
+      \verb{url}
+      \verb https://www.whatsapp.com/legal/privacy-policy
       \endverb
     \endentry
   \enddatalist

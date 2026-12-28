@@ -314,6 +314,8 @@ INPUT C:\Users\berna\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr6.tfm
 INPUT C:\Users\berna\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr6.tfm
 OUTPUT c:\Users\berna\Documents\GitHub\chat_project\Latex_Arbeit\build\Main.toc
 OUTPUT c:\Users\berna\Documents\GitHub\chat_project\Latex_Arbeit\build\Main.toc
+INPUT .\abstract.tex
+INPUT .\abstract.tex
 INPUT .\einleitung.tex
 INPUT .\einleitung.tex
 INPUT .\motivation.tex
@@ -347,16 +349,12 @@ INPUT .\asymmetrische_verschluesselung.png
 INPUT .\asymmetrische_verschluesselung.png
 INPUT .\asymmetrische_verschluesselung.png
 INPUT .\asymmetrische_verschluesselung.png
-OUTPUT C:\Users\berna\AppData\Local\MiKTeX\luatex-cache\generic\names\luaotfload-lookup-cache.lua
-OUTPUT C:\Users\berna\AppData\Local\MiKTeX\luatex-cache\generic\names\luaotfload-lookup-cache.luc
 INPUT C:\Users\berna\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmmi10.tfm
 INPUT C:\Users\berna\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmmi10.tfm
 INPUT C:\Users\berna\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
 INPUT C:\Users\berna\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
 INPUT C:\Users\berna\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr10.tfm
 INPUT C:\Users\berna\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr10.tfm
-OUTPUT C:\Users\berna\AppData\Local\MiKTeX\luatex-cache\generic\names\luaotfload-lookup-cache.lua
-OUTPUT C:\Users\berna\AppData\Local\MiKTeX\luatex-cache\generic\names\luaotfload-lookup-cache.luc
 INPUT .\metadaten.tex
 INPUT .\metadaten.tex
 INPUT .\asymmetrische_verschluesselung.png
