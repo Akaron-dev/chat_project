@@ -1,4 +1,15 @@
 \chapter{Fazit}\label{chap:fazit}
+{\setlength{\parindent}{0pt}
+Das Ziel unserer Maturitätsarbeit war es, ein eigenes Messaging-Programm zu schreiben, welches wir selbst hosten und genau verstehen. Zusätzlich wollten wir Funktionen einbauen, welche die sammelbaren Metadaten minimieren. Unser finales Produkt ist \textit{Chaff}, ein funktionierendes Messaging-Programm in Python. Es läuft auf unserem eigenen Linux-Server, nutzt TLS und ist über einen Tailscale-Funnel erreichbar. Alle Nachrichten werden Ende-zu-Ende mit RSA-2048 und Fernet verschlüsselt. Da wir keine Zeit mehr hatten, konnten wir keine Funktionen zur Metadaten-Minimierung in Chaff einbauen. Diese Funktionen haben wir deshalb nur in der Theorie besprochen und wir möchten sie in der Zukunft noch einbauen.
+\bigskip
+Unsere Titelfrage ist von unserer Arbeit klar beantwortet. Verschlüsselungen halten zwar den Inhalt einer Nachricht geheim, können aber ihre Umstände nicht verstecken. Auch wenn weder der Server noch andere Personen den Inhalt lesen können, werden im Netzwerk und auf dem Server Metadaten hinterlassen. In \textit{Chaff} sind die sichtbaren Metadaten unter anderem Absender, Empfänger, Zeitstempel, Paketgrössen, Verbindungs- und IP-Daten. Bei einer Client-Server-Struktur braucht der Server aber einen Teil dieser Informationen zwingend, damit er die Nachrichten überhaupt weiterleiten kann.
+\bigskip
+Diese Metadaten sind überraschend aussagekräftig. Wenn man Zeitpunkte, Häufigkeiten, Paketgrössen und Kontakte kombiniert, lässt sich viel über die Gewohnheiten des Nutzenden und dessen Beziehungen herausfinden. Bekannte Ansätze wie Sealed Sender, Onion-Routing oder dezentrale Netzwerke können hinterlassene Spuren zwar minimieren, führen aber zu Nachteilen. Wie das Anonymity Trilemma zeigt, sind starke Anonymität, tiefer Bandbreitenbedarf und geringe Latenz nicht gleichzeitig in einem Messaging-Programm implementierbar.
+\bigskip
+Das Wichtigste, was wir mitnehmen, ist, dass eine Verschlüsselung, wie sie bei Messengern wie WhatsApp eingesetzt wird, keine vollständige Privatsphäre gewährleistet. Die Verschlüsselung ist zwar notwendig, aber sie reicht nicht aus. Man sollte sich immer Gedanken machen darüber, was für Metadaten entstehen und wer sie sieht.
+
+\newpage
+\section*{Danksagung}
 
 Zum Schluss möchten wir uns bei allen Personen bedanken, die uns bei dieser Arbeit unterstützt haben:
 
@@ -11,3 +22,4 @@ Zum Schluss möchten wir uns bei allen Personen bedanken, die uns bei dieser Arb
     \item \textbf{Irina Läubli}, für ihre bedingungslose Unterstützung und das Testen einer frischen Installation der \texttt{.exe}-Datei.
     \item \textbf{Felix Angerer und Silas Roth}, für die Inspiration durch ihre eigenen Maturitätsarbeiten.
 \end{itemize}
+}
