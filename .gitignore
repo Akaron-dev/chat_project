@@ -25,6 +25,7 @@ env/
 Thumbs.db
 
 # LaTeX build outputs and temporary files
+Latex_Arbeit/build/
 *.aux
 *.bbl
 *.bcf
