@@ -11,7 +11,7 @@
 \makeatother
 \chapter{Unser Programm}\label{chap:programm}
 In diesem Kapitel erklären wir, wie unser selbst programmierter Messenger Chaff aufgebaut ist und wie die einzelnen Teile zusammenspielen. Zuerst geben wir einen
-Überblick über die Architektur und unser Nachrichtenprotokoll, danach beschreiben wir unseren Server sowie die Funktionsweise des Clients.
+Überblick über die Architektur und unser Nachrichtenprotokoll; danach beschreiben wir unseren Server sowie die Funktionsweise des Clients.
 \section{Architektur und Systemübersicht}
 
 \subsection{Das Client-Server-Modell}
@@ -23,20 +23,20 @@ Der Server verwaltet Konten und Anmeldungen, leitet Nachrichten weiter oder spei
 \subsection{Kommunikationsprotokoll}
 
 Für die Verbindung zwischen Server und Client setzen wir auf TCP-Sockets~\cite{rfc9293}. Diese Entscheidung stützt sich primär auf die Verlässlichkeit von TCP, welche sicherstellt, dass alle 
-gesendeten Daten komplett und in der korrekten Reihenfolge ankommen. Darauf schicken wir zeilengetrenntes JSON (NDJSON), also kompaktes JSON nach RFC 8259~\cite{rfc8259} mit einer Zeile pro Paket. Dieses Format lässt 
+gesendeten Daten komplett und in der korrekten Reihenfolge ankommen. Darüber senden wir zeilengetrenntes JSON (NDJSON), wobei jede Zeile ein kompaktes JSON-Objekt nach RFC~8259~\cite{rfc8259} darstellt. Dieses Format lässt 
 sich in Python einfach verarbeiten, und Nachrichten werden durch einen Zeilenumbruch sauber voneinander abgetrennt. Ebenfalls begrenzen Client und Server eingehende Pakete auf 16 MiB. Jedes Client-Paket 
-trägt einen Nachrichtentyp (\texttt{msg\_type}), Absender, Empfänger, Inhalt, Zeitstempel und den Sitzungsschlüssel, welcher vor dem Login auf \texttt{0} steht; bei Empfangsbestätigungen kommen zusätzlich die bestätigten Nachrichten-IDs hinzu. Beim Empfängerfeld hat sich in den frühen Phasen der Entwicklung ein 
+trägt einen Nachrichtentyp (\texttt{msg\_type}), Absender, Empfänger, Inhalt, Zeitstempel und den Sitzungsschlüssel, welcher vor dem Login auf \texttt{0} steht, bei Empfangsbestätigungen kommen zusätzlich die bestätigten Nachrichten-IDs hinzu. Beim Empfängerfeld hat sich in den frühen Phasen der Entwicklung ein 
 Tippfehler (\texttt{receipient\_id}) eingeschlichen, den wir beibehalten haben. Um das Ganze möglichst simpel zu halten, antwortet der Server dann ebenfalls im NDJSON-Format.
 
 \subsection{Datenfluss}
 Bereits beim Login baut der Client eine dauerhafte TCP-Verbindung zum Server auf und authentifiziert sich. Sobald jemand später eine Nachricht versendet, wird sie über diese bestehende Verbindung verschickt. Zuvor wird die Nachricht
-lokal verschlüsselt und in die eigens entwickelte Nachrichtenstruktur eingebunden; fehlt noch ein gemeinsamer Schlüssel, stösst der Client zuerst den Schlüsselaustausch an und puffert die Nachricht bis dahin lokal. In dieser Struktur werden Statuscodes genutzt, um Pakete 
+lokal verschlüsselt und in die eigens entwickelte Nachrichtenstruktur eingebunden, fehlt neben einem gemeinsamen Chat-Schlüssel auch noch der öffentliche RSA-Schlüssel des Empfängers, stösst der Client zuerst den Schlüsselaustausch an und puffert die Nachricht bis dahin lokal. In dieser Struktur werden Statuscodes genutzt, um Pakete 
 nach Zweck zu kategorisieren (siehe Tabelle~\ref{tab:protokoll_codes}). Je nach Kategorie enthält das Paket dann noch zusätzliche Metadaten wie 
 zum Beispiel den Zeitstempel oder den Session-Key zur Verifikation der Sitzung. Erst jetzt wird dieses ganze Paket an den Server versendet. Dort 
 wird es entpackt und in die einzelnen Bestandteile aufgeteilt. Da es sich in diesem Beispiel um eine Nachricht an einen anderen Benutzer handelt, 
-überprüft der Server die momentane Erreichbarkeit des Empfängers. Falls dieser erreichbar ist, verpackt er die Nachricht wieder mit den 
+überprüft der Server die momentane Erreichbarkeit des Empfängers. Falls dieser erreichbar ist, verpackt der Server die Nachricht wieder mit den 
 notwendigen Informationen und leitet sie weiter. Falls der Empfänger nicht erreichbar sein sollte, wird die Nachricht vorerst auf dem Server 
-gespeichert, bis sich der Empfänger das nächste Mal mit dem Server verbindet, woraufhin die Nachricht zugestellt wird.
+gespeichert, bis sich der Empfänger das nächste Mal einloggt, woraufhin die Nachricht direkt als Teil der Login-Antwort (\texttt{unread}) zugestellt wird.
 
 \begin{table}[htbp]
     \centering
@@ -45,9 +45,9 @@ gespeichert, bis sich der Empfänger das nächste Mal mit dem Server verbindet, 
     \vspace{0.4em}
     \begin{tabularx}{\textwidth}{@{}rl>{\raggedright\arraybackslash}X@{}}
         \toprule
-        \textbf{Code} & \textbf{Kategorie / Zweck} & \textbf{Erforderliche Metadaten / Payload} \\
+        \textbf{Code} & \textbf{Kategorie / Zweck} & \textbf{Relevante Metadaten / Payload} \\
         \midrule
-        0   & Authentifizierung   & Benutzer-ID (bei Registrierung 0), Passwort (bei Wechsel: altes und neues), Zeitstempel \\
+        0   & Authentifizierung   & Benutzer-ID (bei Registrierung 0), Passwort (bei Wechsel: altes und neues), Zeitstempel (Zeitstempel und Session-Key serverseitig nicht geprüft) \\
         \addlinespace[4pt]
         100 & Server-Status       & Benutzer-ID, Status-Flag (aktuell nur: close), Zeitstempel (Session-Key mitgesendet, serverseitig nicht geprüft) \\
         \addlinespace[4pt]
@@ -66,10 +66,10 @@ um mehrere Benutzer gleichzeitig zu bedienen. Dazu kommt, dass ein solches Syste
 gemieteter Cloud-Server für ein Schulprojekt unnötig teuer gewesen und hätte unserem Ziel widersprochen, die volle Kontrolle über die Hardware zu behalten.
 
 \subsection{Ressourcenbelastung und Netzwerkanbindung}
-Lokal hört der Server auf Port 7567. Diese Portnummer entstammt unserer gemeinsamen Leidenschaft für Star Wars. Nach aussen hingegen nutzen wir keine Portfreigabe im Router, sondern 
+Auf dem Heimserver lauscht der Server auf allen Schnittstellen (\texttt{0.0.0.0}) auf Port~7567. Diese Portnummer entstammt unserer gemeinsamen Leidenschaft für Star Wars. Nach aussen hingegen nutzen wir keine Portfreigabe im Router, sondern 
 Tailscale-Funnel~\cite{tailscale_funnel} auf Port 443 mit automatischem TLS~\cite{rfc8446}. Da die öffentliche IP-Adresse bei gewöhnlichen Heimanschlüssen meist nicht statisch ist und regelmässig 
 wechseln kann, wäre klassisches Port-Forwarding ohne zusätzlichen DynDNS-Dienst (ein System, das einen festen Domainnamen automatisch mit der wechselnden IP-Adresse verknüpft) kaum praktikabel. 
-Zudem umgeht Tailscale-Funnel Probleme wie Carrier-Grade NAT durch den Internetanbieter (ein Verfahren, bei dem sich mehrere Haushalte dieselbe öffentliche IP-Adresse teilen) und hält den eigenen 
+Zudem umgeht Tailscale-Funnel Probleme wie Carrier-Grade-NAT durch den Internetanbieter (ein Verfahren, bei dem sich mehrere Haushalte dieselbe öffentliche IP-Adresse teilen) und hält den eigenen 
 Router nach aussen hin geschlossen, sodass die eigentliche Heim-IP nicht offengelegt wird. Für uns war entscheidend, dass wir damit ohne grossen Aufwand eine feste und verschlüsselte Adresse bekommen (siehe Abbildung~\ref{fig:netzwerk_architektur}). 
 Im Betrieb ist der Server kaum ausgelastet, da er nichts entschlüsseln muss, sondern einfach Nachrichten weiterleitet. Einzig das Passwort-Hashing bei Registrierung, Login und Passwortänderung benötigt 
 kurz etwas CPU-Leistung.
@@ -96,52 +96,60 @@ kurz etwas CPU-Leistung.
         }
     ]
         % Zonen
-        \draw[zone, fill=black!2] (0.0, 0.30) rectangle (3.70, 3.15);
-        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (1.85, 3.04) {Client (Windows)};
+        \draw[zone, fill=black!2] (0.00, 0.30) rectangle (2.95, 3.25);
+        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (1.475, 3.14) {Client (Windows)};
 
-        \draw[zone] (5.40, 0.30) rectangle (8.90, 3.15);
-        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (7.15, 3.04) {Tailscale-Funnel};
+        \draw[zone] (4.30, 0.30) rectangle (6.95, 3.25);
+        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (5.625, 3.14) {Tailscale-Funnel};
 
-        \draw[zone] (10.60, 0.30) rectangle (14.80, 3.15);
-        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (12.70, 3.04) {Heimnetz};
-        \node[anchor=north, font=\sffamily\tiny, text=black!60] at (12.70, 2.74) {Router ohne Portfreigabe};
+        \draw[zone] (8.30, 0.30) rectangle (15.05, 3.25);
+        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (11.675, 3.14) {Heimnetz (Heimserver, Ubuntu)};
+        \node[anchor=north, font=\sffamily\tiny, text=black!60] at (11.675, 2.82) {Router ohne Portfreigabe};
 
         % Innenboxen
-        \node[box, text width=3.0cm, minimum height=1.50cm] (client) at (1.85, 1.40) {
+        \node[box, text width=2.55cm, minimum height=1.55cm, inner sep=4pt] (client) at (1.475, 1.42) {
             \textbf{\texttt{Chaff.exe}}\\[3pt]
-            \scriptsize E2EE (RSA + Fernet)\\
+            \scriptsize E2EE (RSA+Fernet)\\
             \scriptsize NDJSON + TLS-Client
         };
 
-        \node[box, text width=2.8cm, minimum height=1.50cm] (funnel) at (7.15, 1.40) {
-            \textbf{Feste Domain}\\[3pt]
+        \node[box, text width=2.25cm, minimum height=1.55cm, inner sep=4pt] (funnel) at (5.625, 1.42) {
+            \textbf{SNI-Routing}\\[3pt]
+            \scriptsize TLS-Passthrough\\
+            \scriptsize (kein Klartext)
+        };
+
+        \node[box, text width=2.35cm, minimum height=1.55cm, inner sep=4pt] (tsdaemon) at (9.75, 1.42) {
+            \textbf{\texttt{tailscaled}}\\[3pt]
             \scriptsize \texttt{*.ts.net}\\
             \scriptsize TLS-Terminierung
         };
 
-        \node[box, text width=3.4cm, minimum height=1.50cm] (server) at (12.70, 1.40) {
-            \textbf{Heimserver}\\[-1pt]
-            \textbf{(Ubuntu)}\\[2pt]
+        \node[box, text width=2.55cm, minimum height=1.55cm, inner sep=4pt] (server) at (13.52, 1.42) {
+            \textbf{Backend}\\[3pt]
             \scriptsize \texttt{socket\_server.py}\\
             \scriptsize \texttt{data.db} (SQLite)
         };
 
         % Verbindungspfeile
-        \draw[arr] (3.70, 1.40) -- node[above=2pt, font=\sffamily\scriptsize\bfseries] {TCP + TLS}
-            node[below=2pt, font=\sffamily\tiny, align=center] {Port 443\\(NDJSON)} (5.40, 1.40);
+        \draw[arr] (2.95, 1.42) -- node[above=2pt, font=\sffamily\tiny\bfseries] {TCP + TLS}
+            node[below=2pt, font=\sffamily\tiny, align=center] {Port 443\\(NDJSON)} (4.30, 1.42);
 
-        \draw[arr] (8.90, 1.40) -- node[above=2pt, font=\sffamily\scriptsize\bfseries] {TCP (lokal)}
-            node[below=2pt, font=\sffamily\tiny, align=center] {Port 7567\\(NDJSON)} (10.60, 1.40);
+        \draw[arr] (6.95, 1.42) -- node[above=2pt, font=\sffamily\tiny\bfseries] {TCP + TLS}
+            node[below=2pt, font=\sffamily\tiny, align=center] {Tunnel\\(Port 443)} (8.30, 1.42);
+
+        \draw[arr] (tsdaemon.east) -- node[above=2pt, font=\sffamily\tiny\bfseries] {TCP}
+            node[below=2pt, font=\sffamily\tiny, align=center] {lokal\\Port 7567} (server.west);
 
         % Verschluesselungs-Ebenen unten
-        \draw[darr] (1.85, -0.25) -- (7.15, -0.25);
-        \draw[black!45, densely dotted] (1.85, 0.30) -- (1.85, -1.00);
-        \draw[black!45, densely dotted] (7.15, 0.30) -- (7.15, -0.35);
-        \node[fill=white, inner xsep=4pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (4.50, -0.25) {TLS bis zum Tunnel};
+        \draw[darr] (1.475, -0.25) -- (9.75, -0.25);
+        \draw[black!45, densely dotted] (1.475, 0.30) -- (1.475, -1.00);
+        \draw[black!45, densely dotted] (9.75, 0.30) -- (9.75, -0.35);
+        \node[fill=white, inner xsep=4pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (5.6125, -0.25) {TLS bis zu \texttt{tailscaled} auf dem Heimserver};
 
-        \draw[darr] (1.85, -0.88) -- (12.70, -0.88);
-        \draw[black!45, densely dotted] (12.70, 0.30) -- (12.70, -1.00);
-        \node[fill=white, inner xsep=5pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (7.275, -0.88) {Ende-zu-Ende-Verschlüsselung (Inhalt für Tunnel \& Server unlesbar)};
+        \draw[darr] (1.475, -0.88) -- (13.52, -0.88);
+        \draw[black!45, densely dotted] (13.52, 0.30) -- (13.52, -1.00);
+        \node[fill=white, inner xsep=5pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (7.4975, -0.88) {Ende-zu-Ende-Verschlüsselung (Inhalt für Tunnel \& Server unlesbar)};
     \end{tikzpicture}
     \caption{Verbindungsweg vom Client über Tailscale-Funnel zum Heimserver}
     \label{fig:netzwerk_architektur}
@@ -149,7 +157,7 @@ kurz etwas CPU-Leistung.
 \subsection{Betriebssystem und Programmiersprache}
 Auf dem Lenovo läuft Ubuntu, eine Distribution von Linux. Server und Client sind beide in Python geschrieben, was grösstenteils darauf zurückzuführen ist, dass Python die einzige Sprache ist, in welcher
 wir schon einige Erfahrungen haben. Die grundsätzlichen Vorteile von Python können jedoch nicht unerwähnt bleiben. Wir konnten mit Hilfe der eingebauten Module für Sockets, Threads, SQLite und GUI 
-einiges an Arbeit sparen. Extern brauchen wir nur \texttt{bcrypt} und \texttt{cryptography}. Für Windows packen wir den Client mit PyInstaller~\cite{pyinstaller_docs} und Inno Setup in einen Installer 
+einiges an Arbeit sparen. Extern brauchen wir nur \texttt{bcrypt} und \texttt{cryptography}. Für Windows packen wir den Client mit PyInstaller~\cite{pyinstaller_docs} und Inno Setup~\cite{inno_setup} in einen Installer 
 ohne Admin-Rechte. Die ausführbare Datei heisst dann \texttt{Chaff.exe}, die Nutzerdaten befinden sich unter \texttt{\%LOCALAPPDATA\%\textbackslash Chaff}. Tabelle~\ref{tab:systemumgebung} fasst die Betriebs- und Entwicklungsumgebung von Server und Client zusammen.
 
 \begin{table}[htbp]
@@ -166,15 +174,15 @@ ohne Admin-Rechte. Die ausführbare Datei heisst dann \texttt{Chaff.exe}, die Nu
         \addlinespace[4pt]
         Betriebssystem & Ubuntu (Linux) & Windows (Installer ohne Admin-Rechte) \\
         \addlinespace[4pt]
-        Sprache \& Module & Python (\texttt{socket}, \texttt{threading}, \texttt{sqlite3}, \texttt{json}) & Python (\texttt{tkinter}/\texttt{ttk}, \texttt{socket}, \texttt{ssl}, \texttt{threading}, \texttt{sqlite3}) \\
+        Sprache \& Module & Python (\texttt{socket}, \texttt{threading}, \texttt{sqlite3}, \texttt{json}) & Python (\texttt{tkinter}/\texttt{ttk}, \texttt{socket}, \texttt{ssl}, \texttt{threading}, \texttt{sqlite3}, \texttt{json}) \\
         \addlinespace[4pt]
         Externe Pakete & \texttt{bcrypt} & \texttt{cryptography} (RSA-OAEP, Fernet) \\
         \addlinespace[4pt]
-        Netzwerk \& Ports & Lokal TCP Port 7567; extern Tailscale-Funnel (Port 443, TLS) & Standard \texttt{127.0.0.1:7567}; produktiv via \texttt{server\_config.json} (Port 443, TLS) \\
+        Netzwerk \& Ports & Lokal TCP-Port 7567, extern Tailscale-Funnel (Port 443, TLS) & Standard \texttt{127.0.0.1:7567}, produktiv via \texttt{server\_config.json} (Port 443, TLS) \\
         \addlinespace[4pt]
         Datenspeicherung & SQLite (\texttt{data.db}) & SQLite (\texttt{client\_<uid>.db}) und \texttt{session.json} unter \texttt{\%LOCALAPPDATA\%\textbackslash\allowbreak Chaff} \\
         \addlinespace[4pt]
-        Auslieferung & Python-Skript (\texttt{socket\_server.py}) & PyInstaller + Inno Setup (\texttt{Chaff.exe}) \\
+        Auslieferung & Python-Skripte (\texttt{socket\_server.py}, \texttt{account\_handling.py}) & PyInstaller + Inno Setup (\texttt{Chaff.exe}) \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -190,7 +198,7 @@ sich nicht (siehe Abbildung~\ref{fig:server_threading}). Ohne dieses Lock könnt
 das durch ein eigenes Lock geschützt ist. Wenn sich jemand neu einloggt, schliessen wir die jetzt veraltete Verbindung erst ausserhalb jeglicher Locks. Sonst könnten sich zwei Threads 
 gegenseitig blockieren. Beim Login achten wir zudem auf eine feste Reihenfolge: Zuerst sperrt der Thread das Verbindungs-Lock und erst darin kurz das globale Verzeichnis. So können wir 
 garantieren, dass die Login-Antwort samt Offline-Nachrichten vor jeder neuen Live-Nachricht eintrifft. Falls das direkte Weiterleiten trotzdem abbricht, wird die tote Verbindung aus der Liste
-entfernt und die Nachricht wandert in die Datenbank.
+entfernt, und die Nachricht wandert in die Datenbank.
 
 \begin{figure}[htbp]
     \centering
@@ -272,7 +280,7 @@ entfernt und die Nachricht wandert in die Datenbank.
 
 \subsection{Datenpersistenz und Datenbank}
 Um Daten zu speichern, nutzen wir SQLite~\cite{sqlite_docs}, weil eine einzelne Datei \texttt{data.db} ausreicht und kein extra Datenbankserver notwendig ist. Ein Timeout von zehn Sekunden fängt parallele 
-Zugriffe ab. Die Tabelle \texttt{users} speichert UID, Passwort-Hash und Sitzungsschlüssel, während \texttt{messages} Offline-Nachrichten zwischenspeichert; die öffentlichen Verschlüsselungsschlüssel verwaltet der Server hingegen nicht, da sie direkt zwischen den Clients ausgetauscht werden. 
+Zugriffe ab. Die Tabelle \texttt{users} speichert UID, Passwort-Hash und Sitzungsschlüssel, während \texttt{messages} Offline-Nachrichten zwischenspeichert, die öffentlichen Verschlüsselungsschlüssel verwaltet der Server hingegen nicht, da sie direkt zwischen den Clients ausgetauscht werden. 
 Die Offline-Nachrichten werden erst gelöscht, wenn der Client sie über Code 201 quittiert. Gelöscht wird in 500er-Blöcken und nur für die eigene UID. Alle SQL-Abfragen nutzen Platzhalter, um SQL-Injection vorzubeugen. Bei dieser 
 Angriffsmethode werden manipulierte Datenbankbefehle eingeschleust. Tabelle~\ref{tab:db_server} zeigt den Aufbau der beiden Tabellen in \texttt{data.db}.
 
@@ -288,27 +296,27 @@ Angriffsmethode werden manipulierte Datenbankbefehle eingeschleust. Tabelle~\ref
         \midrule
         \texttt{users} & \texttt{uid} (PRIMARY KEY), \texttt{password\_hash}, \texttt{sessionkey} & Speichert Benutzerkonten, \texttt{bcrypt}-Hashes und den aktuellen Sitzungsschlüssel (keine öffentlichen Schlüssel). \\
         \addlinespace[4pt]
-        \texttt{messages} & \texttt{msg\_type}, \texttt{receipient\_id}, \texttt{sender\_id}, \texttt{msg\_content}, \texttt{timestamp} (plus \texttt{rowid}) & Zwischenspeicher für Offline-Nachrichten; Löschung erst nach Quittierung (Code 201) in 500er-Blöcken und nur für die eigene UID. \\
+        \texttt{messages} & \texttt{msg\_type}, \texttt{receipient\_id}, \texttt{sender\_id}, \texttt{msg\_content}, \texttt{timestamp} (plus \texttt{rowid}) & Zwischenspeicher für Offline-Nachrichten, Löschung erst nach Quittierung (Code 201) in 500er-Blöcken und nur für die eigene UID. \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 \subsection{Sicherheit und Authentifizierung auf Serverseite}
-In \texttt{account\_handling.py} vergibt der Server bei der Registrierung eine zufällige UID und hasht das Passwort mit \texttt{bcrypt}~\cite{provos1999bcrypt}. Dieses Verfahren ergänzt automatisch einen Salt, 
-eine zufällige Zeichenfolge, die vor dem Hashen angefügt wird, damit identische Passwörter unterschiedliche Hashes ergeben, und bremst das Durchprobieren durch absichtlich langsame Berechnung aus, wie es auch 
-die Sicherheitsorganisation OWASP empfiehlt~\cite{owasp_password}. Nach dem Login schickt der Client bei Code 100, 200 und 201 immer seinen Sitzungsschlüssel mit, wobei der Server diesen aktuell nur bei Code 200 und 201 prüft (bei einer Passwortänderung wird stattdessen das bisherige Passwort erneut mit \texttt{bcrypt} verifiziert). In den Logs stehen keine Passwörter, und der 
-Sitzungsschlüssel wird verschleiert. Allerdings nutzen wir für den Sitzungsschlüssel und die UID noch \texttt{random.randint} statt \texttt{secrets}. Zudem fehlt eine Kollisionsprüfung, und Login-Versuche 
+In \texttt{account\_handling.py} vergibt der Server bei der Registrierung eine zufällige UID und hasht das Passwort mit \texttt{bcrypt}~\cite{provos1999bcrypt}. Dieses Verfahren ergänzt automatisch einen Salt (eine zufällige Zeichenfolge, damit identische Passwörter unterschiedliche Hashes ergeben) 
+und erschwert das Durchprobieren durch absichtlich langsame Berechnung. Die Sicherheitsorganisation OWASP empfiehlt für neue Systeme zwar vorrangig Argon2id, führt \texttt{bcrypt} 
+mit ausreichendem Kostenfaktor (und bis zur 72-Byte-Grenze) aber weiterhin als bewährte Alternative auf~\cite{owasp_password}. Nach dem Login schickt der Client bei Code 100, 200 und 201 immer seinen Sitzungsschlüssel mit, wobei der Server diesen aktuell nur bei Code 200 und 201 prüft (bei einer Passwortänderung wird stattdessen das bisherige Passwort erneut mit \texttt{bcrypt} verifiziert). In den Server-Logs stehen keine Passwörter, und der 
+Sitzungsschlüssel wird maskiert, Paketmetadaten und der (in der Regel verschlüsselte) Nachrichteninhalt werden jedoch protokolliert. Allerdings nutzen wir für den Sitzungsschlüssel und die UID noch \texttt{random.randint} statt \texttt{secrets}. Zudem fehlt eine Kollisionsprüfung, und Login-Versuche 
 werden nicht begrenzt.
 
 \section{Client-Side: Benutzeroberfläche und Client-Logik}
 
 \subsection{Verbindungsaufbau}
-Auf dem Client trennen wir die Logik in \texttt{socket\_client.py} von der Oberfläche in \texttt{interface.py}. Standardmässig verbindet sich das Programm mit 127.0.0.1:7567. Die Datei \texttt{server\_config.json} 
-oder Umgebungsvariablen überschreiben das für unsere Tailscale-Adresse. Auf den Ports 443, 8443 und 10000 läuft automatisch TLS~\cite{rfc8446}, damit Passwort und Sitzungsschlüssel bis zum Tunnel sicher sind.
-Beim Start prüft \texttt{interface.py}, ob \texttt{session.json} unter \texttt{\%LOCALAPPDATA\%\textbackslash Chaff} für den automatischen Login liegt. Passwort und UID stehen darin bisher noch unverschlüsselt und 
+Auf dem Client trennen wir die Logik in \texttt{socket\_client.py} von der Oberfläche in \texttt{Interface.py}. Standardmässig verbindet sich das Programm mit 127.0.0.1:7567. Die Datei \texttt{server\_config.json} 
+oder Umgebungsvariablen überschreiben das für unsere Tailscale-Adresse. Auf den Ports 443, 8443 und 10000 wird automatisch TLS (standardmässig TLS~1.2 oder TLS~1.3~\cite{rfc8446}, zusätzlich über \texttt{server\_config.json} oder \texttt{CHAFF\_USE\_TLS} konfigurierbar) aktiviert, damit Passwort und Sitzungsschlüssel bis zum lokalen Tailscale-Daemon auf dem Heimserver geschützt sind.
+Beim Start prüft \texttt{Interface.py} über \texttt{is\_loggedin()}, ob \texttt{session.json} unter \texttt{\%LOCALAPPDATA\%\textbackslash Chaff} für den automatischen Login vorhanden ist. Passwort und UID stehen darin bisher noch unverschlüsselt und 
 sind somit nur durch das Windows-Benutzerkonto geschützt. Nach dem Login öffnet der Client seine lokale Datenbank \texttt{client\_<uid>.db}, quittiert empfangene Offline-Nachrichten und fragt fehlende Chat-Schlüssel an. Die GUI basiert auf 
 \texttt{tkinter} und \texttt{ttk}~\cite{tkdocs_tutorial}, weil wir dafür nichts installieren mussten. Sie zeigt ein einfaches zweispaltiges Layout mit Kontaktliste, Einstellungen und Chatfenster. Längere Verläufe 
-laden wir in Seiten zu je 60 Nachrichten, und Texte derselben Person innerhalb von 180 Sekunden werden zusammengefasst. Beim Ausloggen sendet \texttt{disconnect()} Code 100, räumt den Speicher frei und löscht 
+laden wir in Seiten zu je 60 Nachrichten, und Texte derselben Person innerhalb von 180 Sekunden werden zusammengefasst. Beim Ausloggen ruft \texttt{logout()} zuerst \texttt{disconnect()} auf (sendet Code~100, schliesst die Verbindung und gibt den Speicher frei) und löscht anschliessend über \texttt{clear\_session()} die Datei 
 \texttt{session.json}.
 
 \subsection{Asynchrone Nachrichtenverarbeitung}
@@ -320,12 +328,12 @@ Schlüsselaustausch beantwortet wird, schützt ein \texttt{send\_lock} alle Schr
 neue Nachrichten und Kontakte deshalb über \texttt{root.after(0, ...)} sicher an den Hauptthread weiter. Unbekannte Absender tauchen dabei automatisch als User <uid> in der Liste auf.\par}
 
 \subsection{Kryptographie und Datenintegrität}
-Aussen schützt TLS~\cite{rfc8446} den Weg bis zum Tunnel, innen übernimmt \texttt{RSA.py} eine hybride Ende-zu-Ende-Verschlüsselung, damit auch unser Server nichts mitlesen kann. Den Schlüsselaustausch erledigt 
-RSA-2048 mit OAEP-Padding~\cite{rfc8017}, die Texte selbst verschlüsseln wir schnell und manipulationssicher mit Fernet~\cite{pyca_fernet}. Wird unterwegs auch nur ein Zeichen verändert, schlägt das Entschlüsseln 
-fehl. Schlüsselaustausch und Nachrichten stecken als JSON in Code 200. Wenn man in \texttt{send\_message()} abschickt, geht der Text bei vorhandenem Fernet-Schlüssel sofort raus. Kennt der Client nur den öffentlichen 
+Aussen schützt TLS~\cite{rfc8446} den Transportweg bis zum lokalen Tailscale-Daemon auf dem Heimserver, innen übernimmt \texttt{RSA.py} eine hybride Ende-zu-Ende-Verschlüsselung, damit auch unser Server nichts mitlesen kann. Den Schlüsselaustausch erledigt 
+RSA-2048 mit OAEP-Padding~\cite{rfc8017}, die Texte selbst verschlüsseln wir schnell und manipulationssicher mit Fernet~\cite{pyca_fernet}. Jede Manipulation am verschlüsselten Fernet-Token wird über den integrierten HMAC-SHA256-Prüfwert erkannt und beim Entschlüsseln 
+abgewiesen. Schlüsselaustausch und Nachrichten stecken als JSON in Code 200. Wenn man in \texttt{send\_message()} abschickt, geht der Text bei vorhandenem Fernet-Schlüssel sofort raus. Kennt der Client nur den öffentlichen 
 RSA-Schlüssel, erstellt er zuerst einen neuen Chat-Schlüssel. Fehlt beides, wartet die Nachricht in \texttt{pending\_messages}, bis die Antwort eintrifft, und wird dann geordnet nachgesendet (siehe Abbildung~\ref{fig:e2ee_ablauf}). Ganz lückenlos ist der 
-Schutz trotzdem nicht. Beim allerersten Kontakt vertrauen wir dem ersten öffentlichen Schlüssel, ohne einen Fingerabdruck von Hand zu vergleichen. Ausserdem bleibt ein Fernet-Schlüssel bis zum nächsten Rekey aktiv, 
-es gibt also kein Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{client\_<uid>.db} samt privatem Schlüssel und Chatverlauf zudem unverschlüsselt im Benutzerordner. Tabelle~\ref{tab:sicherheitsmodell} fasst die umgesetzten Schutzmassnahmen und verbleibenden Grenzen zusammen.
+Schutz trotzdem nicht. Beim ersten Kontakt vertrauen wir dem empfangenen öffentlichen Schlüssel ohne manuellen Fingerabdruckvergleich, und auch spätere Schlüsselwechsel werden derzeit stillschweigend übernommen. Ausserdem bleibt ein Fernet-Schlüssel bis zum nächsten Rekey aktiv, 
+es gibt also keine Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{client\_<uid>.db} samt privatem Schlüssel und Chatverlauf zudem unverschlüsselt im Benutzerordner. Tabelle~\ref{tab:sicherheitsmodell} fasst die umgesetzten Schutzmassnahmen und verbleibenden Grenzen zusammen.
 
 \begin{figure}[htbp]
     \centering
@@ -398,10 +406,10 @@ es gibt also kein Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{client
 
         % Hinweiskasten
         \node[draw=black!50, dashed, rounded corners=4pt, fill=black!3, text width=14.35cm, align=center, inner sep=4.5pt, font=\sffamily\scriptsize] at (7.4, -0.18) {
-            \textbf{Hinweis:} Erzeugen beide Clients gleichzeitig einen Schlüssel, entscheidet \texttt{(key\_epoch, from\_uid)} deterministisch. Der Server sieht nur Metadaten und verschlüsselte Inhalte.
+            \textbf{Hinweis:} Im Code sendet Client~A \texttt{pubkey} und \texttt{key\_req} in zwei separaten Code-200-Paketen, erzeugt Client~B daraufhin ebenfalls einen Schlüssel, entscheidet \texttt{(key\_epoch, from\_uid)} deterministisch. Der Server sieht nur Metadaten und verschlüsselte Inhalte.
         };
     \end{tikzpicture}
-    \caption{Hybrider Ende-zu-Ende-Schlüsselaustausch und Nachrichtenversand über Code 200}
+    \caption{Vereinfachter Ablauf des hybriden Ende-zu-Ende-Schlüsselaustauschs und Nachrichtenversands über Code~200}
     \label{fig:e2ee_ablauf}
 \end{figure}
 
@@ -415,11 +423,11 @@ es gibt also kein Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{client
         \toprule
         \textbf{Ebene / Bereich} & \textbf{Umsetzung in Chaff} & \textbf{Bekannte Grenze / Restrisiko} \\
         \midrule
-        Transportweg & TLS auf Port 443 bis zum Tailscale-Funnel & Lokale Weiterleitung im Heimnetz auf Port 7567 ohne TLS \\
+        Transportweg & TLS auf Port~443 (TLS-Passthrough via Tailscale-Funnel bis zu \texttt{tailscaled} auf dem Heimserver) & Lokale Weiterleitung auf dem Heimserver (\texttt{localhost:7567}) ohne TLS \\
         \addlinespace[4pt]
-        Nachrichteninhalt & Hybride E2EE mit RSA-2048-OAEP und Fernet (integritätsgeschützt) & Trust-on-First-Use (kein manueller Fingerabdruck-Vergleich), kein Perfect Forward Secrecy \\
+        Nachrichteninhalt & Hybride E2EE mit RSA-2048-OAEP und Fernet (integritätsgeschützt) & Trust-on-First-Use ohne Fingerabdruckvergleich (inkl. stillem Überschreiben bei Schlüsselwechsel), keine Perfect Forward Secrecy, Klartext-Fallback bei Nicht-JSON-Paketen \\
         \addlinespace[4pt]
-        Passwörter (Server) & \texttt{bcrypt}-Hashing mit automatischem Salt; keine Passwörter in Logs & Keine Begrenzung von Login-Versuchen (kein Rate-Limiting) \\
+        Passwörter (Server) & \texttt{bcrypt}-Hashing mit automatischem Salt, keine Passwörter in Logs & Keine Begrenzung von Login-Versuchen (kein Rate-Limiting) \\
         \addlinespace[4pt]
         Sitzung \& Konten & Sitzungsschlüssel bei Code 200 und 201 geprüft und in Logs verschleiert & \texttt{random.randint} statt \texttt{secrets}, keine Kollisionsprüfung, Code 100 serverseitig ungeprüft \\
         \addlinespace[4pt]
