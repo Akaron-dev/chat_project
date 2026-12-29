@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  29 DEC 2026 11:04
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  29 DEC 2026 11:06
  restricted system commands enabled.
  file:line:error style messages enabled.
 **c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main.tex
@@ -749,6 +749,80 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@float@everytoks=\toks30
 \@floatcapt=\box59
 )
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/pgf/frontendlayer/tikz.
+sty
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgf.sty
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfrcs.st
+y
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
+-common.tex
+\pgfutil@everybye=\toks31
+\pgfutil@tempdima=\dimen189
+\pgfutil@tempdimb=\dimen190
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
+-latex.def
+\pgfutil@abb=\box60
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfrcs.
+code.tex
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgfcore.
+sty
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/pgf/systemlayer/pgfsys.
+sty
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+s.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@x=\dimen191
+\pgf@y=\dimen192
+\pgf@xa=\dimen193
+\pgf@ya=\dimen194
+\pgf@xb=\dimen195
+\pgf@yb=\dimen196
+\pgf@xc=\dimen197
+\pgf@yc=\dimen198
+\pgf@xd=\dimen199
+\pgf@yd=\dimen256
+\w@pgf@writea=\write4
+\r@pgf@reada=\read4
+\c@pgf@counta=\count449
+\c@pgf@countb=\count450
+\c@pgf@countc=\count451
+\c@pgf@countd=\count452
+\t@pgf@toka=\toks32
+\t@pgf@tokb=\toks33
+\t@pgf@tokc=\toks34
+\pgf@sys@id@count=\count453
+
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgf.c
+fg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-luatex.def
+
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+s-luatex.def
+File: pgfsys-luatex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+s-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+ssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count454
+\pgfsyssoftpath@bigbuffer@items=\count455
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+sprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
 (C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
 
@@ -766,12 +840,253 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/graphics/dvipsnam.def
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+e.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmath.code
+.tex
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathutil.
+code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathparse
+r.code.tex
+\pgfmath@dimen=\dimen257
+\pgfmath@count=\count456
+\pgfmath@box=\box61
+\pgfmath@toks=\toks35
+\pgfmath@stack@operand=\toks36
+\pgfmath@stack@operation=\toks37
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.basic.code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.trigonometric.code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.random.code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.comparison.code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.base.code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.round.code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.misc.code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathcalc.
+code.tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfloat
+.code.tex
+\c@pgfmathroundto@lastzeros=\count457
+))
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfint.code.
+tex)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+epoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen258
+\pgf@picmaxx=\dimen259
+\pgf@picminy=\dimen260
+\pgf@picmaxy=\dimen261
+\pgf@pathminx=\dimen262
+\pgf@pathmaxx=\dimen263
+\pgf@pathminy=\dimen264
+\pgf@pathmaxy=\dimen265
+\pgf@xx=\dimen266
+\pgf@xy=\dimen267
+\pgf@yx=\dimen268
+\pgf@yy=\dimen269
+\pgf@zx=\dimen270
+\pgf@zy=\dimen271
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+epathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen272
+\pgf@path@lasty=\dimen273
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+epathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen274
+\pgf@shorten@start@additional=\dimen275
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+escopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box62
+\pgf@hbox=\box63
+\pgf@layerbox@main=\box64
+\pgf@picture@serial@count=\count458
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+egraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen276
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+etransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen277
+\pgf@pt@y=\dimen278
+\pgf@pt@temp=\dimen279
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+equick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+eobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+epathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+earrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen280
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+eshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen281
+\pgf@sys@shading@range@num=\count459
+\pgf@shadingcount=\count460
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+eimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+eexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box65
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+elayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+etransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+epatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+erdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
+shapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box66
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
+plot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
+mp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen282
+\pgf@nodesepend=\dimen283
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
+mp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgffor.st
+y (C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/pgf/math/pgfmath.sty
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmath.code
+.tex))
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgffor.
+code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen284
+\pgffor@skip=\dimen285
+\pgffor@stack=\toks38
+\pgffor@toks=\toks39
+))
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
+aryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count461
+\pgfplotmarksize=\dimen286
+)
+\tikz@lastx=\dimen287
+\tikz@lasty=\dimen288
+\tikz@lastxsaved=\dimen289
+\tikz@lastysaved=\dimen290
+\tikz@lastmovetox=\dimen291
+\tikz@lastmovetoy=\dimen292
+\tikzleveldistance=\dimen293
+\tikzsiblingdistance=\dimen294
+\tikz@figbox=\box67
+\tikz@figbox@bg=\box68
+\tikz@tempbox=\box69
+\tikz@tempbox@bg=\box70
+\tikztreelevel=\count462
+\tikznumberofchildren=\count463
+\tikznumberofcurrentchild=\count464
+\tikz@fig@count=\count465
+
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
+matrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count466
+\pgfmatrixcurrentcolumn=\count467
+\pgf@matrix@numberofcolumns=\count468
+)
+\tikz@expandcount=\count469
+
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
+aryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen295
+\pgfarrowlength=\dimen296
+\pgfarrowwidth=\dimen297
+\pgfarrowlinewidth=\dimen298
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box71
+\pgf@layerboxsaved@background=\box72
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+z/libraries/tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/graphics/dvipsnam.def
 File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
-) (C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/footmisc/footmisc.sty
+)
+(C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/footmisc/footmisc.sty
 Package: footmisc 2025/05/09 v7.0b a miscellany of footnote facilities
-\FN@temptoken=\toks31
-\footnotemargin=\dimen189
+\FN@temptoken=\toks40
+\footnotemargin=\dimen299
 Package footmisc Info: Declaring symbol style bringhurst on input line 549.
 Package footmisc Info: Declaring symbol style chicago on input line 557.
 Package footmisc Info: Declaring symbol style wiley on input line 566.
@@ -781,7 +1096,7 @@ Package footmisc Info: Declaring symbol style lamport* on input line 597.
 Package footmisc Info: Declaring symbol style lamport*-robust on input line 618
 .
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 24.
+Package hyperref Info: Option `colorlinks' set `true' on input line 26.
 luaotfload | cache : Lookup cache loaded from C:/Users/berna/AppData/Local/MiKTe
 X/luatex-cache/generic/names/luaotfload-lookup-cache.luc.
 
@@ -815,47 +1130,48 @@ Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'ngerman'.
- (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.aux
+
+(c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.aux
 Package babel Info: 'ngerman' activates 'german' shorthands.
 (babel)             Reported on input line 9.
 )
 \openout1 = Main.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
 
 (C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count449
-\scratchdimen=\dimen190
-\scratchbox=\box60
-\nofMPsegments=\count450
-\nofMParguments=\count451
-\everyMPshowfont=\toks32
-\MPscratchCnt=\count452
-\MPscratchDim=\dimen191
-\MPnumerator=\count453
-\makeMPintoPDFobject=\count454
-\everyMPtoPDFconversion=\toks33
+\scratchcounter=\count470
+\scratchdimen=\dimen300
+\scratchbox=\box73
+\nofMPsegments=\count471
+\nofMParguments=\count472
+\everyMPshowfont=\toks41
+\MPscratchCnt=\count473
+\MPscratchDim=\dimen301
+\MPnumerator=\count474
+\makeMPintoPDFobject=\count475
+\everyMPtoPDFconversion=\toks42
 )
 (C:/Users/berna/AppData/Local/Programs/MiKTeX/tex/latex/epstopdf-pkg/epstopdf-b
 ase.sty
@@ -882,57 +1198,57 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup4
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 30.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 30.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 30.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 30.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 30.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 30.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 30.
-LaTeX Font Info:    Redeclaring math accent \check on input line 30.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 30.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 30.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \colon on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 30.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 30.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 30.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 32.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 32.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 32.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 32.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 32.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 32.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 32.
+LaTeX Font Info:    Redeclaring math accent \check on input line 32.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 32.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 32.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \colon on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 32.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 32.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 32.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 30.
+(Font)              `operators' in the math version `normal' on input line 32.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/Arial(0)/m/n on input line 30.
+(Font)                  OT1/cmr/m/n --> TU/Arial(0)/m/n on input line 32.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 30.
+(Font)              `operators' in the math version `bold' on input line 32.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/m/n on input line 30.
+(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/m/n on input line 32.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/m/n on input line 30.
+(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/m/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> TU/Arial(0)/m/it on input line 30.
+(Font)                  OT1/cmr/m/it --> TU/Arial(0)/m/it on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/b/n on input line 30.
+(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/b/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 30.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 30.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 32.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/b/n on input line 30.
+(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/b/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> TU/Arial(0)/b/it on input line 30.
+(Font)                  OT1/cmr/bx/it --> TU/Arial(0)/b/it on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 30.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 32.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 30.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 32.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -995,15 +1311,15 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'Main.bbl' found.
  (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.bbl)
-Package biblatex Info: Reference section=0 on input line 30.
-Package biblatex Info: Reference segment=0 on input line 30.
-Package hyperref Info: Link coloring ON on input line 30.
+Package biblatex Info: Reference section=0 on input line 32.
+Package biblatex Info: Reference segment=0 on input line 32.
+Package hyperref Info: Link coloring ON on input line 32.
 
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.out)
 (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.out)
-\@outlinefile=\write4
+\@outlinefile=\write5
 
-\openout4 = Main.out
+\openout5 = Main.out
 
 (./titelblatt.tex
 *geometry* verbose mode - [ newgeometry ] result:
@@ -1038,7 +1354,7 @@ Package hyperref Info: Link coloring ON on input line 30.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<chaff_icon.png, id=195, 513.92pt x 513.92pt>
+<chaff_icon.png, id=198, 513.92pt x 513.92pt>
 File: chaff_icon.png Graphic file (type png)
 <use chaff_icon.png>
 Package luatex.def Info: chaff_icon.png  used on input line 27.
@@ -1062,9 +1378,9 @@ warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
 
 
 ])
-\tf@toc=\write5
+\tf@toc=\write6
 
-\openout5 = Main.toc
+\openout6 = Main.toc
  (./abstract.tex
 LaTeX Font Info:    Font shape `TU/Arial(0)/m/sl' in size <12> not available
 (Font)              Font shape `TU/Arial(0)/m/it' tried instead on input line 1
@@ -1104,7 +1420,7 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 7.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 7.
-<client_server_architektur_black.png, id=289, 408.3255pt x 169.95496pt>
+<client_server_architektur_black.png, id=307, 408.3255pt x 169.95496pt>
 File: client_server_architektur_black.png Graphic file (type png)
 <use client_server_architektur_black.png>
 Package luatex.def Info: client_server_architektur_black.png  used on input lin
@@ -1136,7 +1452,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--25
 warning  (pdf backend): ignoring duplicate destination with the name 'figure.4.1
 '
 <./client_server_architektur_black.png>]
-<asymmetrische_verschluesselung.png, id=312, 529.98pt x 231.264pt>
+<asymmetrische_verschluesselung.png, id=330, 529.98pt x 231.264pt>
 File: asymmetrische_verschluesselung.png Graphic file (type png)
 <use asymmetrische_verschluesselung.png>
 Package luatex.def Info: asymmetrische_verschluesselung.png  used on input line
@@ -1150,48 +1466,73 @@ warning  (pdf backend): ignoring duplicate destination with the name 'table.4.1'
 
 ]
 Kapitel 5.
+[12
 
-Overfull \hbox (11.27995pt too wide) in paragraph at lines 18--18
+]
+Overfull \hbox (11.27995pt too wide) in paragraph at lines 26--26
 []\TU/Arial(0)/b/n/17.28 Das Si-cher-heits-pro-blem: Die Aus-sa-ge-kraft von Me-
 
  []
 
-) (./programm.tex [12
-
-] [13]
+) (./programm.tex [13]
 Kapitel 6.
 [14
 
 ] [15
 warning  (pdf backend): ignoring duplicate destination with the name 'table.6.1'
 
-] [16]
-Underfull \hbox (badness 4254) in paragraph at lines 121--125
+]
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 111.
+
+
+LaTeX Warning: Reference `tab:systemumgebung' on page 16 undefined on input lin
+e 153.
+
+[16
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.6.1
+'
+]
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <8> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 218.
+ [17
+warning  (pdf backend): ignoring duplicate destination with the name 'table.6.2'
+
+] [18
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.6.2
+'
+
+warning  (pdf backend): ignoring duplicate destination with the name 'table.6.3'
+
+]
+Underfull \hbox (badness 4254) in paragraph at lines 316--320
 \TU/Arial(0)/m/n/12 In \TU/lmtt/m/n/12 tkinter \TU/Arial(0)/m/n/12 läuft die ga
 n-ze Ober-flä-che in ei-ner ein-zi-gen Schlei-fe na-mens
  []
 
 
-Underfull \hbox (badness 1478) in paragraph at lines 121--125
+Underfull \hbox (badness 1478) in paragraph at lines 316--320
 \TU/lmtt/m/n/12 root.mainloop()\TU/Arial(0)/m/n/12 . Als wir an-fangs di-rekt da
 r-in auf Nach-rich-ten war-te-ten, fror
  []
 
-[17]
-Overfull \hbox (4.52524pt too wide) in paragraph at lines 128--134
-\TU/Arial(0)/m/n/12 trotz-dem nicht. Beim al-ler-ers-ten Kon-takt ver-trau-en wi
-r dem ers-ten öf-fent-li-chen Schlüs-
- []
+
+LaTeX Warning: Reference `fig:e2ee_ablauf' on page 19 undefined on input line 3
+26.
 
 
-Overfull \hbox (3.6893pt too wide) in paragraph at lines 128--134
-\TU/Arial(0)/m/n/12 sel, oh-ne ei-nen Fin-ger-ab-druck von Hand zu ver-glei-chen
-. Aus-ser-dem bleibt ein Fernet-
- []
+LaTeX Warning: Reference `tab:sicherheitsmodell' on page 19 undefined on input 
+line 328.
 
-) (./unsere_methadaten.tex [18]
+[19] [20
+warning  (pdf backend): ignoring duplicate destination with the name 'figure.6.3
+'
+]) (./unsere_methadaten.tex [21
+warning  (pdf backend): ignoring duplicate destination with the name 'table.6.4'
+
+]
 Kapitel 7.
-) (./reflexion.tex [19
+) (./reflexion.tex [22
 
 ]
 Kapitel 8.
@@ -1215,29 +1556,39 @@ Underfull \hbox (badness 10000) in paragraph at lines 4--1
 
  []
 
-[20
+[23
 
-] [21
+] [24
 warning  (pdf backend): ignoring duplicate destination with the name 'table.8.1'
 
 ]
 Kapitel 9.
-) (./fazit.tex [22
+) (./fazit.tex [25
 
 ]
 Kapitel 10.
-) [23
+) [26
 
 ]
-(c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.lof)
-\tf@lof=\write6
+(c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.lof
+Overfull \hbox (24.0593pt too wide) in paragraph at lines 11--11
+ [][] [][][]\TU/Arial(0)/m/n/12 Par-al-le-le Nach-rich-ten-ver-ar-bei-tung, Lock
+-Absicherung und Offline-Fallback 
+ []
 
-\openout6 = Main.lof
 
-[24
+Overfull \hbox (0.7136pt too wide) in paragraph at lines 12--12
+ [][] [][][]\TU/Arial(0)/m/n/12 Hy-bri-der Ende-zu-Ende-Schlüsselaustausch und Nach-rich-ten-ver-sand 
+ []
+
+)
+\tf@lof=\write7
+
+\openout7 = Main.lof
+ [27
 
 ]
-Overfull \hbox (40.15115pt too wide) in paragraph at lines 48--48
+Overfull \hbox (40.15115pt too wide) in paragraph at lines 50--50
 []\TU/Arial(0)/m/n/12 fh-drsdg. \TU/Arial(0)/m/it/12 How to ex-pand a frame in-s
 i-de a can-vas in tk-in-ter\TU/Arial(0)/m/n/12 . 2018. \TU/Arial(0)/m/sc/12 
 󰋼󰋹󰋳\TU/Arial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / stackoverflow
@@ -1245,46 +1596,51 @@ i-de a can-vas in tk-in-ter\TU/Arial(0)/m/n/12 . 2018. \TU/Arial(0)/m/sc/12
  []
 
 
-Overfull \hbox (23.93753pt too wide) in paragraph at lines 48--48
+Overfull \hbox (23.93753pt too wide) in paragraph at lines 50--50
 []\TU/Arial(0)/m/n/12 Ge-eks-f-or-Ge-eks. \TU/Arial(0)/m/it/12 Scrollable Frames
  in Tk-in-ter\TU/Arial(0)/m/n/12 . 2026. \TU/Arial(0)/m/sc/12 󰋼󰋹󰋳\TU/A
 rial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / www . geeksforgeeks .
  []
 
 
-Overfull \hbox (3.63367pt too wide) in paragraph at lines 48--48
+Overfull \hbox (3.63367pt too wide) in paragraph at lines 50--50
 \TU/lmtt/m/n/12 how - data - travels - under - the - hood - 7c16f6b2bf95$[][] \
 TU/Arial(0)/m/n/12 (be-sucht am 14. 10. 2026). 
  []
 
-[25
+[28
 
 ]
-Overfull \hbox (23.75676pt too wide) in paragraph at lines 48--48
+Overfull \hbox (23.75676pt too wide) in paragraph at lines 50--50
 []\TU/Arial(0)/m/n/12 OWASP Foun-da-ti-on. \TU/Arial(0)/m/it/12 Pass-word Sto-ra
 ge Cheat Sheet\TU/Arial(0)/m/n/12 . \TU/Arial(0)/m/sc/12 󰋼󰋹󰋳\TU/Arial(
 0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / cheatsheetseries .
  []
 
 
-Overfull \hbox (16.02963pt too wide) in paragraph at lines 48--48
+Overfull \hbox (16.02963pt too wide) in paragraph at lines 50--50
 [][]$\TU/lmtt/m/n/12 https : / / docs . python . org / 3 / library / sqlite3 . 
-html$[][] \TU/Arial(0)/m/n/12 (be-sucht am 20. 12. 2026). 
+html$[][] \TU/Arial(0)/m/n/12 (be-sucht am 23. 12. 2026). 
  []
 
-
-Overfull \hbox (29.07693pt too wide) in paragraph at lines 48--48
+[29]
+Overfull \hbox (29.07693pt too wide) in paragraph at lines 50--50
 []\TU/Arial(0)/m/n/12 ron roth-man. \TU/Arial(0)/m/it/12 Con-ver-ting epoch time
  in-to the da-te-time\TU/Arial(0)/m/n/12 . 2023. \TU/Arial(0)/m/sc/12 󰋼󰋹
 󰋳\TU/Arial(0)/m/n/12 : [][]$\TU/lmtt/m/n/12 https : / / stackoverflow .
  []
 
-[26] [27]
-(c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.aux)
+[30] (c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/build/Main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `Main.out' has not changed.
 (rerunfilecheck)             Checksum: C52A8A43FC6C6D2045195CCD4CBECA93;9477.
 Package logreq Info: Writing requests to 'Main.run.xml'.
@@ -1293,22 +1649,27 @@ Package logreq Info: Writing requests to 'Main.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 22961 strings out of 476081
- 125165,1648299 words of node,token memory allocated
- 954 words of node memory still in use:
-   4 hlist, 1 vlist, 1 rule, 10 glue, 3 kern, 1 glyph, 77 attribute, 65 glue_spe
-c, 40 attribute_list, 1 write, 30 pdf_action nodes
-   avail lists: 1:1,2:1462,3:602,4:266,5:311,6:129,7:12427,8:110,9:554,10:26,11:
-1306
- 44815 multiletter control sequences out of 65536+600000
- 67 fonts using 19669447 bytes
- 73i,12n,92p,2472b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/users/berna/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono12-
-regular.otf><C:/WINDOWS/Fonts/arialni.ttf><C:/WINDOWS/Fonts/arialbd.ttf><C:/WIND
-OWS/Fonts/arial.ttf>
-Output written on Main.pdf (28 pages, 744525 bytes).
+ 33385 strings out of 476081
+ 156462,1648299 words of node,token memory allocated
+ 1028 words of node memory still in use:
+   4 hlist, 1 vlist, 1 rule, 10 glue, 3 kern, 1 glyph, 89 attribute, 66 glue_spe
+c, 46 attribute_list, 2 write, 35 pdf_action nodes
+   avail lists: 1:5,2:3076,3:1326,4:259,5:304,6:133,7:12908,8:110,9:768,10:26,11
+:1226
+ 54874 multiletter control sequences out of 65536+600000
+ 79 fonts using 21222407 bytes
+ 83i,12n,100p,2472b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/users/berna/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono10-
+regular.otf><c:/users/berna/appdata/local/programs/miktex/fonts/opentype/public/
+lm/lmmono8-regular.otf><c:/users/berna/appdata/local/programs/miktex/fonts/opent
+ype/public/lm/lmmonolt10-bold.otf><c:/users/berna/appdata/local/programs/miktex/
+fonts/opentype/public/lm/lmsans8-regular.otf><c:/users/berna/appdata/local/progr
+ams/miktex/fonts/opentype/public/lm/lmsans10-bold.otf><c:/users/berna/appdata/lo
+cal/programs/miktex/fonts/opentype/public/lm/lmmono12-regular.otf><C:/WINDOWS/Fo
+nts/arialni.ttf><C:/WINDOWS/Fonts/arialbd.ttf><C:/WINDOWS/Fonts/arial.ttf>
+Output written on Main.pdf (31 pages, 805715 bytes).
 
-PDF statistics: 562 PDF objects out of 1000 (max. 8388607)
- 122 named destinations out of 1000 (max. 1048576)
- 385 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 668 PDF objects out of 1000 (max. 8388607)
+ 139 named destinations out of 1000 (max. 1048576)
+ 400 words of extra memory for PDF output out of 10000 (max. 100000000)
 

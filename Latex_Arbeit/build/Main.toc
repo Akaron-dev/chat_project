@@ -12,7 +12,7 @@
 \contentsline {chapter}{\numberline {5}Die Metadaten}{12}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Begriffsbestimmung und Klassifikation}{12}{section.5.1}%
 \contentsline {subsection}{\numberline {5.1.1}Inhaltsdaten versus Metadaten}{12}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {5.1.2}Dimensionen von Metadaten}{13}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.2}Dimensionen von Metadaten}{12}{subsection.5.1.2}%
 \contentsline {section}{\numberline {5.2}Entstehung von Metadaten im Netzwerk}{13}{section.5.2}%
 \contentsline {subsection}{\numberline {5.2.1}Metadaten auf Protokollebene (Transport \& IP)}{13}{subsection.5.2.1}%
 \contentsline {subsection}{\numberline {5.2.2}Metadaten auf Anwendungsebene}{13}{subsection.5.2.2}%
@@ -36,16 +36,16 @@
 \contentsline {section}{\numberline {6.3}Server-Side: Das Backend}{16}{section.6.3}%
 \contentsline {subsection}{\numberline {6.3.1}Netzwerk und Verbindungsmanagement}{16}{subsection.6.3.1}%
 \contentsline {subsection}{\numberline {6.3.2}Datenpersistenz und Datenbank}{17}{subsection.6.3.2}%
-\contentsline {subsection}{\numberline {6.3.3}Sicherheit und Authentifizierung auf Serverseite}{17}{subsection.6.3.3}%
-\contentsline {section}{\numberline {6.4}Client-Side: Benutzeroberfläche und Client-Logik}{17}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}Verbindungsaufbau}{17}{subsection.6.4.1}%
-\contentsline {subsection}{\numberline {6.4.2}Asynchrone Nachrichtenverarbeitung}{18}{subsection.6.4.2}%
-\contentsline {subsection}{\numberline {6.4.3}Kryptographie und Datenintegrität}{18}{subsection.6.4.3}%
-\contentsline {section}{\numberline {6.5}Zusammenfassung}{18}{section.6.5}%
-\contentsline {chapter}{\numberline {7}Metadaten in unserem Programm}{19}{chapter.7}%
-\contentsline {chapter}{\numberline {8}Reflexion}{20}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Methodik und Vorgehensweise}{20}{section.8.1}%
-\contentsline {chapter}{\numberline {9}Future Work}{22}{chapter.9}%
-\contentsline {chapter}{\numberline {10}Fazit}{23}{chapter.10}%
-\contentsline {chapter}{Abbildungsverzeichnis}{24}{chapter*.4}%
-\contentsline {chapter}{Quellenverzeichnis}{25}{chapter*.5}%
+\contentsline {subsection}{\numberline {6.3.3}Sicherheit und Authentifizierung auf Serverseite}{19}{subsection.6.3.3}%
+\contentsline {section}{\numberline {6.4}Client-Side: Benutzeroberfläche und Client-Logik}{19}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Verbindungsaufbau}{19}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Asynchrone Nachrichtenverarbeitung}{19}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}Kryptographie und Datenintegrität}{20}{subsection.6.4.3}%
+\contentsline {section}{\numberline {6.5}Zusammenfassung}{21}{section.6.5}%
+\contentsline {chapter}{\numberline {7}Metadaten in unserem Programm}{22}{chapter.7}%
+\contentsline {chapter}{\numberline {8}Reflexion}{23}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Methodik und Vorgehensweise}{23}{section.8.1}%
+\contentsline {chapter}{\numberline {9}Future Work}{25}{chapter.9}%
+\contentsline {chapter}{\numberline {10}Fazit}{26}{chapter.10}%
+\contentsline {chapter}{Abbildungsverzeichnis}{27}{chapter*.4}%
+\contentsline {chapter}{Quellenverzeichnis}{28}{chapter*.5}%

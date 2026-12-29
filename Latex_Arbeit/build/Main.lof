@@ -7,6 +7,9 @@
 \contentsline {figure}{\numberline {4.2}{\ignorespaces Prinzip der asymmetrischen Verschlüsselung}}{10}{figure.4.2}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Verbindungsweg vom Client über Tailscale-Funnel zum Heimserver}}{16}{figure.6.1}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Parallele Nachrichtenverarbeitung, Lock-Absicherung und Offline-Fallback im Server}}{18}{figure.6.2}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Hybrider Ende-zu-Ende-Schlüsselaustausch und Nachrichtenversand über Code 200}}{20}{figure.6.3}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
