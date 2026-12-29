@@ -1,14 +1,3 @@
-\begingroup
-\makeatletter
-\renewcommand\section{\@startsection{section}{1}{\z@}%
-  {-2.5ex \@plus -0.6ex \@minus -.2ex}%
-  {1.3ex \@plus .2ex}%
-  {\normalfont\Large\bfseries}}
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
-  {-2.2ex \@plus -0.6ex \@minus -.2ex}%
-  {0.9ex \@plus .2ex}%
-  {\normalfont\large\bfseries}}
-\makeatother
 \chapter{Unser Programm}\label{chap:programm}
 In diesem Kapitel erklären wir, wie unser selbst programmierter Messenger Chaff aufgebaut ist und wie die einzelnen Teile zusammenspielen. Zuerst geben wir einen
 Überblick über die Architektur und unser Nachrichtenprotokoll, danach beschreiben wir unseren Server sowie die Funktionsweise des Clients.
@@ -38,7 +27,7 @@ wird es entpackt und in die einzelnen Bestandteile aufgeteilt. Da es sich in die
 notwendigen Informationen und leitet sie weiter. Falls der Empfänger nicht erreichbar sein sollte, wird die Nachricht vorerst auf dem Server 
 gespeichert, bis sich der Empfänger das nächste Mal mit dem Server verbindet, woraufhin die Nachricht zugestellt wird.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Übersicht der anwendungsspezifischen Protokoll-Codes (Client an Server)}
     \label{tab:protokoll_codes}
@@ -74,7 +63,7 @@ Router nach aussen hin geschlossen, sodass die eigentliche Heim-IP nicht offenge
 Im Betrieb ist der Server kaum ausgelastet, da er nichts entschlüsseln muss, sondern einfach Nachrichten weiterleitet. Einzig das Passwort-Hashing bei Registrierung, Login und Passwortänderung benötigt 
 kurz etwas CPU-Leistung.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}[
         x=1cm, y=1cm,
@@ -96,30 +85,30 @@ kurz etwas CPU-Leistung.
         }
     ]
         % Zonen
-        \draw[zone, fill=black!2] (0.0, 0.30) rectangle (3.70, 3.15);
-        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (1.85, 3.04) {Client (Windows)};
+        \draw[zone, fill=black!2] (0.0, 0.30) rectangle (3.55, 3.18);
+        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (1.775, 3.07) {Client (Windows)};
 
-        \draw[zone] (5.40, 0.30) rectangle (8.90, 3.15);
-        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (7.15, 3.04) {Tailscale-Funnel};
+        \draw[zone] (5.60, 0.30) rectangle (9.00, 3.18);
+        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (7.30, 3.07) {Tailscale-Funnel};
 
-        \draw[zone] (10.60, 0.30) rectangle (14.80, 3.15);
-        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (12.70, 3.04) {Heimnetz};
-        \node[anchor=north, font=\sffamily\tiny, text=black!60] at (12.70, 2.74) {Router ohne Portfreigabe};
+        \draw[zone] (11.05, 0.30) rectangle (15.05, 3.18);
+        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (13.05, 3.07) {Heimnetz};
+        \node[anchor=north, font=\sffamily\tiny, text=black!60] at (13.05, 2.76) {Router ohne Portfreigabe};
 
         % Innenboxen
-        \node[box, text width=3.0cm, minimum height=1.50cm] (client) at (1.85, 1.40) {
+        \node[box, text width=2.85cm, minimum height=1.42cm] (client) at (1.775, 1.40) {
             \textbf{\texttt{Chaff.exe}}\\[3pt]
             \scriptsize E2EE (RSA + Fernet)\\
             \scriptsize NDJSON + TLS-Client
         };
 
-        \node[box, text width=2.8cm, minimum height=1.50cm] (funnel) at (7.15, 1.40) {
+        \node[box, text width=2.70cm, minimum height=1.42cm] (funnel) at (7.30, 1.40) {
             \textbf{Feste Domain}\\[3pt]
             \scriptsize \texttt{*.ts.net}\\
             \scriptsize TLS-Terminierung
         };
 
-        \node[box, text width=3.4cm, minimum height=1.50cm] (server) at (12.70, 1.40) {
+        \node[box, text width=3.30cm, minimum height=1.42cm] (server) at (13.05, 1.40) {
             \textbf{Heimserver}\\[-1pt]
             \textbf{(Ubuntu)}\\[2pt]
             \scriptsize \texttt{socket\_server.py}\\
@@ -127,21 +116,21 @@ kurz etwas CPU-Leistung.
         };
 
         % Verbindungspfeile
-        \draw[arr] (3.70, 1.40) -- node[above=2pt, font=\sffamily\scriptsize\bfseries] {TCP + TLS}
-            node[below=2pt, font=\sffamily\tiny, align=center] {Port 443\\(NDJSON)} (5.40, 1.40);
+        \draw[arr] (3.55, 1.40) -- node[above=2pt, font=\sffamily\scriptsize\bfseries] {TCP + TLS}
+            node[below=2pt, font=\sffamily\tiny, align=center] {Port 443\\(NDJSON)} (5.60, 1.40);
 
-        \draw[arr] (8.90, 1.40) -- node[above=2pt, font=\sffamily\scriptsize\bfseries] {TCP (lokal)}
-            node[below=2pt, font=\sffamily\tiny, align=center] {Port 7567\\(NDJSON)} (10.60, 1.40);
+        \draw[arr] (9.00, 1.40) -- node[above=2pt, font=\sffamily\scriptsize\bfseries] {TCP (lokal)}
+            node[below=2pt, font=\sffamily\tiny, align=center] {Port 7567\\(NDJSON)} (11.05, 1.40);
 
         % Verschluesselungs-Ebenen unten
-        \draw[darr] (1.85, -0.25) -- (7.15, -0.25);
-        \draw[black!45, densely dotted] (1.85, 0.30) -- (1.85, -1.00);
-        \draw[black!45, densely dotted] (7.15, 0.30) -- (7.15, -0.35);
-        \node[fill=white, inner xsep=4pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (4.50, -0.25) {TLS bis zum Tunnel};
+        \draw[darr] (1.775, -0.22) -- (7.30, -0.22);
+        \draw[black!45, densely dotted] (1.775, 0.30) -- (1.775, -0.95);
+        \draw[black!45, densely dotted] (7.30, 0.30) -- (7.30, -0.32);
+        \node[fill=white, inner xsep=4pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (4.5375, -0.22) {TLS bis zum Tunnel};
 
-        \draw[darr] (1.85, -0.88) -- (12.70, -0.88);
-        \draw[black!45, densely dotted] (12.70, 0.30) -- (12.70, -1.00);
-        \node[fill=white, inner xsep=5pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (7.275, -0.88) {Ende-zu-Ende-Verschlüsselung (Inhalt für Tunnel \& Server unlesbar)};
+        \draw[darr] (1.775, -0.82) -- (13.05, -0.82);
+        \draw[black!45, densely dotted] (13.05, 0.30) -- (13.05, -0.95);
+        \node[fill=white, inner xsep=5pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (7.4125, -0.82) {Ende-zu-Ende-Verschlüsselung (Inhalt für Tunnel \& Server unlesbar)};
     \end{tikzpicture}
     \caption{Verbindungsweg vom Client über Tailscale-Funnel zum Heimserver}
     \label{fig:netzwerk_architektur}
@@ -152,7 +141,7 @@ wir schon einige Erfahrungen haben. Die grundsätzlichen Vorteile von Python kö
 einiges an Arbeit sparen. Extern brauchen wir nur \texttt{bcrypt} und \texttt{cryptography}. Für Windows packen wir den Client mit PyInstaller~\cite{pyinstaller_docs} und Inno Setup in einen Installer 
 ohne Admin-Rechte. Die ausführbare Datei heisst dann \texttt{Chaff.exe}, die Nutzerdaten befinden sich unter \texttt{\%LOCALAPPDATA\%\textbackslash Chaff}. Tabelle~\ref{tab:systemumgebung} fasst die Betriebs- und Entwicklungsumgebung von Server und Client zusammen.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Übersicht der Server- und Client-Betriebsumgebung}
     \label{tab:systemumgebung}
@@ -182,7 +171,6 @@ ohne Admin-Rechte. Die ausführbare Datei heisst dann \texttt{Chaff.exe}, die Nu
 \section{Server-Side: Das Backend}
 
 \subsection{Netzwerk und Verbindungsmanagement}
-\enlargethispage{1.2\baselineskip}
 In \texttt{socket\_server.py} startet \texttt{run\_server} für jede neue Verbindung einen eigenen Thread mit \texttt{handle\_client}. So können viele Personen gleichzeitig schreiben, 
 und am Schluss enden die Threads von selbst. Das parallele Schreiben war beim Programmieren der kniffligste Teil. Jede Verbindung liegt deshalb in einem \texttt{ClientConn}-Objekt mit 
 eigenem Schreib-Lock. Falls zwei Benutzer gleichzeitig an denselben Empfänger schreiben, landen ihre JSON-Zeilen so sauber nacheinander auf dem Socket und vermischen 
@@ -192,7 +180,7 @@ gegenseitig blockieren. Beim Login achten wir zudem auf eine feste Reihenfolge: 
 garantieren, dass die Login-Antwort samt Offline-Nachrichten vor jeder neuen Live-Nachricht eintrifft. Falls das direkte Weiterleiten trotzdem abbricht, wird die tote Verbindung aus der Liste
 entfernt und die Nachricht wandert in die Datenbank.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}[
         x=1cm, y=1cm,
@@ -214,23 +202,23 @@ entfernt und die Nachricht wandert in die Datenbank.
         }
     ]
         % Linke Zone: run_server()
-        \draw[zone] (0.0, 0.55) rectangle (3.60, 4.30);
+        \draw[zone] (0.0, 0.35) rectangle (3.60, 4.30);
         \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (1.80, 4.18) {\texttt{run\_server()}};
 
-        \node[box, text width=2.85cm, minimum height=1.05cm] (ta) at (1.80, 2.98) {
+        \node[box, text width=2.85cm, minimum height=1.05cm] (ta) at (1.80, 3.00) {
             \textbf{Thread A}\\[1pt]
             \scriptsize \texttt{handle\_client}\\
             \tiny sendet an Empfänger X
         };
 
-        \node[box, text width=2.85cm, minimum height=1.05cm] (tb) at (1.80, 1.48) {
+        \node[box, text width=2.85cm, minimum height=1.05cm] (tb) at (1.80, 1.35) {
             \textbf{Thread B}\\[1pt]
             \scriptsize \texttt{handle\_client}\\
             \tiny sendet an Empfänger X
         };
 
         % Mitte: active_clients
-        \node[box, text width=3.55cm, minimum height=1.70cm] (ac) at (6.45, 2.23) {
+        \node[box, text width=3.55cm, minimum height=1.70cm] (ac) at (6.45, 2.25) {
             \textbf{\texttt{active\_clients}}\\[3pt]
             \scriptsize geschützt durch\\
             \scriptsize \texttt{active\_clients\_lock}\\[3pt]
@@ -238,31 +226,31 @@ entfernt und die Nachricht wandert in die Datenbank.
         };
 
         % Rechts oben: ClientConn
-        \node[box, text width=4.3cm, minimum height=1.30cm] (cc) at (12.45, 3.55) {
+        \node[box, text width=4.30cm, minimum height=1.22cm] (cc) at (12.45, 3.72) {
             \textbf{\texttt{ClientConn} (Empfänger X)}\\[2pt]
             \scriptsize Schreib-Lock (\texttt{conn.lock})\\
             \scriptsize NDJSON seriell auf Socket
         };
 
         % Rechts unten: data.db
-        \node[graybox, text width=4.3cm, minimum height=1.30cm] (db) at (12.45, 1.00) {
+        \node[graybox, text width=4.30cm, minimum height=1.22cm] (db) at (12.45, 0.88) {
             \textbf{\texttt{data.db} (SQLite)}\\[2pt]
             \scriptsize Tabelle \texttt{messages}\\
             \scriptsize Zustellung beim nächsten Login
         };
 
         % Pfeile
-        \draw[arr] (ta.east) -- (ac.west |- 0, 2.55);
-        \draw[arr] (tb.east) -- (ac.west |- 0, 1.91);
+        \draw[arr] (ta.east) -- (ac.west |- 0, 2.60);
+        \draw[arr] (tb.east) -- (ac.west |- 0, 1.90);
 
-        \draw[arr] (ac.east |- 0, 2.65) -- (9.15, 2.65) |- node[pos=0.75, above=1.5pt, font=\sffamily\scriptsize\bfseries] {online} (cc.west);
+        \draw[arr] (ac.east |- 0, 2.70) -- (9.15, 2.70) |- node[pos=0.75, above=1.5pt, font=\sffamily\scriptsize\bfseries] {online} (cc.west);
         \draw[arr] (ac.east |- 0, 1.80) -- (9.15, 1.80) |- node[pos=0.75, below=1.5pt, font=\sffamily\scriptsize\bfseries] {offline} (db.west);
 
         % Fallback-Pfeil
         \draw[arr, dashed] (cc.south) -- node[midway, fill=white, inner xsep=3pt, inner ysep=1.5pt, font=\sffamily\tiny, align=center] {\textbf{Sendefehler}\\Conn entfernen} (db.north);
 
         % Hinweisbox unten
-        \node[draw=black!50, dashed, rounded corners=4pt, fill=black!3, text width=14.35cm, align=center, inner sep=5pt, font=\sffamily\scriptsize] at (7.4, -0.22) {
+        \node[draw=black!50, dashed, rounded corners=4pt, fill=black!3, text width=14.42cm, align=center, inner sep=5pt, font=\sffamily\scriptsize] at (7.39, -0.35) {
             \textbf{Login-Reihenfolge:} Zuerst \texttt{conn.lock}, darin kurz \texttt{active\_clients\_lock};\\veraltete Verbindung erst ausserhalb aller Locks schliessen.
         };
     \end{tikzpicture}
@@ -276,7 +264,7 @@ Zugriffe ab. Die Tabelle \texttt{users} speichert UID, Passwort-Hash und Sitzung
 Die Offline-Nachrichten werden erst gelöscht, wenn der Client sie über Code 201 quittiert. Gelöscht wird in 500er-Blöcken und nur für die eigene UID. Alle SQL-Abfragen nutzen Platzhalter, um SQL-Injection vorzubeugen. Bei dieser 
 Angriffsmethode werden manipulierte Datenbankbefehle eingeschleust. Tabelle~\ref{tab:db_server} zeigt den Aufbau der beiden Tabellen in \texttt{data.db}.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Tabellenstruktur der Server-Datenbank \texttt{data.db}}
     \label{tab:db_server}
@@ -293,6 +281,7 @@ Angriffsmethode werden manipulierte Datenbankbefehle eingeschleust. Tabelle~\ref
     \end{tabularx}
 \end{table}
 
+\clearpage
 \subsection{Sicherheit und Authentifizierung auf Serverseite}
 In \texttt{account\_handling.py} vergibt der Server bei der Registrierung eine zufällige UID und hasht das Passwort mit \texttt{bcrypt}~\cite{provos1999bcrypt}. Dieses Verfahren ergänzt automatisch einen Salt, 
 eine zufällige Zeichenfolge, die vor dem Hashen angefügt wird, damit identische Passwörter unterschiedliche Hashes ergeben, und bremst das Durchprobieren durch absichtlich langsame Berechnung aus, wie es auch 
@@ -311,6 +300,7 @@ sind somit nur durch das Windows-Benutzerkonto geschützt. Nach dem Login öffne
 laden wir in Seiten zu je 60 Nachrichten, und Texte derselben Person innerhalb von 180 Sekunden werden zusammengefasst. Beim Ausloggen sendet \texttt{disconnect()} Code 100, räumt den Speicher frei und löscht 
 \texttt{session.json}.
 
+\clearpage
 \subsection{Asynchrone Nachrichtenverarbeitung}
 {\emergencystretch=3em
 In \texttt{tkinter} läuft die ganze Oberfläche in einer einzigen Schleife namens \texttt{root.mainloop()}. Als wir anfangs direkt darin auf Nachrichten warteten, fror das Fenster einfach ein, sobald man etwas 
@@ -327,10 +317,11 @@ RSA-Schlüssel, erstellt er zuerst einen neuen Chat-Schlüssel. Fehlt beides, wa
 Schutz trotzdem nicht. Beim allerersten Kontakt vertrauen wir dem ersten öffentlichen Schlüssel, ohne einen Fingerabdruck von Hand zu vergleichen. Ausserdem bleibt ein Fernet-Schlüssel bis zum nächsten Rekey aktiv, 
 es gibt also kein Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{client\_<uid>.db} samt privatem Schlüssel und Chatverlauf zudem unverschlüsselt im Benutzerordner. Tabelle~\ref{tab:sicherheitsmodell} fasst die umgesetzten Schutzmassnahmen und verbleibenden Grenzen zusammen.
 
-\begin{figure}[htbp]
+{\setlength{\intextsep}{5pt}
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}[
-        x=1cm, y=1cm,
+        x=1cm, y=0.73cm,
         font=\sffamily\footnotesize,
         hdr/.style={
             draw=black!75, rounded corners=4pt, fill=black!5,
@@ -356,9 +347,9 @@ es gibt also kein Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{client
         \node[hdr] (cb) at (12.6, 7.65) {\textbf{Client B}};
 
         % Lebenslinien
-        \draw[dashed, black!45, line width=0.6pt] (ca.south) -- (2.2, 0.72);
-        \draw[dashed, black!45, line width=0.6pt] (sv.south) -- (7.4, 0.72);
-        \draw[dashed, black!45, line width=0.6pt] (cb.south) -- (12.6, 0.72);
+        \draw[dashed, black!45, line width=0.6pt] (ca.south) -- (2.2, 0.16);
+        \draw[dashed, black!45, line width=0.6pt] (sv.south) -- (7.4, 0.16);
+        \draw[dashed, black!45, line width=0.6pt] (cb.south) -- (12.6, 0.16);
 
         % Schritt 1
         \node[act, text width=3.9cm] at (2.2, 6.55) {1. Nachricht puffern\\(\texttt{pending\_messages})};
@@ -394,10 +385,10 @@ es gibt also kein Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{client
         \node[lbl, above=1.5pt] at (7.4, 1.28) {7. \texttt{chat\_msg} (Fernet-Ciphertext, integritätsgeschützt)};
 
         % Schritt 8
-        \node[act, text width=3.7cm] at (12.6, 0.72) {8. Nachricht mit Fernet-Schlüssel entschlüsseln};
+        \node[act, text width=3.7cm] at (12.6, 0.56) {8. Nachricht mit Fernet-Schlüssel entschlüsseln};
 
         % Hinweiskasten
-        \node[draw=black!50, dashed, rounded corners=4pt, fill=black!3, text width=14.35cm, align=center, inner sep=4.5pt, font=\sffamily\scriptsize] at (7.4, -0.18) {
+        \node[draw=black!50, dashed, rounded corners=4pt, fill=black!3, text width=14.35cm, align=center, inner sep=4.5pt, font=\sffamily\scriptsize] at (7.4, -0.58) {
             \textbf{Hinweis:} Erzeugen beide Clients gleichzeitig einen Schlüssel, entscheidet \texttt{(key\_epoch, from\_uid)} deterministisch. Der Server sieht nur Metadaten und verschlüsselte Inhalte.
         };
     \end{tikzpicture}
@@ -409,30 +400,30 @@ es gibt also kein Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{client
     \centering
     \caption{Übersicht der Sicherheitsmassnahmen und bekannten Grenzen von Chaff}
     \label{tab:sicherheitsmodell}
-    \vspace{0.4em}
-    \small
+    \vspace{0.3em}
+    \footnotesize
     \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
         \toprule
         \textbf{Ebene / Bereich} & \textbf{Umsetzung in Chaff} & \textbf{Bekannte Grenze / Restrisiko} \\
         \midrule
         Transportweg & TLS auf Port 443 bis zum Tailscale-Funnel & Lokale Weiterleitung im Heimnetz auf Port 7567 ohne TLS \\
-        \addlinespace[4pt]
+        \addlinespace[2pt]
         Nachrichteninhalt & Hybride E2EE mit RSA-2048-OAEP und Fernet (integritätsgeschützt) & Trust-on-First-Use (kein manueller Fingerabdruck-Vergleich), kein Perfect Forward Secrecy \\
-        \addlinespace[4pt]
+        \addlinespace[2pt]
         Passwörter (Server) & \texttt{bcrypt}-Hashing mit automatischem Salt; keine Passwörter in Logs & Keine Begrenzung von Login-Versuchen (kein Rate-Limiting) \\
-        \addlinespace[4pt]
+        \addlinespace[2pt]
         Sitzung \& Konten & Sitzungsschlüssel bei Code 200 und 201 geprüft und in Logs verschleiert & \texttt{random.randint} statt \texttt{secrets}, keine Kollisionsprüfung, Code 100 serverseitig ungeprüft \\
-        \addlinespace[4pt]
+        \addlinespace[2pt]
         Lokaler Speicher & Trennung pro Windows-Benutzerkonto unter \texttt{\%LOCALAPPDATA\%\textbackslash\allowbreak Chaff} & \texttt{session.json} und \texttt{client\_<uid>.db} (inkl. privatem Schlüssel und Chats) lokal unverschlüsselt \\
-        \addlinespace[4pt]
+        \addlinespace[2pt]
         Metadaten (Server) & Keine Speicherung von Klartext oder öffentlichen Schlüsseln & Absender, Empfänger, Zeitstempel und Paketgrösse bleiben für den Server sichtbar \\
         \bottomrule
     \end{tabularx}
 \end{table}
+}
 
 \section{Zusammenfassung}
 Am Ende haben wir mit Chaff einen funktionierenden Messenger gebaut, der kaum externe Pakete braucht und Chat-Inhalte vor dem eigenen Server versteckt. Am meisten Arbeit steckte gar nicht im Senden von Text, sondern 
 in parallelen Zugriffen auf dem Server, einer flüssigen Oberfläche und dem selbstheilenden Schlüsselaustausch. Auch die eigenen Tests haben uns dabei oft überrascht, weil Fehler wie blockierte Fenster erst im 
 Zusammenspiel mehrerer Clients auftauchten. Für die Zustellung sieht der Server aber trotz Verschlüsselung weiterhin, wer wem wann schreibt und wie gross ein Paket ist. Genau diese Spuren untersuchen wir im nächsten 
-Kapitel.\par
-\endgroup
+Kapitel.
