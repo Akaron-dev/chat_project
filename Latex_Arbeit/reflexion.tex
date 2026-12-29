@@ -1,1 +1,28 @@
 \chapter{Reflexion}\label{chap:reflexion}
+\section{Methodik und Vorgehensweise}
+
+Um den Überblick über unsere Arbeit und unseren Vortschritt zu behalten, führten wir ein gemeinsames Arbeitsjournal, in dem wir investierte Zeit, erledigte Aufgaben und aufgetretene Probleme festhielten. Insgesamt kamen über 200 Stunden Arbeit zusammen.
+\\\\
+Unser zeitlicher Ablauf war stark von den Schulferien geprägt. Bereits im Oktober 2025 richteten wir unseren Linux-Server ein, im März 2026 folgte das Konzept für die Maturitätsarbeit. Mit dem eigentlichen Programmieren startete Tim Anfang August in den Sommerferien mit einem ersten Prototypen. Danach passierte wegen Alltagsstress und schlichtem Vergessen bis zu den Herbstferien kaum etwas. Ab September lief das Projekt wieder an: Mitte September konnten erstmals Nachrichten versendet und empfangen werden, und Ende September begann ich mit der Planung der grafischen Oberfläche. In den Herbstferien entstand schliesslich ein grosser Teil des GUI-Grundgerüsts, des LaTeX-Dokuments und der ersten Theoriekapitel, sodass wir am 19.~Oktober das Probekapitel abgeben konnten. Bis Ende November folgte wieder eine eher ruhigere Phase mit einzelnen Korrekturen, der Verschlüsselung und Tailscale Funnel, bevor im Dezember und vor allem in den Weihnachtsferien der Endspurt stattfand: Das Backend war am 22.~Dezember fertig, das Frontend am 24.~Dezember, und zwischen dem 25.~und 28.~Dezember konzentrierten wir uns intensiv auf die letzten Texte.
+\\\\
+Eine gemeinsame To-Do-Liste führten wir nicht. Stattdessen hatten wir beide eigene und sprachen uns sofort ab sobald ein Problem oder eine Unsicherheit auftrat. Der Programmcode und das LaTeX-Dokument ist auf einem GitHub Repository gespeichert. Dies Ermöglicht, dass wir gleichzeitig daran arbeiten können ohne uns gegenseitig in de weg zu kommen. Wir arbeiteten beide in VS~Code. Für kurze Absprachen zum Beispiel welche Funktionen das Frontend vom Backend benötigt, nutzten wir ironischerweise einen eigenen WhatsApp-Chat. Falls wir etwas längeres besprechen mussten sassen wir in einem Discord call oder nach der Schule zusammen.
+\\\\
+Wir haben den ablauf beim Programmieren so gestaltet, dass jeder teil nicht von einem Nächsten abhängt, damit wir alles sofort testen konnten. Zuerst haben wir das Senden und Empfangen von Nachrichten in einem Terminal Programmiert. Weitere Funktionen wie die Verschlüsselung kamen erst danach hinzu. Getestet wurde zuerst lokal mit zwei Clients auf demselben Gerät. Sobald wie möglich haben wir aber unser Programm auf den Server hochgeladen um dort viel weniger aufwendig alles zu testen. Um den Installer und die \texttt{.exe}-Datei zu überprüfen führten wir zwei Tests auf Geräten von anderen durch.
+\\\\
+Unsere Arbeitsteilung war von Anfang an klar geregelt:
+\begin{table}[htbp]
+    \centering
+    \caption{Arbeitsteilung des Projekts}
+    \label{tab:arbeitsteilung}
+    \begin{tabular}{p{0.44\textwidth} p{0.44\textwidth}}
+        \toprule
+        \textbf{Tim} & \textbf{Bernard} \\
+        \midrule
+        Backend (Server-Logik) & Frontend (\textit{tkinter}/\textit{ttk}) \\
+        Verschlüsselung & \texttt{.exe}-Datei und Installer \\
+        Tailscale Funnel & Finalisierung des Logos \\
+        & LaTeX-Grundgerüst \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+Rückblickend funktionierte unsere eher lockere Arbeitsweise sehr gut, auch wenn wir einen Grossteil der Arbeit in den Ferien machten. Mit einem klareren Zeitplan, hätten wir jedoch schneller gemerkt, wie knapp die Zeit am Ende für weitere Schritte werden würde.

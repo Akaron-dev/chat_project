@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  28 DEC 2026 17:26
+This is LuaHBTeX, Version 1.24.0 (MiKTeX 25.12) (format=lualatex 2026.8.20)  29 DEC 2026 11:04
  restricted system commands enabled.
  file:line:error style messages enabled.
 **c:/Users/berna/Documents/GitHub/chat_project/Latex_Arbeit/Main.tex
@@ -1038,7 +1038,7 @@ Package hyperref Info: Link coloring ON on input line 30.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<chaff_icon.png, id=191, 513.92pt x 513.92pt>
+<chaff_icon.png, id=195, 513.92pt x 513.92pt>
 File: chaff_icon.png Graphic file (type png)
 <use chaff_icon.png>
 Package luatex.def Info: chaff_icon.png  used on input line 27.
@@ -1104,7 +1104,7 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 7.
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 7.
-<client_server_architektur_black.png, id=284, 408.3255pt x 169.95496pt>
+<client_server_architektur_black.png, id=289, 408.3255pt x 169.95496pt>
 File: client_server_architektur_black.png Graphic file (type png)
 <use client_server_architektur_black.png>
 Package luatex.def Info: client_server_architektur_black.png  used on input lin
@@ -1136,7 +1136,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--25
 warning  (pdf backend): ignoring duplicate destination with the name 'figure.4.1
 '
 <./client_server_architektur_black.png>]
-<asymmetrische_verschluesselung.png, id=307, 529.98pt x 231.264pt>
+<asymmetrische_verschluesselung.png, id=312, 529.98pt x 231.264pt>
 File: asymmetrische_verschluesselung.png Graphic file (type png)
 <use asymmetrische_verschluesselung.png>
 Package luatex.def Info: asymmetrische_verschluesselung.png  used on input line
@@ -1165,38 +1165,60 @@ Kapitel 6.
 ] [15
 warning  (pdf backend): ignoring duplicate destination with the name 'table.6.1'
 
-] [16] [17]
-Overfull \hbox (28.93039pt too wide) in paragraph at lines 108--113
+] [16]
+Underfull \hbox (badness 4254) in paragraph at lines 121--125
 \TU/Arial(0)/m/n/12 In \TU/lmtt/m/n/12 tkinter \TU/Arial(0)/m/n/12 läuft die ga
-n-ze Ober-flä-che in ei-ner ein-zi-gen Schlei-fe na-mens \TU/lmtt/m/n/12 root.m
-ainloop()\TU/Arial(0)/m/n/12 .
+n-ze Ober-flä-che in ei-ner ein-zi-gen Schlei-fe na-mens
  []
 
 
-Overfull \hbox (3.44125pt too wide) in paragraph at lines 108--113
-\TU/Arial(0)/m/n/12 so-bald man et-was an-kli-cken woll-te. Des-halb liest jetzt
- ein ei-ge-ner Hintergrund-Thread
+Underfull \hbox (badness 1478) in paragraph at lines 121--125
+\TU/lmtt/m/n/12 root.mainloop()\TU/Arial(0)/m/n/12 . Als wir an-fangs di-rekt da
+r-in auf Nach-rich-ten war-te-ten, fror
  []
 
-
-Overfull \hbox (4.52524pt too wide) in paragraph at lines 115--121
+[17]
+Overfull \hbox (4.52524pt too wide) in paragraph at lines 128--134
 \TU/Arial(0)/m/n/12 trotz-dem nicht. Beim al-ler-ers-ten Kon-takt ver-trau-en wi
 r dem ers-ten öf-fent-li-chen Schlüs-
  []
 
 
-Overfull \hbox (3.6893pt too wide) in paragraph at lines 115--121
+Overfull \hbox (3.6893pt too wide) in paragraph at lines 128--134
 \TU/Arial(0)/m/n/12 sel, oh-ne ei-nen Fin-ger-ab-druck von Hand zu ver-glei-chen
 . Aus-ser-dem bleibt ein Fernet-
  []
 
-) (./unsere_methadaten.tex [18] [19]
+) (./unsere_methadaten.tex [18]
 Kapitel 7.
-) (./reflexion.tex [20
+) (./reflexion.tex [19
 
 ]
 Kapitel 8.
-) (./future_work.tex [21
+) (./future_work.tex
+Underfull \hbox (badness 10000) in paragraph at lines 4--1
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4--1
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4--1
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 4--1
+
+ []
+
+[20
+
+] [21
+warning  (pdf backend): ignoring duplicate destination with the name 'table.8.1'
 
 ]
 Kapitel 9.
@@ -1264,29 +1286,29 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `Main.out' has not changed.
-(rerunfilecheck)             Checksum: 1F3613D00EF36E0458C1907889F320E7;9281.
+(rerunfilecheck)             Checksum: C52A8A43FC6C6D2045195CCD4CBECA93;9477.
 Package logreq Info: Writing requests to 'Main.run.xml'.
 
 \openout1 = Main.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 22955 strings out of 476081
+ 22961 strings out of 476081
  125165,1648299 words of node,token memory allocated
- 941 words of node memory still in use:
-   4 hlist, 1 vlist, 1 rule, 9 glue, 3 kern, 1 glyph, 75 attribute, 65 glue_spec
-, 39 attribute_list, 1 write, 30 pdf_action nodes
-   avail lists: 1:1,2:1462,3:602,4:266,5:311,6:129,7:8699,8:110,9:554,10:24,11:9
-10
- 44811 multiletter control sequences out of 65536+600000
+ 954 words of node memory still in use:
+   4 hlist, 1 vlist, 1 rule, 10 glue, 3 kern, 1 glyph, 77 attribute, 65 glue_spe
+c, 40 attribute_list, 1 write, 30 pdf_action nodes
+   avail lists: 1:1,2:1462,3:602,4:266,5:311,6:129,7:12427,8:110,9:554,10:26,11:
+1306
+ 44815 multiletter control sequences out of 65536+600000
  67 fonts using 19669447 bytes
  73i,12n,92p,2472b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/berna/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono12-
 regular.otf><C:/WINDOWS/Fonts/arialni.ttf><C:/WINDOWS/Fonts/arialbd.ttf><C:/WIND
 OWS/Fonts/arial.ttf>
-Output written on Main.pdf (28 pages, 740063 bytes).
+Output written on Main.pdf (28 pages, 744525 bytes).
 
-PDF statistics: 556 PDF objects out of 1000 (max. 8388607)
- 120 named destinations out of 1000 (max. 1048576)
- 377 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 562 PDF objects out of 1000 (max. 8388607)
+ 122 named destinations out of 1000 (max. 1048576)
+ 385 words of extra memory for PDF output out of 10000 (max. 100000000)
 
