@@ -85,7 +85,6 @@ kurz etwas CPU-Leistung.
         }
     ]
         % Zonen
-<<<<<<< HEAD
         \draw[zone, fill=black!2] (0.00, 0.30) rectangle (2.95, 3.25);
         \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (1.475, 3.14) {Client (Windows)};
 
@@ -98,26 +97,11 @@ kurz etwas CPU-Leistung.
 
         % Innenboxen
         \node[box, text width=2.55cm, minimum height=1.55cm, inner sep=4pt] (client) at (1.475, 1.42) {
-=======
-        \draw[zone, fill=black!2] (0.0, 0.30) rectangle (3.55, 3.18);
-        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (1.775, 3.07) {Client (Windows)};
-
-        \draw[zone] (5.60, 0.30) rectangle (9.00, 3.18);
-        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (7.30, 3.07) {Tailscale-Funnel};
-
-        \draw[zone] (11.05, 0.30) rectangle (15.05, 3.18);
-        \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=black!80] at (13.05, 3.07) {Heimnetz};
-        \node[anchor=north, font=\sffamily\tiny, text=black!60] at (13.05, 2.76) {Router ohne Portfreigabe};
-
-        % Innenboxen
-        \node[box, text width=2.85cm, minimum height=1.42cm] (client) at (1.775, 1.40) {
->>>>>>> 6df18d288ac5369c970f133982f24fb2d9159fa4
             \textbf{\texttt{Chaff.exe}}\\[3pt]
             \scriptsize E2EE (RSA+Fernet)\\
             \scriptsize NDJSON + TLS-Client
         };
 
-<<<<<<< HEAD
         \node[box, text width=2.25cm, minimum height=1.55cm, inner sep=4pt] (funnel) at (5.625, 1.42) {
             \textbf{SNI-Routing}\\[3pt]
             \scriptsize TLS-Passthrough\\
@@ -126,28 +110,17 @@ kurz etwas CPU-Leistung.
 
         \node[box, text width=2.35cm, minimum height=1.55cm, inner sep=4pt] (tsdaemon) at (9.75, 1.42) {
             \textbf{\texttt{tailscaled}}\\[3pt]
-=======
-        \node[box, text width=2.70cm, minimum height=1.42cm] (funnel) at (7.30, 1.40) {
-            \textbf{Feste Domain}\\[3pt]
->>>>>>> 6df18d288ac5369c970f133982f24fb2d9159fa4
             \scriptsize \texttt{*.ts.net}\\
             \scriptsize TLS-Terminierung
         };
 
-<<<<<<< HEAD
         \node[box, text width=2.55cm, minimum height=1.55cm, inner sep=4pt] (server) at (13.52, 1.42) {
             \textbf{Backend}\\[3pt]
-=======
-        \node[box, text width=3.30cm, minimum height=1.42cm] (server) at (13.05, 1.40) {
-            \textbf{Heimserver}\\[-1pt]
-            \textbf{(Ubuntu)}\\[2pt]
->>>>>>> 6df18d288ac5369c970f133982f24fb2d9159fa4
             \scriptsize \texttt{socket\_server.py}\\
             \scriptsize \texttt{data.db} (SQLite)
         };
 
         % Verbindungspfeile
-<<<<<<< HEAD
         \draw[arr] (2.95, 1.42) -- node[above=2pt, font=\sffamily\tiny\bfseries] {TCP + TLS}
             node[below=2pt, font=\sffamily\tiny, align=center] {Port 443\\(NDJSON)} (4.30, 1.42);
 
@@ -166,23 +139,6 @@ kurz etwas CPU-Leistung.
         \draw[darr] (1.475, -0.88) -- (13.52, -0.88);
         \draw[black!45, densely dotted] (13.52, 0.30) -- (13.52, -1.00);
         \node[fill=white, inner xsep=5pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (7.4975, -0.88) {Ende-zu-Ende-Verschlüsselung (Inhalt für Tunnel \& Server unlesbar)};
-=======
-        \draw[arr] (3.55, 1.40) -- node[above=2pt, font=\sffamily\scriptsize\bfseries] {TCP + TLS}
-            node[below=2pt, font=\sffamily\tiny, align=center] {Port 443\\(NDJSON)} (5.60, 1.40);
-
-        \draw[arr] (9.00, 1.40) -- node[above=2pt, font=\sffamily\scriptsize\bfseries] {TCP (lokal)}
-            node[below=2pt, font=\sffamily\tiny, align=center] {Port 7567\\(NDJSON)} (11.05, 1.40);
-
-        % Verschluesselungs-Ebenen unten
-        \draw[darr] (1.775, -0.22) -- (7.30, -0.22);
-        \draw[black!45, densely dotted] (1.775, 0.30) -- (1.775, -0.95);
-        \draw[black!45, densely dotted] (7.30, 0.30) -- (7.30, -0.32);
-        \node[fill=white, inner xsep=4pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (4.5375, -0.22) {TLS bis zum Tunnel};
-
-        \draw[darr] (1.775, -0.82) -- (13.05, -0.82);
-        \draw[black!45, densely dotted] (13.05, 0.30) -- (13.05, -0.95);
-        \node[fill=white, inner xsep=5pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (7.4125, -0.82) {Ende-zu-Ende-Verschlüsselung (Inhalt für Tunnel \& Server unlesbar)};
->>>>>>> 6df18d288ac5369c970f133982f24fb2d9159fa4
     \end{tikzpicture}
     \caption{Verbindungsweg vom Client über Tailscale-Funnel zum Heimserver}
     \label{fig:netzwerk_architektur}
@@ -440,13 +396,8 @@ es gibt also keine Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{clien
         \node[act, text width=3.7cm] at (12.6, 0.56) {8. Nachricht mit Fernet-Schlüssel entschlüsseln};
 
         % Hinweiskasten
-<<<<<<< HEAD
-        \node[draw=black!50, dashed, rounded corners=4pt, fill=black!3, text width=14.35cm, align=center, inner sep=4.5pt, font=\sffamily\scriptsize] at (7.4, -0.18) {
+        \node[draw=black!50, dashed, rounded corners=4pt, fill=black!3, text width=14.35cm, align=center, inner sep=4.5pt, font=\sffamily\scriptsize] at (7.4, -0.62) {
             \textbf{Hinweis:} Im Code sendet Client~A \texttt{pubkey} und \texttt{key\_req} in zwei separaten Code-200-Paketen, erzeugt Client~B daraufhin ebenfalls einen Schlüssel, entscheidet \texttt{(key\_epoch, from\_uid)} deterministisch. Der Server sieht nur Metadaten und verschlüsselte Inhalte.
-=======
-        \node[draw=black!50, dashed, rounded corners=4pt, fill=black!3, text width=14.35cm, align=center, inner sep=4.5pt, font=\sffamily\scriptsize] at (7.4, -0.58) {
-            \textbf{Hinweis:} Erzeugen beide Clients gleichzeitig einen Schlüssel, entscheidet \texttt{(key\_epoch, from\_uid)} deterministisch. Der Server sieht nur Metadaten und verschlüsselte Inhalte.
->>>>>>> 6df18d288ac5369c970f133982f24fb2d9159fa4
         };
     \end{tikzpicture}
     \caption{Vereinfachter Ablauf des hybriden Ende-zu-Ende-Schlüsselaustauschs und Nachrichtenversands über Code~200}
@@ -463,21 +414,12 @@ es gibt also keine Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{clien
         \toprule
         \textbf{Ebene / Bereich} & \textbf{Umsetzung in Chaff} & \textbf{Bekannte Grenze / Restrisiko} \\
         \midrule
-<<<<<<< HEAD
         Transportweg & TLS auf Port~443 (TLS-Passthrough via Tailscale-Funnel bis zu \texttt{tailscaled} auf dem Heimserver) & Lokale Weiterleitung auf dem Heimserver (\texttt{localhost:7567}) ohne TLS \\
-        \addlinespace[4pt]
+        \addlinespace[2pt]
         Nachrichteninhalt & Hybride E2EE mit RSA-2048-OAEP und Fernet (integritätsgeschützt) & Trust-on-First-Use ohne Fingerabdruckvergleich (inkl. stillem Überschreiben bei Schlüsselwechsel), keine Perfect Forward Secrecy, Klartext-Fallback bei Nicht-JSON-Paketen \\
-        \addlinespace[4pt]
+        \addlinespace[2pt]
         Passwörter (Server) & \texttt{bcrypt}-Hashing mit automatischem Salt, keine Passwörter in Logs & Keine Begrenzung von Login-Versuchen (kein Rate-Limiting) \\
-        \addlinespace[4pt]
-=======
-        Transportweg & TLS auf Port 443 bis zum Tailscale-Funnel & Lokale Weiterleitung im Heimnetz auf Port 7567 ohne TLS \\
         \addlinespace[2pt]
-        Nachrichteninhalt & Hybride E2EE mit RSA-2048-OAEP und Fernet (integritätsgeschützt) & Trust-on-First-Use (kein manueller Fingerabdruck-Vergleich), kein Perfect Forward Secrecy \\
-        \addlinespace[2pt]
-        Passwörter (Server) & \texttt{bcrypt}-Hashing mit automatischem Salt; keine Passwörter in Logs & Keine Begrenzung von Login-Versuchen (kein Rate-Limiting) \\
-        \addlinespace[2pt]
->>>>>>> 6df18d288ac5369c970f133982f24fb2d9159fa4
         Sitzung \& Konten & Sitzungsschlüssel bei Code 200 und 201 geprüft und in Logs verschleiert & \texttt{random.randint} statt \texttt{secrets}, keine Kollisionsprüfung, Code 100 serverseitig ungeprüft \\
         \addlinespace[2pt]
         Lokaler Speicher & Trennung pro Windows-Benutzerkonto unter \texttt{\%LOCALAPPDATA\%\textbackslash\allowbreak Chaff} & \texttt{session.json} und \texttt{client\_<uid>.db} (inkl. privatem Schlüssel und Chats) lokal unverschlüsselt \\
