@@ -142,7 +142,7 @@ kurz etwas CPU-Leistung.
         \draw[black!45, densely dotted] (13.52, 0.30) -- (13.52, -1.00);
         \node[fill=white, inner xsep=5pt, inner ysep=1pt, font=\sffamily\scriptsize, text=black!85] at (7.4975, -0.88) {Ende-zu-Ende-Verschlüsselung (Inhalt für Tunnel \& Server unlesbar)};
     \end{tikzpicture}
-    \caption[Verbindungsweg vom Client über Tailscale-Funnel zum Heimserver (Quelle: Eigene Darstellung, erstellt mit Google Gemini in LaTeX)]{Verbindungsweg vom Client über Tailscale-Funnel zum Heimserver}
+    \caption{Verbindungsweg vom Client über Tailscale-Funnel zum Heimserver}
     \label{fig:netzwerk_architektur}
     \par\vspace{2pt}{\footnotesize Quelle: Eigene Darstellung, erstellt mit Google Gemini in LaTeX.}
 \end{figure}
@@ -265,7 +265,7 @@ entfernt, und die Nachricht wandert in die Datenbank.
             \textbf{Login-Reihenfolge:} Zuerst \texttt{conn.lock}, darin kurz \texttt{active\_clients\_lock}.\\Veraltete Verbindung erst ausserhalb aller Locks schliessen.
         };
     \end{tikzpicture}
-    \caption[Parallele Nachrichtenverarbeitung, Lock-Absicherung und Offline-Fallback im Server (Quelle: Eigene Darstellung, erstellt mit Google Gemini in LaTeX)]{Parallele Nachrichtenverarbeitung, Lock-Absicherung und Offline-Fallback im Server}
+    \caption{Parallele Nachrichtenverarbeitung, Lock-Absicherung und Offline-Fallback im Server}
     \label{fig:server_threading}
     \par\vspace{2pt}{\footnotesize Quelle: Eigene Darstellung, erstellt mit Google Gemini in LaTeX.}
 \end{figure}
@@ -404,7 +404,7 @@ Es gibt also keine Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{clien
             \textbf{Hinweis:} Im Code sendet Client~A \texttt{pubkey} und \texttt{key\_req} in zwei separaten Code-200-Paketen. Falls Client~B daraufhin ebenfalls einen Schlüssel erzeugt, entscheidet \texttt{(key\_epoch, from\_uid)} deterministisch. Der Server sieht nur Metadaten und verschlüsselte Inhalte.
         };
     \end{tikzpicture}
-    \caption[Vereinfachter Ablauf des hybriden Ende-zu-Ende-Schlüsselaustauschs und Nachrichtenversands über Code~200 (Quelle: Eigene Darstellung, erstellt mit Google Gemini in LaTeX)]{Vereinfachter Ablauf des hybriden Ende-zu-Ende-Schlüsselaustauschs und Nachrichtenversands über Code~200}
+    \caption{Vereinfachter Ablauf des hybriden Ende-zu-Ende-Schlüsselaustauschs und Nachrichtenversands über Code~200}
     \label{fig:e2ee_ablauf}
     \par\vspace{2pt}{\footnotesize Quelle: Eigene Darstellung, erstellt mit Google Gemini in LaTeX.}
 \end{figure}
