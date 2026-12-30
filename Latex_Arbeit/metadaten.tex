@@ -4,7 +4,7 @@
 
 \subsection{Inhaltsdaten versus Metadaten}
 Um die Problematik von Metadaten zu verstehen, bedarf es zunächst einer Definition. Allgemein werden Metadaten oft als \glqq Daten über Daten\grqq\ bezeichnet. Das bedeutet, dass es sich dabei um jene Informationen handelt, die ein System benötigt, um die eigentlichen Nutzdaten zu übermitteln oder zu verarbeiten, beziehungsweise um jene, die bei deren Verarbeitung entstehen.
-Der Sicherheitsexperte Bruce Schneier behandelt den Unterschied zwischen Daten und Metadaten in seinem Werk \emph{Data and Goliath: The Hidden Battles to Collect Your Data and Control Your World} unter anderem mit dem Vergleich zu einem Telefonat: Daten sind der Gesprächsinhalt, während Metadaten die Telefonnummern der beiden Gesprächsteilnehmer, das Datum, die Uhrzeit und die Dauer des Telefonats beinhalten~\cite[Kap.~2]{schneier2015data}.
+Der Sicherheitsexperte Bruce Schneier behandelt den Unterschied zwischen Daten und Metadaten in seinem Werk \emph{Data and Goliath: The Hidden Battles to Collect Your Data and Control Your World} unter anderem mit dem Vergleich zu einem Telefonat. Daten sind der Gesprächsinhalt, während Metadaten die Telefonnummern der beiden Gesprächsteilnehmer, das Datum, die Uhrzeit und die Dauer des Telefonats beinhalten~\cite[Kap.~2]{schneier2015data}.
 Dieser Vergleich deckt sich auch mit der Schweizer Gesetzgebung. Im \emph{Bundesgesetz betreffend die Überwachung des Post- und Fernmeldeverkehrs (BÜPF)} werden Metadaten als sogenannte \glqq Randdaten\grqq\ bezeichnet. Gemäss Art.~8 lit.~b BÜPF sind dies \glqq die Daten, aus denen hervorgeht, mit wem, wann, wie lange und von wo aus die überwachte Person Verbindung hat oder gehabt hat, sowie die technischen Merkmale der entsprechenden Verbindung\grqq~\cite{buepf_ch}.
 Eine verbreitete technische Definition stammt von Robert W.~Shirey, der Metadaten in RFC~4949 für die \emph{Internet Engineering Task Force} (IETF) als beschreibende Informationen über ein Datenobjekt definiert, also als Daten über Daten oder Daten-Labels, die andere Daten beschreiben~\cite{rfc4949}.
 \subsection{Dimensionen von Metadaten}
@@ -18,36 +18,36 @@ Mobilfunkstandort. \emph{Kontodaten} umfassen schliesslich Telefonnummern, Benut
 Auf dem Weg zum Server läuft jedes Paket über fremde Router. Um sicherstellen zu können, dass das Paket auch ankommt, müssen diese Router sehen können, woher das Paket kommt, wohin es soll und wie gross es ist. 
 Deshalb bleiben Quell- und Ziel-IP-Adresse sowie die Paketgrösse offen. Ein Internetanbieter kann den Inhalt des Pakets zwar nicht betrachten, erkennt aber verbundene Geräte und Datenmengen. Auf der 
 Transportschicht ergänzt TCP unter anderem Quell- und Zielport, Sequenznummern und Steuerflags für den Verbindungsaufbau~\cite{rfc9293}. Zusammen mit den Paketzeitpunkten zeigt das, wann ein Chat genutzt wird 
-und ob gerade aktiv geschrieben oder nur gewartet wird. Selbst TLS 1.3 schützt allein den Inhalt unterwegs~\cite{rfc8446}. Zeitpunkt, Dauer und die ungefähre Datenmenge bleiben jedoch im Netz weiterhin 
+und ob gerade aktiv geschrieben oder nur gewartet wird. Selbst TLS~1.3 schützt allein den Inhalt unterwegs~\cite{rfc8446}. Zeitpunkt, Dauer und die ungefähre Datenmenge bleiben jedoch im Netz weiterhin 
 sichtbar. Wer also zu einer bestimmten Zeit regelmässig Datenpakete an denselben Server versendet, hinterlässt dadurch bereits eine klare Spur.
 
 \subsection{Metadaten auf Anwendungsebene}
 Am Server endet die Transportverschlüsselung. Auch wenn der Text Ende-zu-Ende-verschlüsselt bleibt, muss der Server Pakete weiterleiten und sieht deshalb Absender, Empfänger, Zeitstempel und Paketgrösse. Je nach 
 App kommen Online-Status, Tippsymbole, Lesebestätigungen oder Gruppenlisten dazu. Auf Smartphones erfahren zudem Push-Dienste von Apple oder Google, dass ein bestimmtes Gerät beziehungsweise Konto gerade eine Nachricht erhält. Wie viel 
-gespeichert wird, hängt aber stark von der App ab. Laut Datenschutzrichtlinie sammelt WhatsApp trotz Ende-zu-Ende-Verschlüsselung unter anderem Telefonnummer, Profilinfos, Adressbuchkontakte, IP-Adressen, 
-Gerätedaten, Fehlerprotokolle und Nutzungszeitpunkte~\cite{whatsapp_privacy}. Signal speichert möglichst wenig: Auf eine US-Grand-Jury-Vorladung im Jahr 2021 hin konnte der Anbieter technisch nur den Zeitstempel der Kontoerstellung und 
+gespeichert wird, hängt aber stark von der App ab. Laut Datenschutzrichtlinie sammelt WhatsApp trotz Ende-zu-Ende-Verschlüsselung unter anderem Telefonnummer, Profilinformationen, freigegebene Adressbuchkontakte, IP-Adressen, 
+Gerätedaten, Fehlerprotokolle und Nutzungszeitpunkte~\cite{whatsapp_privacy}. Signal speichert möglichst wenig. Auf eine US-Grand-Jury-Vorladung im Jahr 2021 hin konnte der Anbieter technisch nur den Zeitstempel der Kontoerstellung und 
 das Datum der letzten Serververbindung herausgeben~\cite{signal_subpoena_2021}. Die Speicherung eines Grossteils dieser Metadaten ist also eine bewusste Architekturentscheidung.
 
 \section{Das Sicherheitsproblem: Die Aussagekraft von Metadaten}
 
 \subsection{Traffic Analysis und Datenkorrelation}
 Verschlüsselter Datenverkehr ist auf keinen Fall nutzlos für Aussenstehende. Bei der \emph{Traffic Analysis} werden Verkehrsflüsse, Paketgrössen und Zeitpunkte rein passiv ausgewertet, ohne den Inhalt zu 
-entschlüsseln~\cite{rfc4949}. Neben solchen passiven Beobachtern, etwa Internetanbietern, gibt es zudem aktive Angreifer, die Pakete gezielt verzögern oder zusätzliche Pakete einschleusen, um Verbindungen noch zuverlässiger zuzuordnen. Scott Coull und Kevin Dyer zeigten bei iMessage, dass die Grösse 
-verschlüsselter Nachrichten stark von der Länge der ursprünglichen Nachricht abhängt~\cite{coull2014imessage}. Allein daraus liessen sich bei iMessage (Stand 2014) Nutzeraktionen wie Tippen oder Lesen mit rund 96\,\% und die Sprache mit 98\,\% 
-Genauigkeit bestimmen; die Textlänge liess sich zudem auf durchschnittlich rund sechs Zeichen genau abschätzen. Grundsätzlich vergleichbare Längenmuster beobachteten die Autoren auch bei WhatsApp, Viber und Telegram (wobei moderne Messenger dem heute teilweise mit Padding entgegenwirken). Kommen zeitliche Zusammenhänge hinzu, etwa wenn kurz nach dem Versand auf Smartphone A eine gleich lange Nachricht bei 
-Smartphone B eintrifft, lassen sich beide Enden verknüpfen.
+entschlüsseln~\cite{rfc4949}. Neben solchen passiven Beobachtern, etwa Internetanbietern, gibt es zudem aktive Angreifer, die Pakete gezielt verzögern oder zusätzliche Pakete einschleusen, um Verbindungen noch zuverlässiger zuzuordnen~\cite{dingledine2004tor}. Scott Coull und Kevin Dyer zeigten bei iMessage, dass die Grösse 
+verschlüsselter Nachrichten stark von der Länge der ursprünglichen Nachricht abhängt~\cite{coull2014imessage}. Allein daraus liessen sich bei iMessage (Stand 2014) Nutzeraktionen wie Tippen oder Lesen mit über 96\,\% und die Sprache mit 98\,\% 
+Genauigkeit bestimmen. Die Textlänge liess sich zudem auf durchschnittlich rund sechs Zeichen genau abschätzen. Grundsätzlich vergleichbare Längenmuster beobachteten die Autoren auch bei WhatsApp, Viber und Telegram (wobei moderne Messenger dem heute teilweise mit \emph{Padding} entgegenwirken). Kommen zeitliche Zusammenhänge hinzu, etwa wenn kurz nach dem Versand auf Smartphone~A eine gleich lange Nachricht bei 
+Smartphone~B eintrifft, lassen sich beide Enden verknüpfen.
 
 \subsection{Profilbildung und Beziehungsnetzwerke}
 Anders als der Inhalt von Nachrichten liegen Metadaten ordentlich und strukturiert vor. Computer werten Millionen von Zeitstempeln, Nummern und Verbindungen daher viel einfacher aus als die tatsächlichen 
-Inhalte~\cite{schneier2015data}. So entsteht ein \emph{Social Graph}, also eine Karte der Beziehungen und Alltagsrhythmen einer Person~\cite{eff_metadata}. In einer Stanford-Studie mit 823 Teilnehmenden glichen Jonathan 
+Inhalte~\cite{schneier2015data}. So lassen sich Beziehungen und Alltagsrhythmen einer Person als \emph{Social Graph} abbilden~\cite{eff_metadata}. In einer Stanford-Studie mit 823 Teilnehmenden glichen Jonathan 
 Mayer, Patrick Mutchler und John Mitchell Telefon- und SMS-Metadaten mit öffentlichen Verzeichnissen ab~\cite{mayer2016metaphone}. Dabei kontaktierten mindestens einmal 57\,\% Gesundheitsdienste, 40\,\% Finanzdienstleister, 30\,\% Apotheken und 8\,\% 
 religiöse Einrichtungen. Zum Teil waren sogar Gesundheitsthemen oder politische Einstellungen ableitbar, ohne den Inhalt eines einzigen Gesprächs je gehört zu haben. Auch zufällige Pseudonyme helfen wenig, solange 
 wiederkehrende Kontakte bestehen bleiben~\cite{schneier2015data,mayer2016metaphone}.
 
 \subsection{Rechtlicher und gesellschaftlicher Kontext}
-Hier treffen jetzt Strafverfolgung und Privatsphäre aufeinander. In der Schweiz schützt Art.~13 Abs.~1 der Bundesverfassung (BV) das Privat- und Familienleben, die Wohnung sowie den Brief-, Post- und Fernmeldeverkehr, während Abs.~2 vor Missbrauch persönlicher Daten schützt~\cite{bv_ch}.
-Gleichzeitig verpflichtet Art.~26 Abs.~5 BÜPF die Anbieterinnen von Fernmeldediensten, die Randdaten des Fernmeldeverkehrs sechs Monate lang aufzubewahren, damit Strafverfolgungsbehörden sie nach Abs.~4 mit entsprechender Anordnung und richterlicher Genehmigung rückwirkend herausverlangen 
-können~\cite{buepf_ch}. Das wirkt sich auch gesellschaftlich aus. Laut Schneier passen Menschen ihr Verhalten oft unbewusst an, sobald sie gefühlte Überwachung fürchten~\cite{schneier2015data}. Dieser 
+Hier treffen Strafverfolgung und Privatsphäre aufeinander. In der Schweiz schützt Art.~13 Abs.~1 der Bundesverfassung (BV) das Privat- und Familienleben, die Wohnung sowie den Brief-, Post- und Fernmeldeverkehr, während Abs.~2 vor Missbrauch persönlicher Daten schützt~\cite{bv_ch}.
+Gleichzeitig verpflichtet Art.~26 Abs.~5 BÜPF die Anbieterinnen von Fernmeldediensten, die Randdaten des Fernmeldeverkehrs sechs Monate lang aufzubewahren, damit Strafverfolgungsbehörden sie nach Abs.~4 und mit richterlicher Genehmigung (Art.~273 StPO) rückwirkend herausverlangen 
+können~\cite{buepf_ch,stpo_ch}. Das wirkt sich auch gesellschaftlich aus. Laut Schneier passen Menschen ihr Verhalten oft unbewusst an, sobald sie sich überwacht fühlen~\cite{schneier2015data}. Dieser 
 \emph{Chilling Effect} führt zu Selbstzensur. Man überlegt sich eher, wen man anschreibt oder über welche Themen man sich austauscht. Das betrifft nicht nur Journalisten, Juristen oder Hilfesuchende, sondern kann 
 auch ganz normale Unterhaltungen vorsichtiger und enger machen.
 
@@ -58,7 +58,7 @@ Folgende drei Grundideen versuchen, Metadaten zu verringern. Das \emph{Onion Rou
 abnehmen~\cite{dingledine2004tor}. Der erste Knoten kennt nur den Absender, der letzte nur das Ziel. Niemand auf dem Weg sieht also beide Seiten. Wer aber Ein- und Ausgang des gesamten Netzes zugleich betrachtet, kann 
 weiterhin Pakete zeitlich zuordnen. Signal verschleiert mit \emph{Sealed Sender} nicht nur den Inhalt, sondern auch den Absender~\cite{lund2018sealed}. Der Server sieht für die Zustellung nur noch den Empfänger, 
 während erst das Zielgerät nach dem Entschlüsseln erfährt, wer die Nachricht gesendet hat. Zeitpunkte und Antwortmuster bleiben aber auf dem Server teilweise erkennbar. Schliesslich setzen \emph{Padding} und 
-\emph{Cover Traffic} direkt bei den Paketen an. Feste Grössen erschweren Längenanalysen wie bei Coull und Dyer~\cite{coull2014imessage}, während zufällige Scheinnachrichten echte Chats im Hintergrundrauschen tarnen. 
+\emph{Cover Traffic} direkt bei den Paketen an. Feste Grössen erschweren Längenanalysen wie bei Coull und Dyer~\cite{coull2014imessage}, während zufällige Scheinnachrichten echte Chats im Hintergrundrauschen tarnen~\cite{das2018trilemma}. 
 Beides braucht jedoch bedeutend mehr Datenvolumen und belastet auf Smartphones den Akku. 
 
 \subsection{Das Trilemma: Anonymität, Bandbreite und Latenz}

@@ -3,9 +3,9 @@
 \section{Resultate und Auswertung}
 
 \subsection{Zielerreichung}
-Rückblickend auf unsere ursprünglichen Ziele konnten wir vier von fünf Kernpunkten umsetzen. Mit Chaff entstand ohne generative KI ein funktionierender, selbst 
+Rückblickend auf unsere ursprünglichen Ziele konnten wir fast alle Kernpunkte umsetzen. Mit Chaff entstand ohne generative KI ein funktionierender, selbst 
 gehosteter Python-Messenger, der eine \texttt{tkinter/ttk}-Oberfläche, Offline-Zustellung sowie einen Windows-Installer bietet. Das Backend läuft stabil auf unserem 
-Ubuntu-Heimserver und ist über Tailscale-Funnel per TLS erreichbar. Nachrichteninhalte werden Ende-zu-Ende mit RSA-2048-OAEP und Fernet verschlüsselt. Zudem konnten 
+Ubuntu-Heimserver und ist über Tailscale-Funnel per TLS erreichbar. Nachrichteninhalte sind mit RSA-2048-OAEP und Fernet Ende-zu-Ende-verschlüsselt. Zudem konnten 
 wir die entstandenen Metadaten systematisch untersuchen. Einzig die technische Umsetzung von Massnahmen zur Metadaten-Minimierung blieb aus Zeitgründen offen, da 
 parallele Schreibzugriffe mit Locks, eine flüssige Oberfläche und der automatische Schlüsselaustausch deutlich mehr Zeit beanspruchten als erwartet. Wir schlossen 
 deshalb bewusst ein funktionierendes Grundsystem sauber ab und verschoben diese Erweiterungen in Kapitel~\ref{chap:future-work} (\emph{Future Work}). 
@@ -13,18 +13,18 @@ deshalb bewusst ein funktionierendes Grundsystem sauber ab und verschoben diese 
 \subsection{Tests und Prototyp-Grenzen}
 Unsere schrittweisen Tests, vom Terminal-Prototyp über zwei lokale Clients bis hin zum Live-Betrieb über Tailscale-Funnel und zwei Installationstests der 
 \texttt{.exe}-Datei auf verschiedenen Geräten, bestätigen einen stabilen Alltagsbetrieb. Sie deckten früh Fehler wie eingefrorene Fenster auf, welche sich dann 
-zuverlässig beheben liessen. Dennoch blieben klare Grenzen unserer Überprüfung: Alle Tests erfolgten manuell und qualitativ, ohne automatisierte Unit- oder 
+zuverlässig beheben liessen. Dennoch blieben klare Grenzen unserer Überprüfung. Alle Tests erfolgten manuell und qualitativ, ohne automatisierte Unit- oder 
 Lasttests und ohne Sicherheitsaudit. Entsprechend ist Chaff ein solider Prototyp, aber auch nicht mehr. Im Code bestehen mehrere bekannte Schwachstellen wie 
 \texttt{random.randint} statt \texttt{secrets}, fehlendes Rate-Limiting beim Login, lokal unverschlüsselte Daten, ein unverschlüsselter lokaler Abschnitt zwischen 
 \texttt{tailscaled} und \texttt{localhost:7567} sowie ein Schlüsselmanagement ohne Fingerabdruckvergleich, mit stillem Überschreiben bei Schlüsselwechsel und ohne 
 Perfect Forward Secrecy.
 
 \subsection{Einordnung zur Fragestellung}
-Im Hinblick auf unsere Titelfrage liefert Chaff ein klares Ergebnis. Einerseits zeigt unser Programm, dass sich viele gängige Metadaten durch bewusste Zurückhaltung 
-vermeiden lassen. Andererseits bleiben trotz TLS und Ende-zu-Ende-Verschlüsselung aussagekräftige Randdaten sichtbar. Einige Lücken liessen sich einfach schliessen, 
-etwa durch Entfernen von Konsolenausgaben, festes \emph{Padding} und das Mitverschlüsseln von \texttt{type}. Andere sind strukturell durch die Client-Server-Architektur 
-bedingt und unterliegen dem \emph{Anonymity Trilemma}, bei dem mehr Schutz Bandbreite, Latenz oder Aufwand kostet. Damit ist unsere Fragestellung auch ohne eingebaute 
-Minimierungsmassnahmen klar und empirisch belegt beantwortet.
+Im Hinblick auf unseren Untertitel liefert Chaff ein klares Ergebnis. Einerseits zeigt unser Programm, dass sich viele gängige Metadaten durch bewusste Zurückhaltung 
+vermeiden lassen. Andererseits bleiben trotz TLS und Ende\hyp{}zu\hyp{}Ende\hyp{}Verschlüsselung aussagekräftige Randdaten sichtbar. Einige Lücken liessen sich einfach schliessen, 
+etwa durch das Entfernen von Konsolenausgaben, das Ergänzen von festem \emph{Padding} und das Mitverschlüsseln von \texttt{type} nach dem Erstkontakt. Andere sind strukturell durch die Client-Server-Architektur 
+bedingt und unterliegen dem \emph{Anonymity Trilemma}~\cite{das2018trilemma}, bei dem mehr Schutz Bandbreite, Latenz oder Aufwand kostet. Damit ist unsere Leitfrage auch ohne eingebaute 
+Minimierungsmassnahmen klar und am eigenen Prototyp beantwortet.
 
 \section{Methodik und Vorgehensweise}
 Um den Überblick über unsere Arbeit und unseren Fortschritt zu behalten, führten wir ein gemeinsames Arbeitsjournal, in dem wir investierte Zeit, erledigte Aufgaben und aufgetretene Probleme festhielten. Insgesamt kamen über 200 Stunden Arbeit zusammen.

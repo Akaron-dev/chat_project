@@ -4,34 +4,31 @@ Randdaten. Deshalb prüfen wir anhand der vier Metadaten-Gruppen, welche Spuren 
 
 \section{Bewusst vermiedene Metadaten}
 Anders als Dienste wie WhatsApp~\cite{whatsapp_privacy} speichert Chaff kaum Kontodaten. In \texttt{data.db} stehen in \texttt{users} weder Telefonnummern 
-noch E-Mail-Adressen, Namen oder Profilbilder, sondern nur zufällig generierte \texttt{uid}s, \texttt{bcrypt}-Passwort-Hashes und die aktuellen 
-\texttt{sessionkey}s. Kontakte mit Spitznamen (\texttt{contacts}), Verläufe (\texttt{local\_messages}) und alle Schlüssel bleiben lokal in 
+noch E-Mail-Adressen, Namen oder Profilbilder, sondern nur zufällig generierte UIDs (\texttt{uid}), \texttt{bcrypt}-Passwort-Hashes und die aktuellen 
+Sitzungsschlüssel (\texttt{sessionkey}). Kontakte mit Spitznamen (\texttt{contacts}), Verläufe (\texttt{local\_messages}) und alle Schlüssel bleiben lokal in 
 \texttt{client\_<uid>.db}. Gerätedaten und andere Komfortdaten fallen komplett weg. Kein Betriebssystem, keine App-Version, kein Standort, 
-keine Push-Dienste Dritter, keine Tippsymbole, keine Lesebestätigungen und kein Zuletzt-online-Status, werden jemals mit dem Server geteilt. Live-Nachrichten leitet \texttt{socket\_server.py} über 
-\texttt{active\_clients} automatisiert weiter, ohne sie zu speichern. Nur Offline-Nachrichten liegen kurz in \texttt{messages}, bis Code 201 sie löscht.
+keine Push-Dienste Dritter, keine Tippsymbole, keine Nutzer-Lesebestätigungen und kein Zuletzt-online-Status werden mit dem Server geteilt. Live-Nachrichten leitet \texttt{socket\_server.py} über 
+\texttt{active\_clients} direkt weiter, ohne sie zu speichern. Nur Offline-Nachrichten bleiben in \texttt{messages}, bis Code~201 ihren Empfang quittiert und sie löscht.
 
 \section{Verbleibende Spuren im Netzwerk und auf dem Server}
-Ganz ohne Spuren geht es trotzdem nicht. Internetanbieter und Router sehen trotz TLS~\cite{rfc8446} die öffentliche Client-IP, die Zieladresse (\texttt{\*.ts.net} auf Port 443), 
-die Dauer der TCP-Verbindung sowie Zeitpunkte und Datenmengen~\cite{rfc9293,tailscale_funnel}. Weil Tailscale-Funnel TLS am Heimnetz endet, laufen NDJSON-Pakete 
-lokal über den Port 7567 unverschlüsselt weiter. Dort schützt allein Fernet den Nachrichteninhalt. Bei Code 200 liest der Server im Klartext die \texttt{uid} (Absender), die 
-\texttt{receipient\_id} (Empfänger), den sekundengenauen \texttt{timestamp} und die Paketgrösse. Auch in \texttt{msg\_content} bleibt \texttt{type} offen, sodass 
-\texttt{chat\_msg} vom Schlüsseltausch (\texttt{key\_req, pubkey, fernet\_key}) unterscheidbar bleibt. Da \texttt{add\_contact()} sofort \texttt{pubkey} und 
+Ganz ohne Spuren geht es trotzdem nicht. Internetanbieter und Router sehen trotz TLS~\cite{rfc8446} die öffentliche Client-IP, das Ziel (\texttt{*.ts.net}, Port~443), 
+die Dauer der TCP-Verbindung sowie Zeitpunkte und Datenmengen~\cite{rfc9293,tailscale_funnel}. Weil Tailscale-Funnel TLS erst im lokalen \texttt{tailscaled}-Daemon auf dem Heimserver beendet, laufen NDJSON-Pakete 
+lokal über Port~7567 unverschlüsselt weiter. Dort schützt allein Fernet den Nachrichteninhalt. Bei Code~200 liest der Server im Klartext die \texttt{uid} (Absender), die 
+\texttt{receipient\_id} (Empfänger), den serverseitig sekundengenauen \texttt{timestamp} und die Paketgrösse. Auch in \texttt{msg\_content} bleibt \texttt{type} offen, sodass 
+\texttt{chat\_msg} vom Schlüsseltausch (\texttt{key\_req}, \texttt{pubkey}, \texttt{fernet\_key}) unterscheidbar bleibt. Da \texttt{add\_contact()} sofort \texttt{pubkey} und 
 \texttt{key\_req} sendet, erfährt der Server neue Kontakte vor der ersten Nachricht. Über \texttt{active\_clients} sieht er zudem Online-Zeiten. Zwei Code-Details 
-verstärken das. \texttt{print(safe\_data)} gibt fast alle Pakete ausser Code 0 auf der Konsole aus und maskiert nur den \texttt{sessionkey}, wodurch selbst die Metadaten von 
-Live-Chats protokollierbar wären. Zudem fehlt \emph{Padding}. Weil Fernet fast linear mit der Textlänge wächst~\cite{pyca_fernet}, bleiben kurze und lange Nachrichten, 
-wie wir schon bei Coull und Dyer gesehen haben~\cite{coull2014imessage}, unterscheidbar.
+verstärken das. Die Ausgabe \texttt{print(safe\_data)} loggt alle Pakete ausser Code~0 samt \texttt{msg\_content} auf der Konsole und maskiert nur den \texttt{sessionkey}, wodurch selbst Live-Chats protokollierbar sind. Zudem fehlt \emph{Padding}. Weil Fernet fast linear mit der Textlänge wächst~\cite{pyca_fernet,fernet_spec}, bleiben kurze und lange Nachrichten, 
+wie wir bereits bei Coull und Dyer gesehen haben~\cite{coull2014imessage}, unterscheidbar.
 
 \section{Aussagekraft dieser Daten}
-Auch ohne Klarnamen sind diese Randdaten von Bedeutung. Wer \texttt{uid, timestamp} und \texttt{receipient\_id} über mehrere Tage sammelt, erhält einen 
-\emph{Social Graph} mit häufigen Kontakten und Antwortmustern. Wie Schneier sowie Mayer und Kollegen zeigen, schützen Pseudonyme bei wiederkehrenden Kontakten 
+Auch ohne Klarnamen sind diese Randdaten von Bedeutung. Wer \texttt{uid}, \texttt{timestamp} und \texttt{receipient\_id} über mehrere Tage sammelt, erhält einen 
+\emph{Social Graph} mit häufigen Kontakten und Antwortmustern~\cite{eff_metadata}. Wie Schneier sowie Mayer und Kollegen zeigen, schützen Pseudonyme bei wiederkehrenden Kontakten 
 nur begrenzt~\cite{schneier2015data,mayer2016metaphone}. Login- und Sendezeiten zeigen zudem Tagesrhythmen wie Schlaf- oder Schulzeiten. Mit den Paketgrössen 
-lässt sich nach Coull und Dyer abschätzen, ob kurze oder lange Texte folgen~\cite{coull2014imessage}. Unser Hauptvorteil liegt daher darin, dass wir den Server selbst 
+lässt sich nach Coull und Dyer abschätzen, ob kurze oder lange Texte gesendet werden~\cite{coull2014imessage}. Unser Hauptvorteil liegt daher darin, dass wir den Server selbst 
 betreiben und kein externer Anbieter diese Spuren mit echten Namen verknüpft.
 
 \section{Einordnung und Grenzen der Minimierung}
-Ein zentraler Server braucht für Zustellung und Offline-Speicherung zumindest Empfänger und Zeitpunkt. Einfach schliessbar sind folgende drei Lücken: die 
-Debugging-Funktion \texttt{print(safe\_data)} entfernen, festes \emph{Padding} ergänzen und das \texttt{type}-Feld mitverschlüsseln und clientseitig
-verarbeiten. Gegen Beziehungs- und Zeitanalysen helfen erst Konzepte wie \emph{Sealed Sender}, \emph{Cover Traffic} oder 
-\emph{Onion Routing}~\cite{lund2018sealed,dingledine2004tor}. Hier greift das \emph{Anonymity Trilemma}~\cite{das2018trilemma}: Mehr Schutz kostet Bandbreite, 
+Ein zentraler Server braucht für Zustellung und Offline-Speicherung zumindest Empfänger und Zeitpunkt. Einfach umsetzbar ist es, \texttt{print(safe\_data)} zu entfernen, festes \emph{Padding} zu ergänzen und \texttt{type} nach dem Erstkontakt mitzuverschlüsseln. Gegen Beziehungs- und Zeitanalysen helfen erst Konzepte wie \emph{Sealed Sender}, \emph{Cover Traffic} oder 
+\emph{Onion Routing}~\cite{lund2018sealed,dingledine2004tor,das2018trilemma}. Dabei greift das \emph{Anonymity Trilemma}~\cite{das2018trilemma}, denn mehr Schutz kostet Bandbreite, 
 Latenz oder Aufwand. Für unseren Prototyp stand eine stabile Ende-zu-Ende-Verschlüsselung mit wenigen Kontaktdaten im Vordergrund. Weiteres folgt in 
-Kapitel~\ref{chap:future-work} \emph{Future Work}.
+Kapitel~\ref{chap:future-work} (\emph{Future Work}).

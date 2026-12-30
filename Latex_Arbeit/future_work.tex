@@ -1,1 +1,24 @@
 \chapter{Future Work}\label{chap:future-work}
+
+\section{Metadaten-Minimierung}
+Ein erster sinnvoller Ausbauschritt wäre das Schliessen der einfachsten Metadaten-Lücken in Chaff. Dazu zählen das Entfernen von \texttt{print(safe\_data)} auf 
+der Serverkonsole, das Ergänzen von festem \emph{Padding} gegen Längenanalysen sowie das Mitverschlüsseln des \texttt{type}-Feldes nach dem Erstkontakt, damit der Server 
+spätere Chat-Nachrichten und Schlüsselwechsel nicht mehr unterscheiden kann. Längerfristig könnten wir weitergehende Konzepte wie \emph{Sealed Sender}, 
+\emph{Cover Traffic} oder \emph{Onion Routing} prüfen~\cite{lund2018sealed,dingledine2004tor,das2018trilemma}. Dabei müssten wir jedoch mit Blick auf das \emph{Anonymity Trilemma}~\cite{das2018trilemma} abwägen, da stärkerer Schutz spürbar 
+mehr Bandbreite, höhere Latenz oder komplexere Abläufe mit sich bringt.
+
+\section{Sicherheit, Backend und Tests}
+Vor einem Einsatz ausserhalb des Schulprojekts müssten zudem die bekannten Prototyp-Schwachstellen behoben werden. Serverseitig sollten UIDs und Sitzungsschlüssel mit \texttt{secrets} statt \texttt{random.randint} kollisionsfrei erzeugt werden. Zudem sollten Login-Versuche durch Rate-Limiting begrenzt und Sitzungsschlüssel auch bei Code~100 geprüft werden. Bei der Kryptographie und Datenhaltung wären ein Fingerabdruckvergleich samt Warnung bei Schlüsselwechsel, Perfect Forward Secrecy, 
+eine lokale Verschlüsselung von \texttt{session.json} sowie \texttt{client\_<uid>.db} und durchgehendes TLS bis zum lokalen Backend (\texttt{localhost:7567}, per TCP-Passthrough und eigenem Zertifikat) 
+wichtig. Ergänzend würden automatisierte Unit-, Integrations- und Lasttests helfen, Stabilität und Latenz systematisch statt nur manuell zu prüfen.
+
+\section{Benutzeroberfläche und Frontend-Code}
+Auf Client-Seite sehen wir mehrere konkrete Verbesserungen für Alltagstauglichkeit und Wartbarkeit. Eine Suchfunktion für Nachrichten und Chats würde es 
+erleichtern, ältere Verläufe und Kontakte gezielt wiederzufinden. Optisch wäre ein Umstieg von \texttt{ttk} auf \texttt{ttkbootstrap}~\cite{ttkbootstrap_docs} sinnvoll. Damit liesse sich 
+eine deutlich modernere Oberfläche mit einfacherer Theme-Verwaltung umsetzen, während die manuelle Farbkonfiguration in reinem \texttt{ttk} bisher sehr aufwendig war. 
+Neben einzelnen Innenabständen müssten dafür vor allem das Hauptfenster, die eigene Theme-Logik und klassische \texttt{tk}-Widgets angepasst werden. Diese 
+Möglichkeit fiel uns jedoch erst zu spät im Projekt auf. Ausserdem liesse sich der Frontend-Code sauberer strukturieren. Er enthält zwar nur wenig ungenutzten 
+Code, definiert aber für viele ähnliche Aktionen wie Ansichtswechsel oder Farbeinstellungen jeweils eigene Funktionen, die wir zusammenfassen könnten. Gestalterisch 
+wäre schliesslich der Versuch spannend, Nachrichten als echte Chat-Bubbles statt als eingerückten Text darzustellen. Als grössere funktionale Erweiterungen 
+wären auch Gruppenchats sowie der Versand von Bildern und Dateien denkbar. Sie würden jedoch eine erweiterte Schlüsselverwaltung und eine erneute Analyse der 
+entstehenden Metadaten erfordern.
