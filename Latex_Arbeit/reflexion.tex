@@ -28,9 +28,9 @@ Minimierungsmassnahmen klar und am eigenen Prototyp beantwortet.
 
 \section{Methodik und Vorgehensweise}
 Um den Überblick über unsere Arbeit und unseren Fortschritt zu behalten, führten wir ein gemeinsames Arbeitsjournal, in dem wir investierte Zeit, erledigte Aufgaben und aufgetretene Probleme festhielten. Insgesamt kamen über 200 Stunden Arbeit zusammen.
-
-\bigskip\noindent
-Einen Grossteil der Arbeit machten wir in den Schulferien. Bereits im Oktober 2025 richteten wir unseren Linux-Server ein, im März 2026 folgte das Konzept für die Maturitätsarbeit. Mit dem eigentlichen Programmieren starteten wir in den Sommerferien. Dabei entstand der erste Prototyp. Danach arbeiteten wir bis zu den Herbstferien kaum weiter. Im September fingen wir richtig an weiterzuarbeiten: Ende September konnten reibungslos Nachrichten versendet werden und das Interface war skizziert und geplant. In den Herbstferien entstand schliesslich ein grosser Teil des Interfaces, das ganze LaTeX-Dokument und wir schrieben die ersten Theoriekapitel. Bis Ende November folgte eine eher ruhige Phase mit einzelnen Verbesserungen am Programm, der Verschlüsselung und der Implementierung des Tailscale-Funnels. Der Dezember und vor allem die Weihnachtsferien waren unser Endspurt. Das Backend war am 22.~Dezember fertig, das Frontend am 24.~Dezember, und zwischen dem 25.~und 30.~Dezember konzentrierten wir uns auf die letzten Texte.
+\par\bigskip
+\noindent
+Einen Grossteil der Arbeit machten wir in den Schulferien. Bereits im Oktober 2025 richteten wir unseren Linux-Server ein, im März 2026 schrieben wir das Konzept für die Maturitätsarbeit. Mit dem Programmieren starteten wir in den Sommerferien. In dieser Zeit entstand der erste Prototyp. Danach arbeiteten wir bis zu den Herbstferien kaum weiter. Im September nahmen wir die Arbeit wieder auf und bereits Ende Monat konnten reibungslos Nachrichten versendet werden und das Interface war skizziert und geplant. In den Herbstferien entstand schliesslich ein grosser Teil des Interfaces, das ganze LaTeX-Dokument und wir schrieben die ersten Theoriekapitel. Bis Ende November folgte eine eher ruhige Phase, in der wir an einzelnen Verbesserungen am Programm, der Verschlüsselung und der Implementierung des Tailscale-Funnels arbeiteten. Unser Endspurt war im Dezember und vor allem in den Weihnachtsferien. Das Backend war am 22.~Dezember fertig, das Frontend am 24.~Dezember, und zwischen dem 25.~und 30.~Dezember konzentrierten wir uns auf die letzten Texte.
 
 {\setlength{\intextsep}{15pt}
 \begin{figure}[H]
@@ -74,7 +74,7 @@ Einen Grossteil der Arbeit machten wir in den Schulferien. Bereits im Oktober 20
             15/{07.12.}/7.00/{7.0},
             16/{14.12.}/9.50/{9.5},
             17/{21.12.}/36.50/{36.5},
-            18/{28.12.}/12.60/{12.6}
+            18/{28.12.}/27.90/{27.9}
         } {
             \pgfmathparse{\h > 0}
             \ifnum\pgfmathresult=1
@@ -99,14 +99,16 @@ Einen Grossteil der Arbeit machten wir in den Schulferien. Bereits im Oktober 20
     \vspace{0.02cm}
     \caption{Gearbeitete Zeit pro Woche ab dem 24.08.2026}
     \label{fig:arbeitszeit_wochen}
+    \par\vspace{2pt}{\footnotesize Quelle: Eigene Darstellung, erstellt mit Google Gemini in LaTeX.}
 \end{figure}
 }
 
+\newpage
 \noindent
-Eine gemeinsame To-Do-Liste führten wir nicht. Stattdessen hatten wir beide eigene und sprachen uns sofort ab, sobald ein Problem oder eine Unsicherheit auftrat. Der Programmcode und das LaTeX-Dokument sind auf einem GitHub-Repository gespeichert. Dies ermöglicht, dass wir gleichzeitig daran arbeiten können, ohne uns gegenseitig in den Weg zu kommen. Wir arbeiteten beide in VS~Code. Für kurze Absprachen, zum Beispiel darüber, welche Funktionen das Frontend vom Backend benötigt, nutzten wir ironischerweise einen eigenen WhatsApp-Chat. Falls wir etwas Längeres besprechen mussten, machten wir dies in einem Discord-Call oder nach der Schule.
+Eine gemeinsame To-Do-Liste führten wir nicht. Stattdessen hatten wir beide eine eigene und sprachen uns sofort ab, sobald ein Problem oder eine Unsicherheit auftrat. Der Programmcode und das LaTeX-Dokument sind auf einem GitHub-Repository gespeichert. Dies ermöglicht uns, gleichzeitig daran zu arbeiten, ohne uns gegenseitig in die Quere zu kommen. Wir arbeiteten beide in VS~Code. Für kurze Absprachen, zum Beispiel darüber, welche Funktionen das Frontend vom Backend benötigt, nutzten wir ironischerweise einen eigenen WhatsApp-Chat. Falls wir etwas Längeres besprechen mussten, machten wir dies in einem Discord-Call oder nach der Schule.
 
 \bigskip\noindent
-Wir gestalteten den Ablauf beim Programmieren so, dass kein Teil vom nächsten abhängt, damit wir alles sofort testen konnten. Zuerst programmierten wir das Senden und Empfangen von Nachrichten in einem Terminal. Weitere Funktionen wie die Verschlüsselung kamen erst danach hinzu. Getestet wurde zuerst lokal mit zwei Clients auf demselben Gerät. Sobald wie möglich luden wir aber unser Programm auf den Server hoch, um dort einiges weniger aufwendig alles testen zu können. Um den Installer und die \texttt{.exe}-Datei zu überprüfen, führten wir zwei Tests auf Geräten von anderen durch.
+Wir gestalteten den Ablauf beim Programmieren so, dass kein Teil vom nächsten abhängt, damit wir alles sofort testen konnten. Zuerst programmierten wir das Senden und Empfangen von Nachrichten in einem Terminal. Weitere Funktionen wie die Verschlüsselung kamen erst danach hinzu. Getestet wurde zuerst lokal mit zwei Clients auf demselben Gerät. So bald wie möglich luden wir aber unser Programm auf den Server hoch. Dort konnten wir alles mit weniger Aufwand testen. Um den Installer und die \texttt{.exe}-Datei zu überprüfen, führten wir zwei Tests auf Geräten von anderen durch.
 
 \bigskip\noindent
 Unsere Arbeitsteilung war von Anfang an klar geregelt:
@@ -120,8 +122,11 @@ Unsere Arbeitsteilung war von Anfang an klar geregelt:
         \midrule
         Backend (Server-Logik) & Frontend (\textit{tkinter}/\textit{ttk}) \\
         Verschlüsselung & \texttt{.exe}-Datei und Installer \\
-        Tailscale Funnel & Finalisierung des Logos \\
+        Tailscale-Funnel & Finalisierung des Logos \\
         & LaTeX-Grundgerüst \\
+        \midrule
+        \multicolumn{2}{l}{\textit{Schriftlicher Teil (Kapitel)}} \\
+        Kapitel 5, 6, 7, 8.1 und 9 & Kapitel 1, 2, 3, 4, 8.2, 8.3 und 10 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -130,13 +135,10 @@ Unsere Arbeitsteilung war von Anfang an klar geregelt:
 Rückblickend funktionierte unsere eher lockere Arbeitsweise sehr gut, auch wenn wir einen Grossteil der Arbeit in den Ferien machten. Mit einem klareren Zeitplan hätten wir jedoch schneller gemerkt, wie knapp die Zeit am Ende für weitere Schritte werden würde.
 
 \section{Erfahrungen und unser Rückblick}
-Besonders der Einstieg in die Arbeit war zäh. In den ersten Wochen fanden wir immer wieder grundlegende Fehler im Code und man musste oft fast ganz neu anfangen, weil wir den falschen Ansatz hatte. Auch sich mit allen Werkzeugen vertraut zu machen war schwer. Einmal funktionierten weder der LaTeX-Compiler noch das Synchronisieren mit GitHub, also waren wir von der Arbeit blockiert. Unsere Zusammenarbeit verlief jedoch rückblickend ideal. Wir hatten keinen Streit und teilten dieselbe Vorstellung vom Projekt.
-
-\bigskip\noindent
-Den Programmieraufwand unterschätzten wir bei beiden Teilen ziemlich. In den ersten Stunden Arbeit mit \textit{ttk} kam man kaum voran. Wir mussten schon von Anfang an viel debuggen. Es war jedoch sehr motivierend zu merken, wie schnell die Arbeit plötzlich voranging, sobald man sich besser auskannte.
-
-\bigskip\noindent
+Besonders der Einstieg in die Arbeit war zäh. In den ersten Wochen fanden wir immer wieder grundlegende Fehler im Code und mussten oft fast ganz neu anfangen, weil wir den falschen Ansatz hatten. Auch, sich mit allen Werkzeugen vertraut zu machen war schwer. Einmal funktionierten weder der LaTeX-Compiler noch das Synchronisieren mit GitHub, also war unsere Arbeit blockiert. Unsere Zusammenarbeit verlief jedoch rückblickend ideal. Wir hatten keinen Streit und teilten dieselbe Vorstellung vom Projekt.
+\par\bigskip\noindent
+Den Programmieraufwand unterschätzten wir bei beiden Teilen ziemlich. In den ersten Stunden Arbeit mit \textit{ttk} kamen wir kaum voran. Wir mussten schon von Anfang an viel debuggen. Es war jedoch sehr motivierend zu merken, wie schnell die Arbeit plötzlich voranging, sobald man sich besser auskannte.
+\par\bigskip\noindent
 Unser Höhepunkt während des Projekts war der Moment, als das Interface und Backend endlich verknüpft waren und wir tatsächlich mit unserer eigenen App hin und her chatten konnten. Die grösste Enttäuschung war für uns die Erkenntnis, dass wir nicht mehr genügend Zeit hatten, um unsere Massnahmen zur Metadaten-Minimierung in \textit{Chaff} zu implementieren. Dass wir diesen Punkt nur noch theoretisch behandeln, finden wir sehr schade.
-
-\bigskip\noindent
-Unsere Kommunikation war manchmal sehr knapp, doch das passte für uns beide, weil jeder selbstständig arbeiten konnte. Wir haben gemerkt, wie viel man schaffen kann, wenn man sich einfach einmal fünf Stunden konzentriert hinsetzt und an einem Stück arbeitet. Ausserdem haben wir unsere Fähigkeit, algorithmisch zu denken und Probleme immer wieder anders anzugehen, gestärkt. Am meisten hat uns überrascht, wie viel man allein anhand von Metadaten über eine Person herausfinden kann, auch wenn Nachrichten vollständig verschlüsselt sind. Mit unserem heutigen Wissen würden wir genau dasselbe Projekt sofort wieder wählen. Es war grossartig, zu zweit ein Projekt umzusetzen, welches wir zusammen angefangen haben, und etwas zu erreichen, was im Rahmen einer Maturitätsarbeit alleine kaum möglich gewesen wäre.
+\par\bigskip\noindent
+Unsere Kommunikation war manchmal sehr knapp, doch das passte für uns beide, weil jeder selbstständig arbeiten konnte. Wir haben gemerkt, wie viel man schaffen kann, wenn man sich einfach einmal fünf Stunden konzentriert hinsetzt und an einem Stück arbeitet. Ausserdem haben wir unsere Fähigkeit, algorithmisch zu denken und Probleme immer wieder anders anzugehen, gestärkt. Obwohl wir davon ausgingen, dass man anhand der Metadaten viel über eine Person herausfinden kann, hat uns das Ausmass überrascht. Mit unserem heutigen Wissen würden wir genau dasselbe Projekt sofort wieder wählen. Es war grossartig, zu zweit ein Projekt umzusetzen, welches wir uns zusammen ausgedacht haben, und etwas zu erreichen, was im Rahmen einer Maturitätsarbeit alleine kaum möglich gewesen wäre.
