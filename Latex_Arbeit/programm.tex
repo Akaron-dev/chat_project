@@ -282,7 +282,7 @@ Angriffsmethode werden manipulierte Datenbankbefehle eingeschleust. Tabelle~\ref
         \toprule
         \textbf{Tabelle} & \textbf{Spalten} & \textbf{Zweck / Verhalten} \\
         \midrule
-        \texttt{users} & \texttt{uid} (PRIMARY KEY), \texttt{password\_hash}, \texttt{sessionkey} & Speichert Benutzerkonten, \texttt{bcrypt}-Hashes und den aktuellen Sitzungsschlüssel (keine öffentlichen Schlüssel). \\
+        \texttt{users} & \texttt{uid} (PRIMARY KEY), \texttt{password\_hash}, \texttt{sessionkey} & Speichert Benutzerkonten, \texttt{bcrypt}-Hashes und den aktuellen Sitzungsschlüssel. \\
         \addlinespace[4pt]
         \texttt{messages} & \texttt{msg\_type}, \texttt{receipient\_id}, \texttt{sender\_id}, \texttt{msg\_content}, \texttt{timestamp} (plus \texttt{rowid}) & Zwischenspeicher für Offline-Nachrichten, Löschung erst nach Quittierung (Code 201) in 500er-Blöcken und nur für die eigene UID. \\
         \bottomrule
