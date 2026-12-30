@@ -1,6 +1,8 @@
 \chapter{Unser Programm}\label{chap:programm}
 In diesem Kapitel erklären wir, wie unser selbst programmierter Messenger Chaff aufgebaut ist und wie die einzelnen Teile zusammenspielen. Zuerst geben wir einen
-Überblick über die Architektur und unser Nachrichtenprotokoll. Danach beschreiben wir unseren Server sowie die Funktionsweise des Clients.
+Überblick über die Architektur und unser Nachrichtenprotokoll. Danach beschreiben wir unseren Server sowie die Funktionsweise des Clients. 
+Das gesamte Programm ist unter \url{https://github.com/Akaron-dev/chat_project} abrufbar. Falls das Projekt später weiterentwickelt wird, bezieht sich diese Arbeit auf den Stand bei Commit \href{https://github.com/Akaron-dev/chat_project/tree/82d2918b85862a3c3f12cd11b8f998ef2686fccb}{\texttt{82d2918}} vom 26.~Dezember~2026.
+
 \section{Architektur und Systemübersicht}
 
 \subsection{Das Client-Server-Modell}
@@ -406,7 +408,7 @@ Es gibt also keine Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{clien
     \label{fig:e2ee_ablauf}
     \par\vspace{2pt}{\footnotesize Quelle: Eigene Darstellung, erstellt mit Google Gemini in LaTeX.}
 \end{figure}
-\vspace*{3cm}
+\vspace*{2cm}
 \begin{table}[H]
     \centering
     \caption{Übersicht der Sicherheitsmassnahmen und bekannten Grenzen von Chaff}
