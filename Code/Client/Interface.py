@@ -2,6 +2,9 @@ from tkinter import *
 from tkinter import ttk
 from time import *
 from socket_client import *
+import os
+import sys
+import pywinstyles
 
 def open_menu():
     chats_canvas.grid_forget()
@@ -231,6 +234,7 @@ def check_login_if(own_uid, own_password):
         load_styles()
         apply_styles()
         activate_themes()
+        activate_bg()
         mainframe.grid(column=0, row=0, sticky=(N, W, E, S))      
         chat_box.grid(column=1, row=2, sticky=(N, W, E, S)) 
         own_username.set(own_uid)
@@ -459,6 +463,7 @@ def load_styles():
         use_themes.set(True)
     else:
         use_themes.set(False)
+    use_bg.set(str(get_style("bgp")) == "True")
 
 def apply_styles():
     message_canvas.tag_configure("you_msg", justify="right", lmargin1=120, lmargin2=120, rmargin=6, font=(current_font.get(), current_text_size.get()), foreground=current_own_msg_color.get(), spacing1=2)
@@ -467,18 +472,13 @@ def apply_styles():
     message_canvas.tag_configure("other_header", justify="left", lmargin1=6, font=("TkDefaultFont", 12, "bold"), foreground=current_other_username_color.get(), spacing1=10)
 
 def clear_styles():
-    global current_font
-    global current_own_msg_color
-    global current_other_msg_color
-    global current_own_username_color
-    global current_other_username_color
-    global current_text_size
     current_font.set("")
     current_own_msg_color.set("")
     current_other_msg_color.set("")
     current_own_username_color.set("")
     current_other_username_color.set("")
     current_text_size.set("")
+    use_bg.set(False)
 
 def activate_themes():
     if use_themes.get() == True:
@@ -570,6 +570,7 @@ def set_theme(theme_name, mode):
         style.configure("Main.TLabel", background=color2.get(),foreground=color6.get())
         style.configure("Panel.TFrame", background=color8.get())
         style.configure("Panel.TLabel", background=color8.get()) 
+        checkboxbg.configure(bg=color8.get())
         checkbox.configure( bg=color8.get())
         style.configure("save_Button.TButton", background=color8.get())
         contact_editor_canvas.configure(bg=color8.get())
@@ -583,6 +584,7 @@ def set_theme(theme_name, mode):
         message_canvas.tag_configure("you_time", justify="right", rmargin=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
         message_canvas.tag_configure("other_time", justify="left", lmargin1=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
         style.configure("Main.TFrame", background=default_bg)
+        checkboxbg.configure(bg=default_bg, activebackground=default_bg)
         chats_canvas.configure(bg=default_bg)
         style.configure("Main.TLabel", background=default_bg, foreground=default_fg)
         style.configure("Panel.TFrame", background=default_bg)
@@ -605,6 +607,17 @@ def save_pw_if():
         elif x == 1 :
             good_pw.grid_forget()
             bad_pw.grid(column=4, row=15, sticky=(N, W))
+
+def activate_bg():
+    if use_bg.get():
+        bg_label.place(in_=message_canvas, x=0, y=0, relwidth=1, relheight=1)
+        bg_label.lower(message_canvas)
+        pywinstyles.set_opacity(message_canvas, value=0.75)
+        save_style("bgp", "True")
+    else:
+        bg_label.place_forget()
+        pywinstyles.set_opacity(message_canvas, value=1.0)
+        save_style("bgp", "False")
 
 try:
     import ctypes
@@ -642,6 +655,7 @@ current_other_username_color = StringVar()
 current_text_size = StringVar()
 use_themes = BooleanVar()
 current_theme = StringVar()
+use_bg = BooleanVar()
 #Theme
 color1 = StringVar()
 color2 = StringVar()
@@ -754,6 +768,15 @@ chat_scrollbar = ttk.Scrollbar(chat_box, orient="vertical", command=message_canv
 chat_scrollbar.grid(column=5, row=2, sticky=(N, S, W))
 message_canvas.configure(yscrollcommand=chat_scrollbar.set)
 
+base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+bg_path = os.path.join(base_dir, "chat_bg.png")
+bg_photo = PhotoImage(file=bg_path)
+bg_label = Label(chat_box, image=bg_photo, bd=0)
+bg_label.place(in_=message_canvas, x=0, y=0, relwidth=1, relheight=1)
+bg_label.lower(message_canvas)
+root.update_idletasks()
+pywinstyles.set_opacity(message_canvas, value=0.75)
+
 #Tags
 message_canvas.tag_configure("you_time", justify="right", rmargin=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
 message_canvas.tag_configure("other_time", justify="left", lmargin1=6, font=("TkDefaultFont", 8), foreground="gray", spacing1=2, spacing3=6)
@@ -812,6 +835,9 @@ ttk.Button(Settings_box, text="Confirm Change",command=save_pw_if, style="save_B
 good_pw = ttk.Label(Settings_box, text="Change Successful", font=message_font, padding=(5,5,5,5), style="Panel.TLabel", foreground="green")
 bad_pw = ttk.Label(Settings_box, text="Incorrect Password", font=message_font, padding=(5,5,5,5), style="Panel.TLabel", foreground="red")
 
+checkboxbg = Checkbutton(Settings_box,text="Use Background",font=contact_font,variable=use_bg,command=activate_bg,selectcolor="white",highlightthickness=0)
+checkboxbg.grid(column=1, row=16, sticky=(N, W), padx=5, pady=10)
+
 #Add Contact
 newcontact_box = ttk.Frame(Options_box, width=500, padding=10, borderwidth=1, relief="solid")
 
@@ -837,8 +863,10 @@ ttk.Label(Credits_box, text="Programming :", font=user_font, padding=5, anchor="
 ttk.Label(Credits_box, text="Tim Frauenfelder, Bernard Rognon", font=message_font, padding=2, anchor="center", style="Panel.TLabel").grid(column=1, row=3, sticky=(W, E))
 ttk.Label(Credits_box, text="Supervised by :", font=user_font, padding=5, anchor="center", style="Panel.TLabel").grid(column=1, row=4, sticky=(W, E))
 ttk.Label(Credits_box, text="Thomas Graf", font=message_font, padding=2, anchor="center", style="Panel.TLabel").grid(column=1, row=5, sticky=(W, E))
-ttk.Label(Credits_box, text="Special Thanks to :", font=user_font, padding=5, anchor="center", style="Panel.TLabel").grid(column=1, row=6, sticky=(W, E))
-ttk.Label(Credits_box, text="Felix Angerer, Silas Roth, Irina Läubli", font=message_font, padding=2, anchor="center", style="Panel.TLabel").grid(column=1, row=7, sticky=(W, E))
+ttk.Label(Credits_box, text="Background Picture Artist :", font=user_font, padding=5, anchor="center", style="Panel.TLabel").grid(column=1, row=6, sticky=(W, E))
+ttk.Label(Credits_box, text="Irina Läubli", font=message_font, padding=2, anchor="center", style="Panel.TLabel").grid(column=1, row=7, sticky=(W, E))
+ttk.Label(Credits_box, text="Special Thanks to :", font=user_font, padding=5, anchor="center", style="Panel.TLabel").grid(column=1, row=8, sticky=(W, E))
+ttk.Label(Credits_box, text="Felix Angerer, Silas Roth", font=message_font, padding=2, anchor="center", style="Panel.TLabel").grid(column=1, row=9, sticky=(W, E))
 
 #contact editor
 contact_editor_box = ttk.Frame(Options_box, style="Panel.TFrame")
