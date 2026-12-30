@@ -396,7 +396,7 @@ es gibt also keine Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{clien
         \node[act, text width=3.7cm] at (12.6, 0.56) {8. Nachricht mit Fernet-Schlüssel entschlüsseln};
 
         % Hinweiskasten
-        \node[draw=black!50, dashed, rounded corners=4pt, fill=black!3, text width=14.35cm, align=center, inner sep=4.5pt, font=\sffamily\scriptsize] at (7.4, -0.58) {
+        \node[draw=black!50, dashed, rounded corners=4pt, fill=black!3, text width=14.35cm, align=center, inner sep=4.5pt, font=\sffamily\scriptsize] at (7.4, -0.62) {
             \textbf{Hinweis:} Im Code sendet Client~A \texttt{pubkey} und \texttt{key\_req} in zwei separaten Code-200-Paketen, erzeugt Client~B daraufhin ebenfalls einen Schlüssel, entscheidet \texttt{(key\_epoch, from\_uid)} deterministisch. Der Server sieht nur Metadaten und verschlüsselte Inhalte.
         };
     \end{tikzpicture}
@@ -415,11 +415,11 @@ es gibt also keine Perfect Forward Secrecy. Lokal auf dem PC liegt \texttt{clien
         \textbf{Ebene / Bereich} & \textbf{Umsetzung in Chaff} & \textbf{Bekannte Grenze / Restrisiko} \\
         \midrule
         Transportweg & TLS auf Port~443 (TLS-Passthrough via Tailscale-Funnel bis zu \texttt{tailscaled} auf dem Heimserver) & Lokale Weiterleitung auf dem Heimserver (\texttt{localhost:7567}) ohne TLS \\
-        \addlinespace[4pt]
+        \addlinespace[2pt]
         Nachrichteninhalt & Hybride E2EE mit RSA-2048-OAEP und Fernet (integritätsgeschützt) & Trust-on-First-Use ohne Fingerabdruckvergleich (inkl. stillem Überschreiben bei Schlüsselwechsel), keine Perfect Forward Secrecy, Klartext-Fallback bei Nicht-JSON-Paketen \\
-        \addlinespace[4pt]
+        \addlinespace[2pt]
         Passwörter (Server) & \texttt{bcrypt}-Hashing mit automatischem Salt, keine Passwörter in Logs & Keine Begrenzung von Login-Versuchen (kein Rate-Limiting) \\
-        \addlinespace[4pt]
+        \addlinespace[2pt]
         Sitzung \& Konten & Sitzungsschlüssel bei Code 200 und 201 geprüft und in Logs verschleiert & \texttt{random.randint} statt \texttt{secrets}, keine Kollisionsprüfung, Code 100 serverseitig ungeprüft \\
         \addlinespace[2pt]
         Lokaler Speicher & Trennung pro Windows-Benutzerkonto unter \texttt{\%LOCALAPPDATA\%\textbackslash\allowbreak Chaff} & \texttt{session.json} und \texttt{client\_<uid>.db} (inkl. privatem Schlüssel und Chats) lokal unverschlüsselt \\
