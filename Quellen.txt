@@ -27,4 +27,3 @@ https://medium.com/@harshithgowdakt/deep-dive-into-tcp-sockets-how-data-travels-
 https://de.wikipedia.org/wiki/Hypertext_Transfer_Protocol_Secure
 https://de.wikipedia.org/wiki/Hybride_Verschl%C3%BCsselung
 https://www.ibm.com/think/topics/three-tier-architecture
-https://about.fb.com/news/2026/07/the-2026-summer-of-football-a-record-breaking-moment-across-meta/
