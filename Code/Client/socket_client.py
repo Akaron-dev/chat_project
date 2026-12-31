@@ -58,6 +58,7 @@ DEFAULT_STYLES ={
     "other_username_color": "Black",
     "text_size": "12",
     "theme": '["Purple", 0]',
+    "bgp": "True",
 }
 
 state = {
